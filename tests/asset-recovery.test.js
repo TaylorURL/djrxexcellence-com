@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { createElement } from "react";
+import { cleanup, fireEvent, render } from "@testing-library/react";
+import Art from "@/components/Art";
 
 /**
  * The reporter in the document head decides what a failed `<link>` means, and
@@ -101,6 +104,7 @@ const rideItOut = () => new Promise((resolve) => setTimeout(resolve, 1400));
 let session = null;
 
 afterEach(() => {
+  cleanup();
   if (session) session.stop();
   session = null;
 });
@@ -251,5 +255,75 @@ describe("a lost second rather than a lost file", () => {
     await rideItOut();
     expect(session.reloaded).not.toHaveBeenCalled();
     expect(session.sent).toEqual([]);
+  });
+});
+
+/**
+ * The same recovery, on the elements the app rendered rather than on the
+ * document's own links - which is where putting a fresh node in the failed
+ * one's place stopped being a recovery at all. React keeps its own record of
+ * every element it made, a clone standing in the document's place does not
+ * update it, and the next render that drops that element asks its parent to
+ * remove a child the parent no longer has: `NotFoundError` thrown out of the
+ * commit phase, which the page boundary can only answer by taking the view
+ * away. An illustration asking again is exactly that render, so the two
+ * recoveries were racing over one node on every dropped image and the reader
+ * lost a page that had already loaded. The element the app rendered therefore
+ * stays the element the document holds, and only its request is made over.
+ */
+describe("an illustration the app rendered, dropped and then answered", () => {
+  it("keeps the node the app made, rather than standing a clone in for it", async () => {
+    session = start({ answers: true });
+    const { container } = render(createElement(Art, { src: "/art/key.svg" }));
+    const img = container.querySelector("img");
+
+    fireEvent.error(img);
+    await settle();
+
+    expect(container.querySelector("img")).toBe(img);
+    expect(img.getAttribute("data-dj-refit")).toBe("1");
+  });
+
+  it("asks for the file again on the node itself", async () => {
+    session = start({ answers: true });
+    const { container } = render(createElement(Art, { src: "/art/map.svg" }));
+    const img = container.querySelector("img");
+    const sets = [];
+    const setAttribute = img.setAttribute.bind(img);
+    img.setAttribute = (name, value) => {
+      sets.push([name, value]);
+      setAttribute(name, value);
+    };
+
+    fireEvent.error(img);
+    await settle();
+
+    expect(sets).toContainEqual(["src", "/art/map.svg"]);
+  });
+
+  it("leaves the app's own retry to finish, and renders on past it", async () => {
+    session = start({ answers: true });
+    const { container } = render(createElement(Art, { src: "/art/door.svg" }));
+
+    fireEvent.error(container.querySelector("img"));
+    await rideItOut();
+
+    const img = container.querySelector("img");
+    expect(img).not.toBeNull();
+    expect(img.getAttribute("src")).toBe("/art/door.svg?retry=1");
+  });
+
+  it("recovers a plain image the app never rendered the same way", async () => {
+    session = start({ answers: true });
+    const img = document.createElement("img");
+    img.setAttribute("src", "/social-card.png");
+    document.body.appendChild(img);
+
+    img.dispatchEvent(new Event("error", { bubbles: false, cancelable: true }));
+    await settle();
+
+    expect(img.parentNode).toBe(document.body);
+    expect(document.body.querySelectorAll("img")).toHaveLength(1);
+    img.remove();
   });
 });
