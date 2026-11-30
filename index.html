@@ -401,6 +401,23 @@
         // fresh node carrying the same href, which loads out of the cache the
         // asking above has just filled. A hint needs none of this - whatever
         // wanted the file fetches it for itself.
+        //
+        // An element the app rendered is the app's to replace, and swapping one
+        // for a fresh node is how this put an error screen over a page that had
+        // already loaded. React keeps its own record of the element it made,
+        // and a clone standing in the document's place does not update it: the
+        // next render that drops that element asks its parent to remove a child
+        // the parent no longer has, which throws `NotFoundError` out of the
+        // commit phase, where no boundary can do anything but replace the view.
+        // An illustration asking again is exactly that render - the views here
+        // retry a dropped image under a fresh key - so the two recoveries were
+        // racing over one node and the page lost. An `<img>` is therefore asked
+        // again in place, by setting the src it already carries: the browser
+        // drops its record of the failure and fetches out of the cache the
+        // asking above has just filled, the document keeps the node it had, and
+        // whatever rendered it still holds the element it was given. Only a
+        // `<link>`, which nothing here renders and which the browser never
+        // retries, still needs a node put back in its place.
         var refitted = 0;
         function refit(node) {
           if (refitted >= 10) return false;
@@ -408,6 +425,16 @@
           var tag = node.tagName.toLowerCase();
           if (tag !== "link" && tag !== "img") return false;
           if (node.getAttribute("data-dj-refit")) return false;
+          if (tag === "img") {
+            var src = node.getAttribute("src");
+            if (!src) return false;
+            refitted += 1;
+            node.setAttribute("data-dj-refit", "1");
+            node.setAttribute("src", src);
+            return true;
+          }
+          var app = document.getElementById("root");
+          if (app && node !== app && app.contains(node)) return false;
           var fresh = node.cloneNode(false);
           fresh.setAttribute("data-dj-refit", "1");
           refitted += 1;
