@@ -103,10 +103,6 @@ agent; a comment carries its author's name for every reader, not just the
 author; the agent's reply is stamped as the agent; a hidden comment disappears
 for everyone else; anyone can submit a lead and only the agent can read one.
 
-`tests/live-queries.test.js` runs alongside it under `npm test` whenever
-`.env.local` points at a project, and fails if a column the service layer reads
-has moved. It skips itself in CI.
-
 ## Seed the sample inventory
 
 ```bash
