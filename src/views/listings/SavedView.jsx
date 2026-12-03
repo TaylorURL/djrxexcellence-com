@@ -4,7 +4,7 @@ import { useFavorites } from "@/hooks/favorites/useFavorites";
 import { fetchFavoriteListings } from "@/services/favorites/FavoriteService";
 import ListingCard from "@/components/listings/ListingCard";
 import PageFallback from "@/components/app/PageFallback";
-import AccountShell from "@/components/account/AccountShell";
+import AccountShell from "@/components/accounts/AccountShell";
 import CompareTray from "@/components/listings/CompareTray";
 import Button from "@/components/ui/Button";
 
