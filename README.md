@@ -43,7 +43,7 @@ npm test
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`     | The Supabase project the site reads                                     |
 | `SEED_AGENT_*`, `SEED_MEMBER_*` (email, password) | Test accounts used only by `npm run seed` and `npm run verify:policies` |
 
-Without the Supabase values the site still builds, and the pages that need the database say it isn't set up. [docs/SETUP.md](docs/SETUP.md) covers creating the project, applying `supabase/migrations/` and seeding sample listings with `npm run seed`.
+Without the Supabase values the site still builds, and the pages that need the database say it isn't set up. [docs/SETUP.md](docs/SETUP.md) covers creating the project and seeding sample listings with `npm run seed`.
 
 </details>
 
