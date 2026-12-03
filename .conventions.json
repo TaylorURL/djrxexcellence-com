@@ -5,6 +5,6 @@
   "names": ["Trenton", "Trent", "Taylor", "Dylan"],
   "keep": ["api"],
   "keepWhy": {
-    "api": "Vercel serves each file under api/ at the URL its path spells. /api/version is read by the live check in TaylorURL/.github (ship/live.sh and smoke) and by monitoring outside this repo, so the path cannot move in one commit."
+    "api": "Vercel serves each file under api/ at the URL its path spells (api/version.js is /api/version), and the rewrite in vercel.json leaves api/ out. No outside caller of this site's /api/ was found: TaylorURL/.github's live.sh never reads /api/version and smoke.mjs only skips /api/ paths."
   }
 }
