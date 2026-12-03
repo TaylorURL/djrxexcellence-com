@@ -35,7 +35,6 @@ const servedFromDisk = [
   "/robots.txt",
   "/sitemap.xml",
   "/site.webmanifest",
-  "/release.json",
 ];
 
 describe("the single-page rewrite", () => {
