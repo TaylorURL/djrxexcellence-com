@@ -4,7 +4,7 @@ import animate from "tailwindcss-animate";
 const channel = (name) => `rgb(var(${name}) / <alpha-value>)`;
 
 export default {
-  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  content: ["./index.html", "./src/**/*.{js,jsx}", "!./src/**/__tests__/**"],
   theme: {
     extend: {
       colors: {
