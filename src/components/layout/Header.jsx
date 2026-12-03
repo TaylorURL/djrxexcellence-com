@@ -213,8 +213,8 @@ export default function Header() {
 
         <NavPanel open={menu} />
 
-        {/* Always rendered so aria-controls has a target. Use one display class
-            at a time: Tailwind puts .hidden after .block, so both stay shut. */}
+        {/* Always rendered so aria-controls has a target. Use one display class at a
+            time: .hidden comes after .block, so an element with both keeps the panel shut. */}
         <div
           id={MOBILE_PANEL_ID}
           className={cn(
