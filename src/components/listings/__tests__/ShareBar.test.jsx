@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import ShareBar from "@/components/listing/ShareBar";
+import ShareBar from "@/components/listings/ShareBar";
 
 describe("ShareBar", () => {
   it("offers every channel with the listing URL encoded", () => {

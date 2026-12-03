@@ -8,8 +8,8 @@ import {
 import { statusLabel, statusTone } from "@/utils/listings/ListingStatusUtility";
 import { coverImage } from "@/services/listings/ListingService";
 import { cn } from "@/utils/styles/ClassNameUtility";
-import FavoriteButton from "@/components/listing/FavoriteButton";
-import CompareButton from "@/components/listing/CompareButton";
+import FavoriteButton from "@/components/listings/FavoriteButton";
+import CompareButton from "@/components/listings/CompareButton";
 
 export default function ListingCard({ listing, eager = false, index = 0 }) {
   const cover = coverImage(listing);

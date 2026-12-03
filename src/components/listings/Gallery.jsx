@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Expand, Images } from "lucide-react";
-import Lightbox from "@/components/listing/Lightbox";
+import Lightbox from "@/components/listings/Lightbox";
 
 export default function Gallery({ images }) {
   const [openAt, setOpenAt] = useState(null);

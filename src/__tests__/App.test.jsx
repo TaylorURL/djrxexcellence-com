@@ -4,7 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { AuthProvider } from "@/context/auth/AuthContext";
 import { FavoritesProvider } from "@/context/favorites/FavoritesContext";
 import { CompareProvider } from "@/context/compare/CompareContext";
-import { ThemeProvider } from "@/context/theme/ThemeContext";
+import { ThemeProvider } from "@/context/themes/ThemeContext";
 import App from "@/App";
 import { areaMetaFor, metaFor } from "@/constants/routes/RouteMetaConstants";
 import { areas } from "@/constants/areas/AreaConstants";

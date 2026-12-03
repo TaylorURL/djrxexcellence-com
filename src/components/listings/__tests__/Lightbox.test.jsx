@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import Lightbox from "@/components/listing/Lightbox";
+import Lightbox from "@/components/listings/Lightbox";
 
 const images = [
   { id: "1", url: "/a.jpg", alt: "Front" },

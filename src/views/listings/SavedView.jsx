@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useFavorites } from "@/hooks/favorites/useFavorites";
 import { fetchFavoriteListings } from "@/services/favorites/FavoriteService";
-import ListingCard from "@/components/listing/ListingCard";
+import ListingCard from "@/components/listings/ListingCard";
 import PageFallback from "@/components/app/PageFallback";
 import AccountShell from "@/components/account/AccountShell";
-import CompareTray from "@/components/listing/CompareTray";
+import CompareTray from "@/components/listings/CompareTray";
 import Button from "@/components/ui/Button";
 
 export default function SavedView() {

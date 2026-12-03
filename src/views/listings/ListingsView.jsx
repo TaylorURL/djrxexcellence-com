@@ -13,11 +13,11 @@ import {
 import { breadcrumbSchema } from "@/utils/seo/SchemaUtility";
 import { agent, contactPhone, market } from "@/constants/site/SiteConfig";
 import SEO from "@/components/app/SEO";
-import ListingCard from "@/components/listing/ListingCard";
-import LazyMap from "@/components/listing/LazyMap";
-import FilterBar from "@/components/listing/FilterBar";
-import SavedSearchBar from "@/components/listing/SavedSearchBar";
-import CompareTray from "@/components/listing/CompareTray";
+import ListingCard from "@/components/listings/ListingCard";
+import LazyMap from "@/components/listings/LazyMap";
+import FilterBar from "@/components/listings/FilterBar";
+import SavedSearchBar from "@/components/listings/SavedSearchBar";
+import CompareTray from "@/components/listings/CompareTray";
 import Button from "@/components/ui/Button";
 import { cn } from "@/utils/styles/ClassNameUtility";
 

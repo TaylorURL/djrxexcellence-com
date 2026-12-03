@@ -8,7 +8,7 @@ import { fetchPublishedTestimonials } from "@/services/testimonials/TestimonialS
 import { agentSchema, publisherSchema } from "@/utils/seo/SchemaUtility";
 import Art from "@/components/art/Art";
 import SEO from "@/components/app/SEO";
-import ListingCard from "@/components/listing/ListingCard";
+import ListingCard from "@/components/listings/ListingCard";
 import Hero from "@/components/home/Hero";
 import AreaGrid from "@/components/home/AreaGrid";
 import Testimonials from "@/components/home/Testimonials";
