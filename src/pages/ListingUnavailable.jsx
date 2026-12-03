@@ -1,10 +1,10 @@
-import Seo from "@/components/app/Seo";
+import SEO from "@/components/app/SEO";
 import Button from "@/components/ui/Button";
 
 export default function ListingUnavailable() {
   return (
     <div className="page-shell py-24">
-      <Seo title="Listing Not Available" noindex />
+      <SEO title="Listing Not Available" noindex />
       <h1 className="font-display text-4xl font-semibold">
         This listing is not available
       </h1>

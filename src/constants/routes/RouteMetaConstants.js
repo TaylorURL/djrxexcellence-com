@@ -9,8 +9,8 @@ import { agent, brokerage, market } from "@/constants/site/SiteConfig";
  * bytes the server sent and never run the bundle.
  *
  * The area routes read the same entries back through `metaFor` and
- * `areaMetaFor` and hand them to `Seo`, so those pages set one set of strings
- * from one place. The rest pass their own literals to `Seo`, and a route whose
+ * `areaMetaFor` and hand them to `SEO`, so those pages set one set of strings
+ * from one place. The rest pass their own literals to `SEO`, and a route whose
  * title depends on data it has to fetch first is absent here entirely.
  */
 export const routeMeta = {

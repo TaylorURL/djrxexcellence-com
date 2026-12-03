@@ -22,7 +22,7 @@ import {
 } from "@/utils/listings/ListingStatusUtility";
 import { breadcrumbSchema, listingSchema } from "@/utils/seo/SchemaUtility";
 import { cn } from "@/utils/styles/ClassNameUtility";
-import Seo from "@/components/app/Seo";
+import SEO from "@/components/app/SEO";
 import PageFallback from "@/components/app/PageFallback";
 import ListingUnavailable from "@/pages/ListingUnavailable";
 import Gallery from "@/components/listing/Gallery";
@@ -34,9 +34,9 @@ import CommentThread from "@/components/listing/CommentThread";
 import MortgageCalculator from "@/components/listing/MortgageCalculator";
 import NeighborhoodPanel from "@/components/listing/NeighborhoodPanel";
 import Button from "@/components/ui/Button";
-import LeadForm from "@/components/LeadForm";
+import LeadForm from "@/components/leads/LeadForm";
 
-export default function ListingDetail() {
+export default function ListingDetailView() {
   const { slug } = useParams();
   const [listing, setListing] = useState(null);
   const [nearby, setNearby] = useState([]);
@@ -123,7 +123,7 @@ export default function ListingDetail() {
 
   return (
     <article className="page-shell py-12">
-      <Seo
+      <SEO
         title={`${listing.street_address}, ${listing.city} TX`}
         description={
           listing.description?.slice(0, 180) ??

@@ -6,15 +6,15 @@ import { areaMetaFor } from "@/constants/routes/RouteMetaConstants";
 import { isConfigured } from "@/services/supabase/SupabaseService";
 import { fetchListings } from "@/services/listings/ListingService";
 import { breadcrumbSchema } from "@/utils/seo/SchemaUtility";
-import Seo from "@/components/app/Seo";
+import SEO from "@/components/app/SEO";
 import ListingCard from "@/components/listing/ListingCard";
 import CommunityCostPanel from "@/components/costs/CommunityCostPanel";
 import LazyMap from "@/components/listing/LazyMap";
 import Button from "@/components/ui/Button";
-import LeadForm from "@/components/LeadForm";
+import LeadForm from "@/components/leads/LeadForm";
 import NotFound from "@/pages/NotFound";
 
-export default function AreaDetail() {
+export default function AreaDetailView() {
   const { slug } = useParams();
   const area = areaBySlug(slug);
   const [listings, setListings] = useState([]);
@@ -36,7 +36,7 @@ export default function AreaDetail() {
 
   return (
     <div className="page-shell py-16">
-      <Seo
+      <SEO
         title={meta.title}
         description={meta.description}
         schema={breadcrumbSchema([

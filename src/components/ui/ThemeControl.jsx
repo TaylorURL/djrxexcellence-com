@@ -1,5 +1,5 @@
 import { Moon, Sun, SunMedium } from "lucide-react";
-import { useTheme } from "@/hooks/useTheme";
+import { useTheme } from "@/hooks/theme/useTheme";
 import { cn } from "@/utils/styles/ClassNameUtility";
 
 const faces = {

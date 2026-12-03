@@ -12,7 +12,7 @@ import {
 } from "@/utils/listings/ListingFilterUtility";
 import { breadcrumbSchema } from "@/utils/seo/SchemaUtility";
 import { agent, contactPhone, market } from "@/constants/site/SiteConfig";
-import Seo from "@/components/app/Seo";
+import SEO from "@/components/app/SEO";
 import ListingCard from "@/components/listing/ListingCard";
 import LazyMap from "@/components/listing/LazyMap";
 import FilterBar from "@/components/listing/FilterBar";
@@ -43,7 +43,7 @@ function RegionSkeleton() {
   );
 }
 
-export default function Listings() {
+export default function ListingsView() {
   const [params, setParams] = useSearchParams();
   const [listings, setListings] = useState([]);
   const [total, setTotal] = useState(0);
@@ -143,7 +143,7 @@ export default function Listings() {
 
   return (
     <div className="page-shell py-14">
-      <Seo
+      <SEO
         title={
           filters.city ? `Homes for Sale in ${filters.city}, TX` : "Listings"
         }

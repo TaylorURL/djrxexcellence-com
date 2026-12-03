@@ -1,12 +1,19 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { isConfigured } from "@/services/supabase/SupabaseService";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuth } from "@/hooks/auth/useAuth";
 import {
   addFavorite,
   fetchFavoriteIds,
   removeFavorite,
 } from "@/services/favorites/FavoriteService";
-import { FavoritesContext } from "@/context/FavoritesContext";
+
+export const FavoritesContext = createContext(null);
 
 export function FavoritesProvider({ children }) {
   const { user } = useAuth();

@@ -1,12 +1,19 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import {
   getClient,
   isConfigured,
   mayHaveSession,
   onClientReady,
 } from "@/services/supabase/SupabaseService";
-import { AuthContext } from "@/context/AuthContext";
 import { fetchProfile } from "@/services/profiles/ProfileService";
+
+export const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);

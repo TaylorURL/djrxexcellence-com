@@ -1,6 +1,6 @@
 import { contactPhone } from "@/constants/site/SiteConfig";
 import { faqSchema } from "@/utils/seo/SchemaUtility";
-import Seo from "@/components/app/Seo";
+import SEO from "@/components/app/SEO";
 import Button from "@/components/ui/Button";
 
 const faqs = [
@@ -46,10 +46,10 @@ const faqs = [
   },
 ];
 
-export default function Faq() {
+export default function FAQView() {
   return (
     <div className="page-shell py-16">
-      <Seo
+      <SEO
         title="Buyer and Seller FAQ"
         description="Down payments, option periods, surveys, flood insurance, asking price and closing timelines, answered for Dayton and Liberty County."
         schema={faqSchema(faqs)}

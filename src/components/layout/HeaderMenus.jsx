@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { areas } from "@/constants/areas/AreaConstants";
-import Art from "@/components/Art";
+import Art from "@/components/art/Art";
 
 const buySearches = [
   { to: "/listings", label: "All Listings" },

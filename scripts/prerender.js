@@ -84,7 +84,7 @@ function areaMeta(areaMetaFor) {
  * duplicate of the home page. The set is not knowable from the file tree the
  * way the areas are, so it comes from the same query the sitemap runs.
  *
- * Title and description match what `ListingDetail` hands `Seo`, so the bytes a
+ * Title and description match what `ListingDetail` hands `SEO`, so the bytes a
  * crawler reads and the head a visitor ends up with say the same thing. A build
  * with no credentials writes the static routes and nothing else, which is the
  * local case; the deploy that matters runs on Vercel, where both are set.

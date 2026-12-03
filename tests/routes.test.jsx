@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { AuthProvider } from "@/context/AuthProvider";
-import { FavoritesProvider } from "@/context/FavoritesProvider";
-import { CompareProvider } from "@/context/CompareProvider";
-import { ThemeProvider } from "@/context/ThemeProvider";
+import { AuthProvider } from "@/context/auth/AuthContext";
+import { FavoritesProvider } from "@/context/favorites/FavoritesContext";
+import { CompareProvider } from "@/context/compare/CompareContext";
+import { ThemeProvider } from "@/context/theme/ThemeContext";
 import App from "@/App";
 import { areaMetaFor, metaFor } from "@/constants/routes/RouteMetaConstants";
 import { areas } from "@/constants/areas/AreaConstants";
@@ -137,7 +137,7 @@ describe.skipIf(!isConfigured)("with a database configured", () => {
 
 /**
  * A crawler reads the description the build wrote and never runs the bundle,
- * so a page whose `Seo` call composes its own sentence can disagree with the
+ * so a page whose `SEO` call composes its own sentence can disagree with the
  * table `scripts/prerender.js` writes from, and nothing in the built HTML
  * shows it. These mount each route and read the head the bundle actually set.
  */

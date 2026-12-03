@@ -1,10 +1,10 @@
 import Button from "@/components/ui/Button";
-import Seo from "@/components/app/Seo";
+import SEO from "@/components/app/SEO";
 
 export default function NotFound() {
   return (
     <div className="page-shell py-28 text-center">
-      <Seo
+      <SEO
         title="Page Not Found"
         description="This page is not here. Everything currently for sale is on the listings page."
         noindex

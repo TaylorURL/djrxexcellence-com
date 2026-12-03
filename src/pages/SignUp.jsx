@@ -6,7 +6,7 @@ import {
 } from "@/services/supabase/SupabaseService";
 import Button from "@/components/ui/Button";
 import Field, { inputClasses } from "@/components/ui/Field";
-import Seo from "@/components/app/Seo";
+import SEO from "@/components/app/SEO";
 
 export default function SignUp() {
   const navigate = useNavigate();
@@ -39,7 +39,7 @@ export default function SignUp() {
 
   return (
     <div className="page-shell max-w-md py-20">
-      <Seo
+      <SEO
         title="Create an Account"
         description="Create an account to save homes, save searches, and ask questions on any listing."
         noindex

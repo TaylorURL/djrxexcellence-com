@@ -9,8 +9,8 @@ import {
   User,
   X,
 } from "lucide-react";
-import { useAuth } from "@/hooks/useAuth";
-import { useFavorites } from "@/hooks/useFavorites";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { useFavorites } from "@/hooks/favorites/useFavorites";
 import { areas } from "@/constants/areas/AreaConstants";
 import { NavPanel, NavTriggers } from "@/components/layout/NavMenu";
 import { agent, brokerage, contactPhone } from "@/constants/site/SiteConfig";

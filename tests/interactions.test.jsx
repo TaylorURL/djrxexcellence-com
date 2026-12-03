@@ -2,8 +2,11 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Lightbox from "@/components/listing/Lightbox";
-import { CompareProvider, COMPARE_LIMIT } from "@/context/CompareProvider";
-import { useCompare } from "@/hooks/useCompare";
+import {
+  CompareProvider,
+  COMPARE_LIMIT,
+} from "@/context/compare/CompareContext";
+import { useCompare } from "@/hooks/compare/useCompare";
 import ShareBar from "@/components/listing/ShareBar";
 
 const images = [

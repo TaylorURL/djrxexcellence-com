@@ -1,16 +1,16 @@
 import { metaFor } from "@/constants/routes/RouteMetaConstants";
 import { breadcrumbSchema } from "@/utils/seo/SchemaUtility";
-import Seo from "@/components/app/Seo";
+import SEO from "@/components/app/SEO";
 import AreaGrid from "@/components/home/AreaGrid";
 import CommunityCostCompare from "@/components/costs/CommunityCostCompare";
-import LeadForm from "@/components/LeadForm";
+import LeadForm from "@/components/leads/LeadForm";
 
-export default function Areas() {
+export default function AreasView() {
   const meta = metaFor("/areas");
 
   return (
     <div className="page-shell py-16">
-      <Seo
+      <SEO
         title={meta.title}
         description={meta.description}
         schema={breadcrumbSchema([

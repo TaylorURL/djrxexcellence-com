@@ -1,7 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { LayoutDashboard } from "lucide-react";
-import { useAuth } from "@/hooks/useAuth";
-import Seo from "@/components/app/Seo";
+import { useAuth } from "@/hooks/auth/useAuth";
+import SEO from "@/components/app/SEO";
 import Button from "@/components/ui/Button";
 import { cn } from "@/utils/styles/ClassNameUtility";
 
@@ -17,7 +17,7 @@ export default function AccountShell({ title, children }) {
 
   return (
     <div className="page-shell py-14">
-      <Seo title={title} noindex />
+      <SEO title={title} noindex />
       {/* The agent has an account here like anyone else, and these four tabs
           are the whole of it -- none of them leads to the side of the site he
           actually works in. */}

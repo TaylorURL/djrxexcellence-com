@@ -6,7 +6,7 @@ import ScrollToTop from "@/components/app/ScrollToTop";
 import PageFallback from "@/components/app/PageFallback";
 import PageError from "@/components/app/PageError";
 import { routes } from "@/constants/routes/RouteConstants";
-import Home from "@/pages/Home";
+import HomeView from "@/views/home/HomeView";
 
 // A chunk's name carries the hash of what is in it, so it belongs to the deploy
 // that wrote it and to no other. A tab left open across a release asks the next
@@ -28,15 +28,15 @@ function page(load) {
 // is the one nobody navigates to: it is the landing, so a split there costs the
 // first visitor a second round trip before anything but the skeleton exists.
 const pages = {
-  home: Home,
-  listings: page(() => import("@/pages/Listings")),
-  listingDetail: page(() => import("@/pages/ListingDetail")),
-  areas: page(() => import("@/pages/Areas")),
-  areaDetail: page(() => import("@/pages/AreaDetail")),
+  home: HomeView,
+  listings: page(() => import("@/views/listings/ListingsView")),
+  listingDetail: page(() => import("@/views/listings/ListingDetailView")),
+  areas: page(() => import("@/views/areas/AreasView")),
+  areaDetail: page(() => import("@/views/areas/AreaDetailView")),
   compare: page(() => import("@/pages/Compare")),
-  about: page(() => import("@/pages/About")),
-  contact: page(() => import("@/pages/Contact")),
-  faq: page(() => import("@/pages/Faq")),
+  about: page(() => import("@/views/company/AboutView")),
+  contact: page(() => import("@/views/company/ContactView")),
+  faq: page(() => import("@/views/company/FAQView")),
   privacy: page(() => import("@/pages/legal/Privacy")),
   terms: page(() => import("@/pages/legal/Terms")),
   accessibility: page(() => import("@/pages/legal/Accessibility")),

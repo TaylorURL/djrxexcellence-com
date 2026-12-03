@@ -9,7 +9,7 @@ import {
 } from "@/utils/costs/CarryingCostUtility";
 import { prevalenceLabel } from "@/constants/costs/CarryingCostConstants";
 import CostInputs from "@/components/costs/CostInputs";
-import { useCostInputs } from "@/hooks/useCostInputs";
+import { useCostInputs } from "@/hooks/costs/useCostInputs";
 import { CostLines } from "@/components/costs/CostBar";
 
 /**

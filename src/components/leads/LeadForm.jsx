@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuth } from "@/hooks/auth/useAuth";
 import { isConfigured } from "@/services/supabase/SupabaseService";
 import { submitLead } from "@/services/leads/LeadService";
 import { contactPhone } from "@/constants/site/SiteConfig";

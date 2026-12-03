@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuth } from "@/hooks/auth/useAuth";
 import { requireClient } from "@/services/supabase/SupabaseService";
 import { updateProfile } from "@/services/profiles/ProfileService";
 import AccountShell from "@/components/account/AccountShell";

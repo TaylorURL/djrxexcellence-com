@@ -24,7 +24,7 @@ function upsertLink(rel, href) {
   node.setAttribute("href", href);
 }
 
-export default function Seo({
+export default function SEO({
   title,
   description,
   image,

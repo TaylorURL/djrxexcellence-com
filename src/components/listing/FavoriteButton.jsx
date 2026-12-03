@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Heart } from "lucide-react";
-import { useAuth } from "@/hooks/useAuth";
-import { useFavorites } from "@/hooks/useFavorites";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { useFavorites } from "@/hooks/favorites/useFavorites";
 import { cn } from "@/utils/styles/ClassNameUtility";
 
 export default function FavoriteButton({

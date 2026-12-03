@@ -8,15 +8,15 @@ import {
   phoneLines,
 } from "@/constants/site/SiteConfig";
 import { agentSchema } from "@/utils/seo/SchemaUtility";
-import Seo from "@/components/app/Seo";
+import SEO from "@/components/app/SEO";
 import AgentPortrait from "@/components/agents/AgentPortrait";
 import Button from "@/components/ui/Button";
 import AreaGrid from "@/components/home/AreaGrid";
 
-export default function About() {
+export default function AboutView() {
   return (
     <div className="page-shell py-16">
-      <Seo
+      <SEO
         title={`About ${agent.name}`}
         description={`${agent.name} represents buyers and sellers across ${market.county} and the towns around it, out of ${brokerage.name} in ${market.primary}.`}
         schema={agentSchema()}

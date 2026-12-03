@@ -1,5 +1,12 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { CompareContext } from "@/context/CompareContext";
+import {
+  createContext,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+
+export const CompareContext = createContext(null);
 
 const STORAGE_KEY = "dj-compare";
 export const COMPARE_LIMIT = 4;

@@ -11,7 +11,7 @@ import {
   STATUS_LABELS,
 } from "@/utils/listings/ListingStatusUtility";
 import { areas } from "@/constants/areas/AreaConstants";
-import Seo from "@/components/app/Seo";
+import SEO from "@/components/app/SEO";
 import PageFallback from "@/components/app/PageFallback";
 import PhotoManager from "@/components/admin/PhotoManager";
 import Button from "@/components/ui/Button";
@@ -125,7 +125,7 @@ export default function ListingEditor() {
 
   return (
     <div className="page-shell max-w-4xl py-14">
-      <Seo title={isNew ? "Add a Listing" : "Edit Listing"} noindex />
+      <SEO title={isNew ? "Add a Listing" : "Edit Listing"} noindex />
 
       <button
         type="button"

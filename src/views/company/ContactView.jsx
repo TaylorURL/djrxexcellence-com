@@ -7,17 +7,17 @@ import {
   phoneLines,
 } from "@/constants/site/SiteConfig";
 import { agentSchema } from "@/utils/seo/SchemaUtility";
-import Seo from "@/components/app/Seo";
-import LeadForm from "@/components/LeadForm";
+import SEO from "@/components/app/SEO";
+import LeadForm from "@/components/leads/LeadForm";
 
-export default function Contact() {
+export default function ContactView() {
   const mapQuery = encodeURIComponent(
     `${brokerage.name}, ${brokerage.street}, ${brokerage.city}, ${brokerage.state} ${brokerage.zip}`,
   );
 
   return (
     <div className="page-shell py-16">
-      <Seo
+      <SEO
         title="Contact"
         description={`Reach ${agent.name} at ${brokerage.name} in ${market.primary}. Buying, selling, or still deciding, send the question and get the next step back.`}
         schema={agentSchema()}

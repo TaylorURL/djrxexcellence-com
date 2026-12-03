@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createElement } from "react";
 import { cleanup, fireEvent, render } from "@testing-library/react";
-import Art from "@/components/Art";
+import Art from "@/components/art/Art";
 
 /**
  * The reporter in the document head decides what a failed `<link>` means, and

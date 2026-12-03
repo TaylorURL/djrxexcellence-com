@@ -12,7 +12,7 @@ import {
   prevalenceLabel,
 } from "@/constants/costs/CarryingCostConstants";
 import CostInputs from "@/components/costs/CostInputs";
-import { useCostInputs } from "@/hooks/useCostInputs";
+import { useCostInputs } from "@/hooks/costs/useCostInputs";
 import CostBar, { CostLegend } from "@/components/costs/CostBar";
 import { cn } from "@/utils/styles/ClassNameUtility";
 

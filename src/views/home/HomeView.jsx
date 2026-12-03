@@ -6,14 +6,14 @@ import { isConfigured } from "@/services/supabase/SupabaseService";
 import { fetchListings } from "@/services/listings/ListingService";
 import { fetchPublishedTestimonials } from "@/services/testimonials/TestimonialService";
 import { agentSchema, publisherSchema } from "@/utils/seo/SchemaUtility";
-import Art from "@/components/Art";
-import Seo from "@/components/app/Seo";
+import Art from "@/components/art/Art";
+import SEO from "@/components/app/SEO";
 import ListingCard from "@/components/listing/ListingCard";
 import Hero from "@/components/home/Hero";
 import AreaGrid from "@/components/home/AreaGrid";
 import Testimonials from "@/components/home/Testimonials";
 import Button from "@/components/ui/Button";
-import LeadForm from "@/components/LeadForm";
+import LeadForm from "@/components/leads/LeadForm";
 
 const steps = [
   {
@@ -38,7 +38,7 @@ const steps = [
   },
 ];
 
-export default function Home() {
+export default function HomeView() {
   const [featured, setFeatured] = useState([]);
   const [testimonials, setTestimonials] = useState([]);
 
@@ -54,7 +54,7 @@ export default function Home() {
 
   return (
     <>
-      <Seo
+      <SEO
         title="Homes for Sale in Dayton, TX"
         description={`Buy and sell in Dayton, Texas and Liberty County with ${agent.name} of ${brokerage.name}. Search current listings, save your favorites, and find out what your home is worth.`}
         schema={[publisherSchema(), agentSchema()]}

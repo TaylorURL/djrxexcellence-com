@@ -6,7 +6,7 @@ import {
   fetchListingsByIds,
   coverImage,
 } from "@/services/listings/ListingService";
-import { useCompare } from "@/hooks/useCompare";
+import { useCompare } from "@/hooks/compare/useCompare";
 import {
   price,
   number,
@@ -16,7 +16,7 @@ import {
   propertyTypeLabel,
   statusLabel,
 } from "@/utils/listings/ListingStatusUtility";
-import Seo from "@/components/app/Seo";
+import SEO from "@/components/app/SEO";
 import PageFallback from "@/components/app/PageFallback";
 import Button from "@/components/ui/Button";
 
@@ -91,7 +91,7 @@ export default function Compare() {
 
   return (
     <div className="page-shell py-14">
-      <Seo
+      <SEO
         title="Compare Homes"
         description="Put up to four Dayton and Liberty County listings side by side on price, size, lot, taxes and school district."
         noindex
