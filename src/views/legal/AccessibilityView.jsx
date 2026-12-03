@@ -5,7 +5,7 @@ import {
 } from "@/constants/site/SiteConfig";
 import LegalPage from "@/components/legal/LegalPage";
 
-export default function Accessibility() {
+export default function AccessibilityView() {
   return (
     <LegalPage
       title="Accessibility Statement"

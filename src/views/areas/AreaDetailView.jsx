@@ -12,7 +12,7 @@ import CommunityCostPanel from "@/components/costs/CommunityCostPanel";
 import LazyMap from "@/components/listing/LazyMap";
 import Button from "@/components/ui/Button";
 import LeadForm from "@/components/leads/LeadForm";
-import NotFound from "@/pages/NotFound";
+import NotFoundView from "@/views/errors/NotFoundView";
 
 export default function AreaDetailView() {
   const { slug } = useParams();
@@ -26,7 +26,7 @@ export default function AreaDetailView() {
       .catch(() => setListings([]));
   }, [area]);
 
-  if (!area) return <NotFound />;
+  if (!area) return <NotFoundView />;
 
   const meta = areaMetaFor(area);
   const sectionHeading =

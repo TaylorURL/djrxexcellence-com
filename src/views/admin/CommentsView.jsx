@@ -17,7 +17,7 @@ const scopes = [
   { value: "all", label: "All" },
 ];
 
-export default function Comments() {
+export default function CommentsView() {
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [scope, setScope] = useState("visible");

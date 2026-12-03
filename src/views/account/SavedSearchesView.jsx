@@ -15,7 +15,7 @@ import PageFallback from "@/components/app/PageFallback";
 import AccountShell from "@/components/account/AccountShell";
 import Button from "@/components/ui/Button";
 
-export default function SavedSearches() {
+export default function SavedSearchesView() {
   const { user } = useAuth();
   const [searches, setSearches] = useState([]);
   const [loading, setLoading] = useState(true);

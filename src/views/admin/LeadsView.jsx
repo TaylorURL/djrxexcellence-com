@@ -26,7 +26,7 @@ const scopes = [
   { value: "all", label: "All" },
 ];
 
-export default function Leads() {
+export default function LeadsView() {
   const [leads, setLeads] = useState([]);
   const [loading, setLoading] = useState(true);
   const [scope, setScope] = useState("open");

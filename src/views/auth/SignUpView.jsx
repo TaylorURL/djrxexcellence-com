@@ -8,7 +8,7 @@ import Button from "@/components/ui/Button";
 import Field, { inputClasses } from "@/components/ui/Field";
 import SEO from "@/components/app/SEO";
 
-export default function SignUp() {
+export default function SignUpView() {
   const navigate = useNavigate();
   const location = useLocation();
   const [error, setError] = useState("");

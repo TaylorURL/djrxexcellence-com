@@ -11,7 +11,7 @@ import PageFallback from "@/components/app/PageFallback";
 import AccountShell from "@/components/account/AccountShell";
 import Button from "@/components/ui/Button";
 
-export default function Questions() {
+export default function QuestionsView() {
   const { user } = useAuth();
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);

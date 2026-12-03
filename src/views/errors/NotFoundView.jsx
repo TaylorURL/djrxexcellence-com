@@ -1,7 +1,7 @@
 import Button from "@/components/ui/Button";
 import SEO from "@/components/app/SEO";
 
-export default function NotFound() {
+export default function NotFoundView() {
   return (
     <div className="page-shell py-28 text-center">
       <SEO

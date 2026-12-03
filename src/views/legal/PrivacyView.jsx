@@ -5,7 +5,7 @@ import {
 } from "@/constants/site/SiteConfig";
 import LegalPage from "@/components/legal/LegalPage";
 
-export default function Privacy() {
+export default function PrivacyView() {
   return (
     <LegalPage
       title="Privacy Policy"

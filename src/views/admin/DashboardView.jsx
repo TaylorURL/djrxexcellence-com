@@ -19,7 +19,7 @@ const scopes = [
   { value: "draft", label: "Drafts" },
 ];
 
-export default function Dashboard() {
+export default function DashboardView() {
   const [listings, setListings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [scope, setScope] = useState("all");

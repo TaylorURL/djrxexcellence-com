@@ -31,7 +31,7 @@ function numberOrNull(value) {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
-export default function ListingEditor() {
+export default function ListingEditorView() {
   const { id } = useParams();
   const navigate = useNavigate();
   const isNew = id === "new";

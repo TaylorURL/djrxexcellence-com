@@ -8,7 +8,7 @@ import AccountShell from "@/components/account/AccountShell";
 import CompareTray from "@/components/listing/CompareTray";
 import Button from "@/components/ui/Button";
 
-export default function Saved() {
+export default function SavedView() {
   const { user } = useAuth();
   const { ids } = useFavorites();
   const [listings, setListings] = useState([]);

@@ -24,7 +24,7 @@ import { breadcrumbSchema, listingSchema } from "@/utils/seo/SchemaUtility";
 import { cn } from "@/utils/styles/ClassNameUtility";
 import SEO from "@/components/app/SEO";
 import PageFallback from "@/components/app/PageFallback";
-import ListingUnavailable from "@/pages/ListingUnavailable";
+import ListingUnavailable from "@/views/listings/parts/ListingUnavailable";
 import Gallery from "@/components/listing/Gallery";
 import LazyMap from "@/components/listing/LazyMap";
 import ListingCard from "@/components/listing/ListingCard";

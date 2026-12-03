@@ -22,7 +22,7 @@ const BLANK = {
   position: 0,
 };
 
-export default function Testimonials() {
+export default function TestimonialsView() {
   const [entries, setEntries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [draft, setDraft] = useState(null);

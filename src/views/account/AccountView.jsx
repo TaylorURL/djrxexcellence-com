@@ -7,7 +7,7 @@ import AccountShell from "@/components/account/AccountShell";
 import Button from "@/components/ui/Button";
 import Field, { inputClasses } from "@/components/ui/Field";
 
-export default function Account() {
+export default function AccountView() {
   const { user, profile, refreshProfile, signOut } = useAuth();
   const navigate = useNavigate();
   const [status, setStatus] = useState("");

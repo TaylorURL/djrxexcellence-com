@@ -60,7 +60,7 @@ const rows = [
   { label: "MLS Number", read: (listing) => listing.mls_number ?? "—" },
 ];
 
-export default function Compare() {
+export default function CompareView() {
   const { ids, remove, clear } = useCompare();
   const [listings, setListings] = useState([]);
   const [loading, setLoading] = useState(true);
