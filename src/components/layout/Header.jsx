@@ -9,14 +9,14 @@ import {
   User,
   X,
 } from "lucide-react";
-import { useAuth } from "@/hooks/useAuth";
-import { useFavorites } from "@/hooks/useFavorites";
-import { areas } from "@/data/areas";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { useFavorites } from "@/hooks/favorites/useFavorites";
+import { areas } from "@/constants/areas/AreaConstants";
 import { NavPanel, NavTriggers } from "@/components/layout/NavMenu";
-import { agent, brokerage, contactPhone } from "@/config/site";
+import { agent, brokerage, contactPhone } from "@/constants/site/SiteConfig";
 import BrandLockup from "@/components/ui/BrandLockup";
 import Button from "@/components/ui/Button";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 const flatLinks = [
   { to: "/about", label: "About" },
@@ -57,21 +57,8 @@ const MOBILE_PANEL_ID = "mobile-nav-panel";
 const barLink =
   "inline-flex h-11 items-center gap-1.5 rounded-xl px-2.5 text-sm font-semibold text-ink transition-colors duration-fast ease-out hover:bg-surface-sunken";
 
-/**
- * The site chrome: a status banner over one navigation bar.
- *
- * The banner carries where the office is and what number reaches it, which is
- * the pair a walk-in buyer wants and neither of which belongs among the
- * destinations. It is a banner rather than a second nav for that reason: every
- * account link lives in the bar below, so the top tier is never a row of places
- * to go.
- *
- * Past the first stretch of scroll the banner retracts and the bar docks to the
- * top. That is a CSS scroll timeline rather than a scroll listener, so it costs
- * no main-thread frame, and a browser without one keeps the banner in place.
- * Dismissing it sets `--banner-height` to zero, and every offset on the page is
- * measured from that token, so the chrome and the content close up together.
- */
+// The banner hides on scroll through a CSS scroll timeline, not JavaScript.
+// Offsets use `--banner-height`, which closing the banner sets to zero.
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState(null);
@@ -86,9 +73,8 @@ export default function Header() {
     setOpen(false);
   }, [pathname]);
 
-  /* The thumb rail stands down while the menu is open. Both are pinned to the
-     bottom of the same screen, and the rail's two actions are already rows in
-     the menu, so leaving it up covers the last of them with a copy of itself. */
+  /* Hides the thumb rail while the menu is open; otherwise it covers the
+     menu's last rows, which repeat its buttons. */
   useEffect(() => {
     document.documentElement.dataset.menuOpen = open ? "true" : "false";
   }, [open]);
@@ -199,9 +185,8 @@ export default function Header() {
                 Sign In
               </Link>
             )}
-            {/* The dashboard is where the agent works, so it takes the loud
-                action, and Get in Touch stands down for him: he is the person
-                that button writes to. */}
+            {/* The agent sees Dashboard instead of Get in Touch, since that
+                button sends messages to the agent. */}
             {isAgent ? (
               <Button to="/admin" size="md" variant="navy" className="ml-2">
                 <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
@@ -228,10 +213,8 @@ export default function Header() {
 
         <NavPanel open={menu} />
 
-        {/* The panel is always in the document so the hamburger's aria-controls
-            points at something a reader's software can find, closed or open.
-            Only one display class is applied at a time: Tailwind emits .hidden
-            after .block, so carrying both would hold the panel shut. */}
+        {/* Always rendered so aria-controls has a target. Use one display class at a
+            time: .hidden comes after .block, so an element with both keeps the panel shut. */}
         <div
           id={MOBILE_PANEL_ID}
           className={cn(
@@ -327,8 +310,8 @@ export default function Header() {
                   Sign In
                 </Button>
               )}
-              {/* Same reason the bar drops it: the agent is who this button
-                  writes to, and the dashboard is listed above. */}
+              {/* Hidden for the agent, as in the bar: it sends messages to the
+                  agent. */}
               {isAgent ? null : (
                 <Button
                   to="/contact"

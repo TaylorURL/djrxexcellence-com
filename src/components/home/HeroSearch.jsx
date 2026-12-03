@@ -1,24 +1,19 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Search } from "lucide-react";
-import { areas } from "@/data/areas";
-import { SEARCH_HINT } from "@/lib/listingFilters";
-import { price } from "@/lib/format";
+import { areas } from "@/constants/areas/AreaConstants";
+import { SEARCH_HINT } from "@/utils/listings/ListingFilterUtility";
+import { price } from "@/utils/formatting/FormatUtility";
 import Button from "@/components/ui/Button";
 import { inputClassesDark } from "@/components/ui/Field";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 const priceCaps = [200000, 300000, 400000, 500000, 750000, 1000000];
 
 const fieldClasses = cn(inputClassesDark, "h-12 px-4");
 
-/**
- * The hero's way into the listings query.
- *
- * Two controls rather than the full filter set: the ten filters live on the
- * listings page behind their own disclosure, and repeating them here turns the
- * first thing a visitor sees into a form to fill in.
- */
+// Only two controls on purpose; the full filters are on the listings page, so
+// the home page doesn't open with a long form.
 export default function HeroSearch() {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");

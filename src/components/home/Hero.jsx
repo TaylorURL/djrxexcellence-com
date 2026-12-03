@@ -1,6 +1,6 @@
-import { agent, brokerage, market } from "@/config/site";
-import AgentPortrait from "@/components/AgentPortrait";
-import Art from "@/components/Art";
+import { agent, brokerage, market } from "@/constants/site/SiteConfig";
+import AgentPortrait from "@/components/agents/AgentPortrait";
+import Art from "@/components/art/Art";
 import HeroSearch from "@/components/home/HeroSearch";
 
 export default function Hero() {

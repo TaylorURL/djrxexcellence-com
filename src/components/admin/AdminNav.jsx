@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 const tabs = [
   { to: "/admin", label: "Listings", end: true },

@@ -1,15 +1,5 @@
-/**
- * Draws public/art/terrain.svg, the contour lines behind the hero.
- *
- * Run with `npm run terrain` and commit the result. The field is seeded, so the
- * same seed always draws the same land and the file only changes when someone
- * means it to.
- *
- * The lines are real contours rather than stacked waves: a value-noise height
- * field is sampled on a grid, and marching squares walks each iso level to
- * produce the nested closed loops a topographic map actually has. Waves read as
- * a pattern; contours read as ground.
- */
+// Draws public/art/terrain.svg, the contour lines behind the hero. Run
+// `npm run terrain` and commit; the same seed always draws the same file.
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -190,12 +180,8 @@ function segmentsAt(values, iso) {
   return segments;
 }
 
-/**
- * Chains segments end to end into polylines.
- *
- * Emitting each segment as its own path would repeat both endpoints for every
- * step of every contour, which is most of the file.
- */
+// Joins segments into polylines. One path per segment would repeat every
+// endpoint, which would be most of the file.
 function chain(segments) {
   const ends = new Map();
   for (const segment of segments) {

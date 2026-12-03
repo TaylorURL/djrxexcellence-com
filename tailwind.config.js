@@ -1,10 +1,10 @@
 import animate from "tailwindcss-animate";
 
-/** Resolves a colour token from src/index.css, keeping the opacity modifier. */
+/** Resolves a colour token from src/styles/index.css, keeping the opacity modifier. */
 const channel = (name) => `rgb(var(${name}) / <alpha-value>)`;
 
 export default {
-  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  content: ["./index.html", "./src/**/*.{js,jsx}", "!./src/**/__tests__/**"],
   theme: {
     extend: {
       colors: {

@@ -1,11 +1,5 @@
-/**
- * Derives every brand file the site serves from public/brand/remax-2025.svg.
- *
- * Run with `npm run brand` and commit what it writes. The lockup splits into a
- * pin and a wordmark, and the pin alone is what a browser tab, a home screen
- * icon and a PWA icon get: the full lockup is nearly four times wider than it is
- * tall, so a square crop of it renders as a smear at 16px.
- */
+// Builds every brand file from public/brand/remax-2025.svg; run `npm run brand`
+// and commit. Icons use the pin alone: the full logo is too wide for a square.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

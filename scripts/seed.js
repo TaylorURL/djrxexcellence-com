@@ -1,11 +1,5 @@
-/**
- * Seeds the project with sample inventory and proves the row-level policies
- * behave, by doing every write through the same client the browser uses rather
- * than through the service role.
- *
- * Sample listings carry a SAMPLE- MLS number so they are unmistakable in the
- * dashboard. `npm run seed -- --teardown` removes them and their photos.
- */
+// Seeds sample listings through the browser client, not the service role, so
+// the writes go through the same policies. `--teardown` removes them.
 import { createClient } from "@supabase/supabase-js";
 import { listingPhotos } from "./seed-images.js";
 

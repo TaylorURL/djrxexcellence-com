@@ -1,10 +1,5 @@
-/**
- * Renders public/social-card.png, the 1200x630 image a link preview shows.
- *
- * Run with `npm run social-card` when the headline, the agent details or the
- * headshot change, and commit what it writes. Rendering happens here rather
- * than at build time so the card is reviewable in a diff.
- */
+// Renders public/social-card.png, the link preview image. Run
+// `npm run social-card` when the headline, details or headshot change.
 import { Buffer } from "node:buffer";
 import { readFile } from "node:fs/promises";
 import path from "node:path";

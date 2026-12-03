@@ -34,7 +34,16 @@ export default [
     },
   },
   {
-    files: ["tests/**/*.{js,jsx}", "vitest.config.js"],
+    // A context file holds its context and exports its provider.
+    files: ["src/context/**/*.jsx"],
+    rules: { "react-refresh/only-export-components": "off" },
+  },
+  {
+    files: [
+      "**/__tests__/**/*.{js,jsx}",
+      "vitest.setup.js",
+      "vitest.config.js",
+    ],
     languageOptions: {
       globals: { ...globals.browser, ...globals.node },
     },

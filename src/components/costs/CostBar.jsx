@@ -1,5 +1,5 @@
-import { price } from "@/lib/format";
-import { costSegments, costViews } from "@/lib/carryingCost";
+import { price } from "@/utils/formatting/FormatUtility";
+import { costSegments, costViews } from "@/utils/costs/CarryingCostUtility";
 
 /** Written out rather than interpolated, so Tailwind's scanner sees them. */
 const fills = {
@@ -9,14 +9,8 @@ const fills = {
   districts: "bg-cost-districts",
 };
 
-/**
- * One town's monthly payment as a stacked bar.
- *
- * `scale` is the largest total on the chart rather than this row's own, so
- * every bar on a page is measured against the same axis and two rows can be
- * compared by length. The bar is decoration over a figure that is also printed
- * beside it, so it carries no label of its own for a screen reader to repeat.
- */
+// `scale` is the largest total on the chart, so all bars share one axis. The
+// bar has no label because the same number is printed beside it.
 export default function CostBar({ row, scale, view = costViews[0] }) {
   const total = row[view.total];
   const width = scale > 0 ? (total / scale) * 100 : 0;
@@ -59,12 +53,7 @@ export function CostLegend({ className, segments = costSegments }) {
   );
 }
 
-/**
- * The same four parts as a list of figures, for one town on its own.
- *
- * A single bar cannot be compared against anything, so where only one town is
- * in view the segments are worth more as numbers than as widths.
- */
+/** The same four parts as numbers, for one town shown alone. */
 export function CostLines({ row }) {
   return (
     <dl className="space-y-2 text-sm">

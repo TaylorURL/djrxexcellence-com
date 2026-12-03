@@ -1,0 +1,10 @@
+{
+  "src": ["src", "api"],
+  "entry": ["src/main.jsx", "src/App.jsx"],
+  "acronyms": ["SEO", "FAQ", "CTA"],
+  "names": ["Trenton", "Trent", "Taylor", "Dylan"],
+  "keep": ["api"],
+  "keepWhy": {
+    "api": "Vercel serves each file under api/ at the URL its path spells (api/version.js is /api/version), and the rewrite in vercel.json leaves api/ out. No outside caller of this site's /api/ was found: TaylorURL/.github's live.sh never reads /api/version and smoke.mjs only skips /api/ paths."
+  }
+}

@@ -1,24 +1,18 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
-import { duesRange, price } from "@/lib/format";
+import { duesRange, price } from "@/utils/formatting/FormatUtility";
 import {
   communityMonthly,
   compareCommunities,
   costsBySlug,
-} from "@/lib/carryingCost";
-import { prevalenceLabel } from "@/data/carryingCosts";
+} from "@/utils/costs/CarryingCostUtility";
+import { prevalenceLabel } from "@/constants/costs/CarryingCostConstants";
 import CostInputs from "@/components/costs/CostInputs";
-import { useCostInputs } from "@/hooks/useCostInputs";
+import { useCostInputs } from "@/hooks/costs/useCostInputs";
 import { CostLines } from "@/components/costs/CostBar";
 
-/**
- * Where this town lands among the eight at the same price.
- *
- * A monthly figure on its own says nothing, so the rank is computed against
- * the whole set rather than reported as a number the reader has to weigh
- * alone.
- */
+/** Where this town ranks among all the towns at the same price. */
 function useRank(values, slug) {
   return useMemo(() => {
     const rows = compareCommunities(values);

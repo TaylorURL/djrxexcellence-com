@@ -1,0 +1,58 @@
+import { requireClient, selectFrom } from "@/services/supabase/SupabaseService";
+
+const SELECT = `
+  id, author_name, author_location, transaction_kind, quote, rating,
+  is_published, position, created_at
+`.replace(/\s+/g, "");
+
+export async function fetchPublishedTestimonials(limit) {
+  const { rows } = await selectFrom("testimonials", [
+    ["select", SELECT],
+    ["is_published", "eq.true"],
+    ["order", "position.asc,created_at.desc"],
+    ...(limit ? [["limit", String(limit)]] : []),
+  ]);
+  return rows;
+}
+
+export async function fetchAllTestimonials() {
+  const supabase = await requireClient();
+  const { data, error } = await supabase
+    .from("testimonials")
+    .select(SELECT)
+    .order("position", { ascending: true })
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data ?? [];
+}
+
+export async function saveTestimonial(testimonial) {
+  const supabase = await requireClient();
+  const { data, error } = await supabase
+    .from("testimonials")
+    .upsert(testimonial)
+    .select(SELECT)
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+// An update, not `saveTestimonial`'s upsert: an upsert of only id and flag
+// fails the not-null `author_name` and `quote` columns.
+export async function setTestimonialPublished(id, published) {
+  const supabase = await requireClient();
+  const { data, error } = await supabase
+    .from("testimonials")
+    .update({ is_published: published })
+    .eq("id", id)
+    .select(SELECT)
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function deleteTestimonial(id) {
+  const supabase = await requireClient();
+  const { error } = await supabase.from("testimonials").delete().eq("id", id);
+  if (error) throw error;
+}

@@ -1,15 +1,9 @@
 import { MessageSquare, Phone } from "lucide-react";
 import Button from "@/components/ui/Button";
-import { contactPhone } from "@/config/site";
+import { contactPhone } from "@/constants/site/SiteConfig";
 
-/**
- * The two actions a phone keeps under the thumb.
- *
- * Both of them are how a buyer out here actually starts: a call to the number
- * on the sign, or a message about one address. Reaching either through the bar
- * costs a scroll back to the top of whatever listing they are reading, and the
- * listing is the reason they are calling.
- */
+// Call and message buttons pinned to the bottom on phones, so a buyer reading
+// a listing doesn't have to scroll back up to reach them.
 export default function ThumbRail() {
   return (
     <div className="thumb-rail fixed inset-x-0 bottom-0 z-rail border-t border-surface-line bg-surface lg:hidden">

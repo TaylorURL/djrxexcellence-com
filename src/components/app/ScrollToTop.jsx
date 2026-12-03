@@ -1,13 +1,8 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-/**
- * Puts a newly opened route at the top, or at the section a link named.
- *
- * The browser resolves a hash against the document it already has, so a link
- * carrying one into a route the router has yet to render finds nothing.
- * Scrolling happens here, after that render, instead.
- */
+// Scrolls to the top, or to the #section a link names. Done here after render,
+// because the browser looks for the hash before the new page exists.
 export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
 

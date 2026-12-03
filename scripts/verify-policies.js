@@ -1,11 +1,5 @@
-/**
- * Exercises the row-level policies against a live project, as an anonymous
- * visitor, a member and the agent in turn, and reports each expectation.
- *
- * Every call goes through the browser client and the publishable key, so a pass
- * here is the same path a visitor takes. Nothing is left behind: the comment,
- * favorite, saved search and lead it writes are removed at the end.
- */
+// Checks the row-level policies on a live project as a visitor, a member and
+// the agent, through the browser client. Removes everything it writes.
 import { createClient } from "@supabase/supabase-js";
 
 const url = process.env.VITE_SUPABASE_URL;
@@ -50,10 +44,8 @@ async function main() {
   record("agent signs in", Boolean(agent.user));
   record("member signs in", Boolean(member.user));
 
-  // The lead this run files is removed at the end, but a check that throws
-  // rather than recording a failure skips that. Clearing at the start as well
-  // means the next run collects whatever the last one left, so a run that dies
-  // halfway costs one stale row rather than one per attempt.
+  // Also cleared at the start, so a run that crashed before its cleanup leaves
+  // only one stale lead behind.
   await agent.supabase
     .from("leads")
     .delete()

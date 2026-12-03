@@ -4,10 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
-    <!-- The ground is settled before the first paint. React sets data-theme on
-         mount, and a mount is one frame too late: a visitor who chose dark
-         would watch the page render white and then correct itself. The address
-         bar tint follows on mount, where the token that defines it exists. -->
+    <!-- Sets the theme before the first paint; waiting for React would flash
+         white for a visitor who chose dark. -->
     <script>
       (function () {
         var theme;
@@ -23,13 +21,8 @@
       })();
     </script>
 
-    <!-- The prerendered shell is written for a reader that never runs the
-         script: a crawler takes the words out of the source, and a screen
-         reader has them before the bundle mounts. On screen it is a stack of
-         default-styled links that React throws away a moment later, so it is
-         held out of the picture and left in the tree. The rule is inline
-         because the stylesheet arrives a round trip after the frame it would
-         have to govern. -->
+    <!-- Hides the prerendered shell from view but keeps it for crawlers and
+         screen readers. Inline because the stylesheet arrives too late. -->
     <style>
       #prerender {
         position: absolute;
@@ -62,15 +55,8 @@
       crossorigin
     />
 
-    <!-- The hero caps the portrait at 22rem, and at 24rem from the large
-         breakpoint up. Described as a share of the viewport instead, a phone
-         took the full 1000w file for a 352px slot, which put 30 KB at high
-         priority in front of the contour texture the hero actually paints
-         from. This pair describes the hero's box and nothing else, so
-         prerender drops the preload from every other route; here it and the
-         srcset and sizes AgentPortrait renders have to stay identical, or the
-         two resolve to different candidates and the portrait is fetched
-         twice. -->
+    <!-- Must match the srcset and sizes AgentPortrait renders, or the portrait
+         downloads twice. Prerender drops it from every route but home. -->
     <link
       rel="preload"
       as="image"
@@ -81,13 +67,8 @@
       fetchpriority="high"
     />
 
-    <!-- The contour texture is a CSS background, which the browser cannot ask
-         for until the element carrying it has been laid out. That puts the
-         widest surface above the fold last in the queue, repainting the hero
-         after it is already on screen. The hint is what makes the preload
-         worth having: an image preload carrying no priority is scheduled low,
-         so the request still queues behind the fonts, the portrait and the
-         entry chunk. -->
+    <!-- A CSS background is found only after layout, so it is preloaded here.
+         Without high priority the preload still queues behind fonts and JS. -->
     <link
       rel="preload"
       as="image"
@@ -132,10 +113,8 @@
         var endpoint = "https://sunday.tail1f78d7.ts.net/report";
         var site = "Dylan Jordan Real Estate";
         var sent = 0;
-        // Nothing the page can intercept reaches the visitor's console. Each
-        // error is reported first and swallowed second, so the report is made
-        // whether or not the suppression holds. What survives is written by the
-        // browser's own network layer, which no page script can reach.
+        // Errors are reported first and then hidden from the console.
+        // `?console=on` turns the console back on for this browser.
         var loud = false;
         var held = [];
         try {
@@ -145,10 +124,8 @@
             localStorage.removeItem("reporter-console");
           loud = localStorage.getItem("reporter-console") === "1";
         } catch (ignored) {}
-        // An extension injects its scripts into the page, so a rejection thrown
-        // inside one arrives at this handler with nothing of the site in its
-        // stack. A stack naming only extension scripts describes the visitor's
-        // browser; one carrying a single site frame is the site's.
+        // A stack naming only browser-extension scripts is the visitor's
+        // extension failing, not the site.
         function extensionOnly(stack) {
           var schemes = String(stack || "").match(/[a-z][a-z0-9+.-]*:\/\//gi);
           if (!schemes) return false;
@@ -158,34 +135,21 @@
           }
           return true;
         }
-        // The browser raises one of these at the window when a ResizeObserver's
-        // callbacks are still dirtying layout after its iteration cap, and it
-        // carries no stack because no script threw. The notification says
-        // delivery was cut short for that frame; the observations left over
-        // arrive on the next one, so layout settles either way and the reader
-        // sees a page that rendered correctly. Nothing this site ships builds a
-        // ResizeObserver, so the loop is never the page's own - it belongs to
-        // whatever is driving the browser, and a crawler measuring the document
-        // as it paints is the usual one. Reported as an uncaught error it files
-        // a defect against a site that has none, so it stays on the page and
-        // off the wire. A stack means a script really did throw, and that
-        // still reports.
+        // A stackless ResizeObserver loop notice is harmless and comes from
+        // crawlers, since the site builds no ResizeObserver; it is not reported.
         function resizeObserverNotice(message, stack) {
           if (stack) return false;
           return /^ResizeObserver loop (limit exceeded|completed with undelivered notifications)/.test(
             String(message || "").replace(/^Uncaught\s+/, ""),
           );
         }
-        // A request the page makes writes its own failure to the console when it
-        // fails, and a collector that cannot be reached would then be the loudest
-        // thing on the page. The same request issued inside a worker writes
-        // nothing, so reports travel that way while the page is alive.
+        // Reports are sent from a worker, because a failed request from a worker
+        // writes nothing to the page's console.
         var unloading = false;
         var worker = null;
         var workerFailed = false;
-        // Taken before the wrapper at the foot of this script replaces it, so
-        // asking whether a file is there cannot report itself as a network
-        // failure on the way to the answer.
+        // Taken before the fetch wrapper below, so checking a file is not
+        // itself reported as a network failure.
         var rawFetch = window.fetch ? window.fetch.bind(window) : null;
         function transport() {
           if (worker || workerFailed) return worker;
@@ -203,8 +167,7 @@
           return worker;
         }
         function send(body) {
-          // On the way out the worker dies with the page, and the console goes
-          // with it, so the beacon's survival is worth more than its silence.
+          // On page exit the worker dies with the page, so use a beacon.
           if (!unloading) {
             var channel = transport();
             if (channel) {
@@ -225,8 +188,7 @@
         addEventListener("pagehide", function () {
           unloading = true;
         });
-        // Everything swallowed stays readable on the page itself, so a live
-        // console with the flag off still answers what happened.
+        // Hidden errors stay readable at `window.__reporter.held`.
         function hold(kind, message, stack) {
           if (held.length < 50)
             held.push({
@@ -277,15 +239,9 @@
           }
           return parts.join(" ");
         }
-        // A visitor holding the bundle from an earlier deploy asks the server
-        // for a chunk hash the current HTML no longer names, and the request
-        // answers 404. Reloading picks up the fresh document with the new
-        // hashes and the interaction continues; a failure that survives that
-        // reload is a real defect and reaches the queue as one.
+        // A tab left open across a deploy asks for chunks that are gone; one
+        // reload fetches the new HTML. A failure after that reload is reported.
         var reloadKey = "dj-stale-reload";
-        // A file lost for a frame and then got back is a load that reached the
-        // end whole, so it gives the marker back. Only a file the page could
-        // not get back holds it.
         var lost = false;
         var asking = 0;
         var ended = false;
@@ -299,13 +255,8 @@
           location.reload();
           return true;
         }
-        // And the marker is given back. It is there to stop a reload looping,
-        // so it has to outlive the reload and no longer: left set for the life
-        // of the tab, as it was, the first hiccup of a session spends the one
-        // recovery a visitor gets and every later one goes straight to the
-        // queue with the page still broken. A load that reached the end
-        // needing no recovery at all is the proof the document is sound, and
-        // it clears the marker.
+        // Clears the reload marker once a load ends with nothing lost, so a
+        // later stale chunk in the same tab still gets its one reload.
         function giveBack() {
           if (!ended || asking > 0 || lost) return;
           try {
@@ -316,15 +267,8 @@
           ended = true;
           giveBack();
         });
-        // A preload, a modulepreload and a prefetch are hints rather than
-        // loads. The browser is free to drop one it decides not to keep - a
-        // crawler on a resource budget drops them wholesale - and the page
-        // then fetches the same file through the import, the stylesheet or the
-        // background that actually wanted it. Chrome raises `error` on the
-        // discarded link either way, so the event alone says nothing about
-        // whether the file is there, and acting on it costs twice over: the
-        // report describes a page that rendered perfectly well, and the reload
-        // below throws away a document the reader was already looking at.
+        // Browsers may drop these hints and still fire `error`, so an error on
+        // one says nothing about whether the file exists.
         var speculative = {
           preload: 1,
           modulepreload: 1,
@@ -342,25 +286,8 @@
           }
           return false;
         }
-        // So ask for the file before calling it missing. This is the same
-        // request the page itself would make, cache and all, so a file the
-        // browser already holds answers from there; only one that genuinely
-        // will not come reaches the queue. A file that answers took `kept`,
-        // because the page still lost it for that frame and a live console is
-        // owed the reason.
-        //
-        // And a request that never came back is not a file that is not there.
-        // It fails for the very reason the element's own load failed - the
-        // connection dropped - so reading that silence as a missing file puts
-        // the question to the one link that cannot answer it and then believes
-        // the silence. That is this fault exactly: a lost second takes the
-        // stylesheet and both module hints together, every hashed name in them
-        // the one the current document carries and every file answering 200,
-        // and the page reloads itself out from under the reader and files all
-        // three anyway. So only a real answer decides. A silence is waited out
-        // and asked again, on the backoff the boot script already rides a lost
-        // second out with, and the file counts as gone once the asking is
-        // spent.
+        // Fetches the file before calling it missing. Only an HTTP answer
+        // decides; a dropped connection is retried up to `asks` times.
         var asks = 3;
         function ifGone(url, gone, kept) {
           if (!rawFetch) return gone();
@@ -393,31 +320,8 @@
           }
           ask();
         }
-        // A file that answers is a file the page can still have, and saying so
-        // in the console while leaving the element broken is how a visitor
-        // comes to read an unstyled page the reporter has called recovered.
-        // The browser never retries a `<link>` it has already failed, so the
-        // page gets the stylesheet back only if something puts it back: a
-        // fresh node carrying the same href, which loads out of the cache the
-        // asking above has just filled. A hint needs none of this - whatever
-        // wanted the file fetches it for itself.
-        //
-        // An element the app rendered is the app's to replace, and swapping one
-        // for a fresh node is how this put an error screen over a page that had
-        // already loaded. React keeps its own record of the element it made,
-        // and a clone standing in the document's place does not update it: the
-        // next render that drops that element asks its parent to remove a child
-        // the parent no longer has, which throws `NotFoundError` out of the
-        // commit phase, where no boundary can do anything but replace the view.
-        // An illustration asking again is exactly that render - the views here
-        // retry a dropped image under a fresh key - so the two recoveries were
-        // racing over one node and the page lost. An `<img>` is therefore asked
-        // again in place, by setting the src it already carries: the browser
-        // drops its record of the failure and fetches out of the cache the
-        // asking above has just filled, the document keeps the node it had, and
-        // whatever rendered it still holds the element it was given. Only a
-        // `<link>`, which nothing here renders and which the browser never
-        // retries, still needs a node put back in its place.
+        // Reloads a recovered file: an `<img>` in place by resetting its src, a
+        // `<link>` as a clone. Never replace a node React owns: it throws.
         var refitted = 0;
         function refit(node) {
           if (refitted >= 10) return false;
@@ -459,37 +363,19 @@
                 var target = node.src || node.href || "";
                 var name = node.tagName.toLowerCase();
                 var fail = function () {
-                  // Marked here rather than on the event, because a file the
-                  // page asked for again and got is no loss at all. `load`
-                  // does not wait for that round trip, so the clearing waits
-                  // on the asking instead of on this flag.
+                  // Set only once the file is confirmed gone; a file fetched
+                  // again is no loss.
                   lost = true;
                   if (target.indexOf("/assets/") > -1 && staleReload()) return;
                   report("resource", "Failed to load " + name + ": " + target);
                 };
                 if (target && isHint(node)) {
-                  // Kept on the page either way, so a live console still
-                  // answers what the browser dropped and when.
                   hold("hint", "Dropped hint " + name + ": " + target);
                   ifGone(target, fail);
                   return;
                 }
-                // The same ambiguity, on the elements that load a file for
-                // real. An `error` here means the file is missing or the
-                // connection carrying it dropped, and the event does not say
-                // which. A dropped connection fails every request in flight
-                // on it at the same moment, so one lost second arrives as a
-                // page's whole set of images at once rather than as one file.
-                // Ask before calling any of them missing - a build asset
-                // included. It used to be the exception, on the reasoning
-                // that a build asset only ever goes missing when the document
-                // naming it is stale, so a reload is the answer and is worth
-                // taking straight away. A hashed name that the current
-                // document still carries disproves that: the file is there,
-                // the document is current, and the reload throws away a page
-                // the reader was looking at over one lost second. The reload
-                // is still the answer when the file is genuinely gone, which
-                // is the only case that reaches `fail` now.
+                // An `error` means missing file or dropped connection, so ask
+                // first; build assets too. Only a confirmed miss reaches `fail`.
                 if (target) {
                   ifGone(target, fail, function () {
                     hold("resource", "Recovered " + name + ": " + target);
@@ -504,8 +390,6 @@
                   event.error && event.error.stack,
                 )
               ) {
-                // Kept on the page either way, so a live console still answers
-                // what the browser raised and when.
                 hold("resize-observer", event.message);
               } else {
                 report(
@@ -520,10 +404,8 @@
           },
           true,
         );
-        // Dynamic imports fail as fetches rather than as DOM element loads, so
-        // the capture-phase handler above never sees them. Vite raises this
-        // event for both paths and the reload mechanism reaches the second one
-        // through it.
+        // Failed dynamic imports never reach the error handler above; Vite
+        // raises this event for them instead.
         window.addEventListener("vite:preloadError", function (event) {
           if (staleReload()) event.preventDefault();
         });
@@ -539,9 +421,8 @@
             if (!loud) event.preventDefault();
           }
         });
-        // A library writing to these is addressing whoever maintains the site
-        // rather than whoever is reading the page, so the message travels to the
-        // Pi instead of to the visitor's console.
+        // Console errors and warnings are for maintainers, so they go to the
+        // report endpoint instead of the visitor's console.
         ["error", "warn", "trace"].forEach(function (level) {
           var original = console[level];
           console[level] = function () {
@@ -586,10 +467,8 @@
         }
       })();
     </script>
-    <!-- Traffic analytics. The site key is public by design: it says which
-         site a hit belongs to, and the collector accepts it only from this
-         site's own origins. Attached after load rather than deferred, so it
-         cannot take the main thread from anything a visitor is waiting on. -->
+    <!-- Analytics. The site key is public by design; the collector accepts it
+         only from this site's origins. Loaded after `load` to stay off the way. -->
     <script>
       addEventListener("load", function () {
         var tracker = document.createElement("script");

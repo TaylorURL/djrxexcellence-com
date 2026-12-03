@@ -16,9 +16,8 @@ npm-debug.log*
 Thumbs.db
 desktop.ini
 
-# Secrets and key material. The rules above cover .env, .env.local and the
-# per-mode locals; this catches every other suffix, and .env.production would
-# carry the seed accounts' passwords. The example file stays tracked.
+# Secrets: every other .env file (one could hold the seed passwords) and key
+# files. The example file stays tracked.
 .env.*
 !.env.example
 *.pem
