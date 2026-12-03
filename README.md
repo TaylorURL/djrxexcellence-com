@@ -24,7 +24,7 @@ Most visitors never sign in, so the Supabase SDK isn't loaded for them. `mayHave
 
 `scripts/prerender.js` reads listings from the database at build time, the same set the sitemap publishes, so every URL in the sitemap has a real document behind it.
 
-The map is Leaflet on OpenStreetMap tiles, in its own chunk. The town comparison stacks principal and interest, taxes, insurance and MUD, PID and HOA fees from `src/data/carryingCosts.js`, with the parts that change between towns grouped at one end of the bar.
+The map is Leaflet on OpenStreetMap tiles, in its own chunk. The town comparison stacks principal and interest, taxes, insurance and MUD, PID and HOA fees from `src/constants/costs/CarryingCostConstants.js`, with the parts that change between towns grouped at one end of the bar.
 
 <details>
 <summary>Running it locally</summary>

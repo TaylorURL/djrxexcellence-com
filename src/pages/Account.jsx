@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { requireClient } from "@/lib/supabase";
-import { updateProfile } from "@/services/profiles";
+import { requireClient } from "@/services/supabase/SupabaseService";
+import { updateProfile } from "@/services/profiles/ProfileService";
 import AccountShell from "@/components/account/AccountShell";
 import Button from "@/components/ui/Button";
 import Field, { inputClasses } from "@/components/ui/Field";

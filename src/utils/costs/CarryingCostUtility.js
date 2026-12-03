@@ -1,11 +1,14 @@
-import { monthlyPrincipalAndInterest, nonNegative } from "@/lib/mortgage";
+import {
+  monthlyPrincipalAndInterest,
+  nonNegative,
+} from "@/utils/costs/MortgageUtility";
 import {
   communityCosts,
   costsBySlug,
   mudAddOn,
   pidAddOn,
-} from "@/data/carryingCosts";
-import { areaBySlug } from "@/data/areas";
+} from "@/constants/costs/CarryingCostConstants";
+import { areaBySlug } from "@/constants/areas/AreaConstants";
 
 /**
  * The parts of a monthly payment, in the order they stack in the chart.

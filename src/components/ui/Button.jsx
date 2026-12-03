@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 const variants = {
   primary: "bg-brand-red text-on-accent shadow-card hover:bg-brand-red-deep",

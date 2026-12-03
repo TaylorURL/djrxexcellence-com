@@ -1,5 +1,5 @@
 import { Suspense, lazy } from "react";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 const MapCanvas = lazy(() => import("@/components/listing/ListingMap"));
 

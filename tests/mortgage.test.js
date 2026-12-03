@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   estimateMonthlyCost,
   monthlyPrincipalAndInterest,
-} from "@/lib/mortgage";
+} from "@/utils/costs/MortgageUtility";
 
 describe("monthlyPrincipalAndInterest", () => {
   it("amortizes a fixed rate loan", () => {

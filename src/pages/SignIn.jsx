@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { requireClient, isConfigured } from "@/lib/supabase";
+import {
+  requireClient,
+  isConfigured,
+} from "@/services/supabase/SupabaseService";
 import Button from "@/components/ui/Button";
 import Field, { inputClasses } from "@/components/ui/Field";
 import Seo from "@/components/app/Seo";

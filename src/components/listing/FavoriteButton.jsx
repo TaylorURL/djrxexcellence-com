@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Heart } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useFavorites } from "@/hooks/useFavorites";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 export default function FavoriteButton({
   listingId,

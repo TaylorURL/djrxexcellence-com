@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { buildThread } from "@/services/comments";
+import { buildThread } from "@/services/comments/CommentService";
 import {
   describeFilters,
   paramsToFilters,
   paramsToRecord,
   recordToParams,
-} from "@/lib/listingFilters";
+} from "@/utils/listings/ListingFilterUtility";
 import {
   agentPhone,
   contactPhone,
@@ -13,11 +13,11 @@ import {
   phoneLines,
   resolved,
   socialLinks,
-} from "@/config/site";
-import { areaByCity, areaBySlug, areas } from "@/data/areas";
-import { routes, sitemapRoutes } from "@/config/routes";
-import { listingSchema, breadcrumbSchema } from "@/lib/schema";
-import { price, number, address } from "@/lib/format";
+} from "@/constants/site/SiteConfig";
+import { areaByCity, areaBySlug, areas } from "@/constants/areas/AreaConstants";
+import { routes, sitemapRoutes } from "@/constants/routes/RouteConstants";
+import { listingSchema, breadcrumbSchema } from "@/utils/seo/SchemaUtility";
+import { price, number, address } from "@/utils/formatting/FormatUtility";
 
 describe("buildThread", () => {
   it("nests replies under their parent", () => {

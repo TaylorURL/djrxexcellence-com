@@ -6,7 +6,7 @@ import { FavoritesProvider } from "@/context/FavoritesProvider";
 import { CompareProvider } from "@/context/CompareProvider";
 import { ThemeProvider } from "@/context/ThemeProvider";
 import App from "@/App";
-import "@/index.css";
+import "@/styles/index.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

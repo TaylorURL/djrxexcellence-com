@@ -2,19 +2,19 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CornerDownRight, EyeOff, Trash2 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
-import { isConfigured } from "@/lib/supabase";
+import { isConfigured } from "@/services/supabase/SupabaseService";
 import {
   buildThread,
   deleteComment,
   fetchComments,
   postComment,
   setCommentHidden,
-} from "@/services/comments";
-import { relativeDate } from "@/lib/format";
-import { agent } from "@/config/site";
+} from "@/services/comments/CommentService";
+import { relativeDate } from "@/utils/formatting/FormatUtility";
+import { agent } from "@/constants/site/SiteConfig";
 import Button from "@/components/ui/Button";
 import { textareaClasses } from "@/components/ui/Field";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 function CommentForm({
   onSubmit,

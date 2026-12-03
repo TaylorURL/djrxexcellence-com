@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { areas } from "@/data/areas";
+import { areas } from "@/constants/areas/AreaConstants";
 import Art from "@/components/Art";
 
 const buySearches = [

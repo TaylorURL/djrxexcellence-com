@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { isConfigured } from "@/lib/supabase";
+import { isConfigured } from "@/services/supabase/SupabaseService";
 import { useAuth } from "@/hooks/useAuth";
 import {
   addFavorite,
   fetchFavoriteIds,
   removeFavorite,
-} from "@/services/favorites";
+} from "@/services/favorites/FavoriteService";
 import { FavoritesContext } from "@/context/FavoritesContext";
 
 export function FavoritesProvider({ children }) {

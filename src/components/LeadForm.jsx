@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { isConfigured } from "@/lib/supabase";
-import { submitLead } from "@/services/leads";
-import { contactPhone } from "@/config/site";
+import { isConfigured } from "@/services/supabase/SupabaseService";
+import { submitLead } from "@/services/leads/LeadService";
+import { contactPhone } from "@/constants/site/SiteConfig";
 import Button from "@/components/ui/Button";
 import Field, { inputClasses, textareaClasses } from "@/components/ui/Field";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 export default function LeadForm({
   kind = "contact",

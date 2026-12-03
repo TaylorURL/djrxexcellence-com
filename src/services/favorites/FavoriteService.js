@@ -1,4 +1,4 @@
-import { requireClient } from "@/lib/supabase";
+import { requireClient } from "@/services/supabase/SupabaseService";
 
 export async function fetchFavoriteIds(userId) {
   const supabase = await requireClient();

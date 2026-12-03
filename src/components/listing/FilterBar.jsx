@@ -1,13 +1,16 @@
 import { SlidersHorizontal, X } from "lucide-react";
-import { areas } from "@/data/areas";
-import { PROPERTY_TYPE_LABELS, STATUS_LABELS } from "@/lib/listingStatus";
+import { areas } from "@/constants/areas/AreaConstants";
+import {
+  PROPERTY_TYPE_LABELS,
+  STATUS_LABELS,
+} from "@/utils/listings/ListingStatusUtility";
 import {
   SEARCH_HINT,
   SORT_OPTIONS,
   activeFilterCount,
-} from "@/lib/listingFilters";
+} from "@/utils/listings/ListingFilterUtility";
 import { inputClasses } from "@/components/ui/Field";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 const fields = [
   { key: "min", label: "Min Price", type: "number", placeholder: "Min price" },

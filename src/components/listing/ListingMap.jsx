@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { price } from "@/lib/format";
-import { cn } from "@/lib/cn";
+import { price } from "@/utils/formatting/FormatUtility";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 const DAYTON = [30.0466, -94.8858];
 

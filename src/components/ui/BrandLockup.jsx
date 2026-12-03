@@ -1,5 +1,5 @@
-import { cn } from "@/lib/cn";
-import { brokerage } from "@/config/site";
+import { cn } from "@/utils/styles/ClassNameUtility";
+import { brokerage } from "@/constants/site/SiteConfig";
 
 /**
  * The RE/MAX lockup, on whichever ground the theme is currently painting.

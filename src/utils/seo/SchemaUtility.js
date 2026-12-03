@@ -7,7 +7,7 @@ import {
   officePhone,
   siteUrl,
   socialLinks,
-} from "@/config/site";
+} from "@/constants/site/SiteConfig";
 
 const postalAddress = {
   "@type": "PostalAddress",

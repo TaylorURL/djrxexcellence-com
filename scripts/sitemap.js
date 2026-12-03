@@ -2,8 +2,8 @@ import { createClient } from "@supabase/supabase-js";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { sitemapRoutes } from "../src/config/routes.js";
-import { areas } from "../src/data/areas.js";
+import { sitemapRoutes } from "../src/constants/routes/RouteConstants.js";
+import { areas } from "../src/constants/areas/AreaConstants.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = join(ROOT, "public");

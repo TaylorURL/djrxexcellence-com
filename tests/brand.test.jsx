@@ -6,12 +6,12 @@ import { MemoryRouter } from "react-router-dom";
 import { AuthProvider } from "@/context/AuthProvider";
 import { FavoritesProvider } from "@/context/FavoritesProvider";
 import Header from "@/components/layout/Header";
-import { PANEL_ID } from "@/components/layout/headerNav";
+import { PANEL_ID } from "@/constants/navigation/HeaderNavConstants";
 import Hero from "@/components/home/Hero";
 import BrandLockup from "@/components/ui/BrandLockup";
-import { brokerage } from "@/config/site";
-import { areas } from "@/data/areas";
-import { SEARCH_HINT } from "@/lib/listingFilters";
+import { brokerage } from "@/constants/site/SiteConfig";
+import { areas } from "@/constants/areas/AreaConstants";
+import { SEARCH_HINT } from "@/utils/listings/ListingFilterUtility";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => readFileSync(path.join(root, file), "utf8");
@@ -55,7 +55,7 @@ describe("the icon a tab shows", () => {
 // the page, it takes the ink the ground sets and the artwork travels once.
 describe("the lockup on the page", () => {
   const lockup = read("src/components/ui/BrandLockup.jsx");
-  const css = read("src/index.css");
+  const css = read("src/styles/index.css");
 
   it("draws its wordmark in the colour it inherits", () => {
     expect(lockup).toContain('fill="currentColor"');
@@ -208,7 +208,7 @@ describe("the hero", () => {
 // native cascade layer, so a selector there that outscores a utility silently
 // repaints every field a dark ground styles. :where() holds it at zero.
 describe("field styling does not outrank the utilities that override it", () => {
-  const css = read("src/index.css");
+  const css = read("src/styles/index.css");
 
   it("keeps the field ground and ink at zero specificity", () => {
     expect(css).toMatch(
@@ -232,7 +232,7 @@ describe("field styling does not outrank the utilities that override it", () => 
 // site is built for has had it since 2022, so it is the only bound the panel
 // carries.
 describe("the open mobile nav fits the visible screen", () => {
-  const css = read("src/index.css");
+  const css = read("src/styles/index.css");
 
   it("bounds the panel in dvh", () => {
     expect(css).toContain(

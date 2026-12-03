@@ -1,11 +1,21 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { X } from "lucide-react";
-import { isConfigured } from "@/lib/supabase";
-import { fetchListingsByIds, coverImage } from "@/services/listings";
+import { isConfigured } from "@/services/supabase/SupabaseService";
+import {
+  fetchListingsByIds,
+  coverImage,
+} from "@/services/listings/ListingService";
 import { useCompare } from "@/hooks/useCompare";
-import { price, number, pricePerSquareFoot } from "@/lib/format";
-import { propertyTypeLabel, statusLabel } from "@/lib/listingStatus";
+import {
+  price,
+  number,
+  pricePerSquareFoot,
+} from "@/utils/formatting/FormatUtility";
+import {
+  propertyTypeLabel,
+  statusLabel,
+} from "@/utils/listings/ListingStatusUtility";
 import Seo from "@/components/app/Seo";
 import PageFallback from "@/components/app/PageFallback";
 import Button from "@/components/ui/Button";

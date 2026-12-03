@@ -6,10 +6,10 @@ import {
   brokerage,
   market,
   phoneLines,
-} from "@/config/site";
-import { agentSchema } from "@/lib/schema";
+} from "@/constants/site/SiteConfig";
+import { agentSchema } from "@/utils/seo/SchemaUtility";
 import Seo from "@/components/app/Seo";
-import AgentPortrait from "@/components/AgentPortrait";
+import AgentPortrait from "@/components/agents/AgentPortrait";
 import Button from "@/components/ui/Button";
 import AreaGrid from "@/components/home/AreaGrid";
 

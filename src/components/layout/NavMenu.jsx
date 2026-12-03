@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
-import { cn } from "@/lib/cn";
-import { PANEL_ID, menus } from "@/components/layout/headerNav";
+import { cn } from "@/utils/styles/ClassNameUtility";
+import { PANEL_ID, menus } from "@/constants/navigation/HeaderNavConstants";
 
 /**
  * The nav row, and the panel the open menu fills.

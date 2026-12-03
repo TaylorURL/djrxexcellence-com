@@ -22,7 +22,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { areas } from "../src/data/areas.js";
+import { areas } from "../src/constants/areas/AreaConstants.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -41,10 +41,13 @@ const escape = (value) =>
  */
 async function loadConfig() {
   const source = await fs.readFile(
-    path.join(root, "src/config/routeMeta.js"),
+    path.join(root, "src/constants/routes/RouteMetaConstants.js"),
     "utf8",
   );
-  const site = await fs.readFile(path.join(root, "src/config/site.js"), "utf8");
+  const site = await fs.readFile(
+    path.join(root, "src/constants/site/SiteConfig.js"),
+    "utf8",
+  );
   const stripped = source.replace(
     /^import[^;]+;/m,
     site.replace(/export /g, ""),

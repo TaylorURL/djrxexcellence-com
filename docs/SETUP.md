@@ -131,7 +131,7 @@ writes alt text per photo, and deletes the object along with the row.
 
 ## Still to fill in
 
-`src/config/site.js` ships with tokens standing in for values the office has to
+`src/constants/site/SiteConfig.js` ships with tokens standing in for values the office has to
 supply. `resolved()` reads them as absent, so nothing prints a token and every
 screen falls back to the office line, but the detail is missing until they are
 set:

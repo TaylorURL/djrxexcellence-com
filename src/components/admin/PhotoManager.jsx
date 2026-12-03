@@ -6,11 +6,11 @@ import {
   saveImageAltText,
   saveImageOrder,
   uploadListingImage,
-} from "@/services/images";
-import { publicImageUrl } from "@/services/listings";
+} from "@/services/images/ImageService";
+import { publicImageUrl } from "@/services/listings/ListingService";
 import { inputClasses } from "@/components/ui/Field";
 import Button from "@/components/ui/Button";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 const ACCEPT = "image/jpeg,image/png,image/webp,image/avif";
 const MAX_BYTES = 10 * 1024 * 1024;

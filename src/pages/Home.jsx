@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Phone } from "lucide-react";
-import { agent, brokerage, contactPhone } from "@/config/site";
-import { isConfigured } from "@/lib/supabase";
-import { fetchListings } from "@/services/listings";
-import { fetchPublishedTestimonials } from "@/services/testimonials";
-import { agentSchema, publisherSchema } from "@/lib/schema";
+import { agent, brokerage, contactPhone } from "@/constants/site/SiteConfig";
+import { isConfigured } from "@/services/supabase/SupabaseService";
+import { fetchListings } from "@/services/listings/ListingService";
+import { fetchPublishedTestimonials } from "@/services/testimonials/TestimonialService";
+import { agentSchema, publisherSchema } from "@/utils/seo/SchemaUtility";
 import Art from "@/components/Art";
 import Seo from "@/components/app/Seo";
 import ListingCard from "@/components/listing/ListingCard";

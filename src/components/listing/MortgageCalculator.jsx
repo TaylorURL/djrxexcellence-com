@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { price } from "@/lib/format";
-import { estimateMonthlyCost } from "@/lib/mortgage";
-import { rateSurvey } from "@/data/carryingCosts";
-import { costsBySlug } from "@/lib/carryingCost";
-import { areaByCity } from "@/data/areas";
+import { price } from "@/utils/formatting/FormatUtility";
+import { estimateMonthlyCost } from "@/utils/costs/MortgageUtility";
+import { rateSurvey } from "@/constants/costs/CarryingCostConstants";
+import { costsBySlug } from "@/utils/costs/CarryingCostUtility";
+import { areaByCity } from "@/constants/areas/AreaConstants";
 import { inputClasses } from "@/components/ui/Field";
 
 /**

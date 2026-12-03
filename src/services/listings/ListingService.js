@@ -1,4 +1,8 @@
-import { publicStorageUrl, requireClient, selectFrom } from "@/lib/supabase";
+import {
+  publicStorageUrl,
+  requireClient,
+  selectFrom,
+} from "@/services/supabase/SupabaseService";
 
 const SELECT = `
   id, slug, title, status, property_type, price, street_address, city, state,

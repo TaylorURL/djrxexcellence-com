@@ -1,4 +1,4 @@
-import { brokerage, contactPhone } from "@/config/site";
+import { brokerage, contactPhone } from "@/constants/site/SiteConfig";
 import LegalPage from "@/components/legal/LegalPage";
 
 export default function FairHousing() {

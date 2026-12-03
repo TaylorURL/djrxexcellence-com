@@ -11,12 +11,12 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useFavorites } from "@/hooks/useFavorites";
-import { areas } from "@/data/areas";
+import { areas } from "@/constants/areas/AreaConstants";
 import { NavPanel, NavTriggers } from "@/components/layout/NavMenu";
-import { agent, brokerage, contactPhone } from "@/config/site";
+import { agent, brokerage, contactPhone } from "@/constants/site/SiteConfig";
 import BrandLockup from "@/components/ui/BrandLockup";
 import Button from "@/components/ui/Button";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 const flatLinks = [
   { to: "/about", label: "About" },

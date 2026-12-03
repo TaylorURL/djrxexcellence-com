@@ -1,13 +1,13 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
-import { duesRange, price } from "@/lib/format";
+import { duesRange, price } from "@/utils/formatting/FormatUtility";
 import {
   communityMonthly,
   compareCommunities,
   costsBySlug,
-} from "@/lib/carryingCost";
-import { prevalenceLabel } from "@/data/carryingCosts";
+} from "@/utils/costs/CarryingCostUtility";
+import { prevalenceLabel } from "@/constants/costs/CarryingCostConstants";
 import CostInputs from "@/components/costs/CostInputs";
 import { useCostInputs } from "@/hooks/useCostInputs";
 import { CostLines } from "@/components/costs/CostBar";

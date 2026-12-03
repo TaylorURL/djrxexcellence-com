@@ -5,15 +5,18 @@ import {
   fetchListingForAgent,
   saveListing,
   slugExists,
-} from "@/services/listings";
-import { PROPERTY_TYPE_LABELS, STATUS_LABELS } from "@/lib/listingStatus";
-import { areas } from "@/data/areas";
+} from "@/services/listings/ListingService";
+import {
+  PROPERTY_TYPE_LABELS,
+  STATUS_LABELS,
+} from "@/utils/listings/ListingStatusUtility";
+import { areas } from "@/constants/areas/AreaConstants";
 import Seo from "@/components/app/Seo";
 import PageFallback from "@/components/app/PageFallback";
 import PhotoManager from "@/components/admin/PhotoManager";
 import Button from "@/components/ui/Button";
 import Field, { inputClasses, textareaClasses } from "@/components/ui/Field";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 function slugify(value) {
   return value

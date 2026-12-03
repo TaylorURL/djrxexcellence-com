@@ -4,9 +4,9 @@ import {
   isConfigured,
   mayHaveSession,
   onClientReady,
-} from "@/lib/supabase";
+} from "@/services/supabase/SupabaseService";
 import { AuthContext } from "@/context/AuthContext";
-import { fetchProfile } from "@/services/profiles";
+import { fetchProfile } from "@/services/profiles/ProfileService";
 
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);

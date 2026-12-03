@@ -5,9 +5,12 @@ import { useAuth } from "@/hooks/useAuth";
 import {
   deleteSavedSearch,
   fetchSavedSearches,
-} from "@/services/savedSearches";
-import { describeFilters, recordToParams } from "@/lib/listingFilters";
-import { relativeDate } from "@/lib/format";
+} from "@/services/searches/SavedSearchService";
+import {
+  describeFilters,
+  recordToParams,
+} from "@/utils/listings/ListingFilterUtility";
+import { relativeDate } from "@/utils/formatting/FormatUtility";
 import PageFallback from "@/components/app/PageFallback";
 import AccountShell from "@/components/account/AccountShell";
 import Button from "@/components/ui/Button";

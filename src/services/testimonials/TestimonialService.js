@@ -1,4 +1,4 @@
-import { requireClient, selectFrom } from "@/lib/supabase";
+import { requireClient, selectFrom } from "@/services/supabase/SupabaseService";
 
 const SELECT = `
   id, author_name, author_location, transaction_kind, quote, rating,

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { rateSurvey } from "@/data/carryingCosts";
+import { rateSurvey } from "@/constants/costs/CarryingCostConstants";
 
 /**
  * The inputs every cost view shares, and their opening values.

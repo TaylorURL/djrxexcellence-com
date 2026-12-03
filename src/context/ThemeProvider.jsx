@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ThemeContext } from "@/context/ThemeContext";
-import { THEMES, barTint } from "@/lib/themes";
+import { THEMES, barTint } from "@/constants/themes/ThemeConstants";
 
 const STORAGE_KEY = "dj-theme";
 

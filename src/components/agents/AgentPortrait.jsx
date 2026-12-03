@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { agent } from "@/config/site";
-import { cn } from "@/lib/cn";
+import { agent } from "@/constants/site/SiteConfig";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 const initials = agent.name
   .split(" ")

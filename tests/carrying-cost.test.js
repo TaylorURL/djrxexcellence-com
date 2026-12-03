@@ -7,11 +7,14 @@ import {
   costViews,
   districtMonthly,
   viewByKey,
-} from "@/lib/carryingCost";
-import { duesRange } from "@/lib/format";
-import { communityCosts, costsBySlug } from "@/data/carryingCosts";
-import { areas } from "@/data/areas";
-import { monthlyPrincipalAndInterest } from "@/lib/mortgage";
+} from "@/utils/costs/CarryingCostUtility";
+import { duesRange } from "@/utils/formatting/FormatUtility";
+import {
+  communityCosts,
+  costsBySlug,
+} from "@/constants/costs/CarryingCostConstants";
+import { areas } from "@/constants/areas/AreaConstants";
+import { monthlyPrincipalAndInterest } from "@/utils/costs/MortgageUtility";
 
 const inputs = { homePrice: 300000, downPercent: 20, rate: 6.5, years: 30 };
 

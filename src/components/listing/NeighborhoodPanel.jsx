@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ExternalLink, GraduationCap, MapPin, Waves } from "lucide-react";
-import { areaByCity } from "@/data/areas";
+import { areaByCity } from "@/constants/areas/AreaConstants";
 
 export default function NeighborhoodPanel({ listing }) {
   const area = areaByCity(listing.city);

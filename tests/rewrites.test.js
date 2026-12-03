@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { routes } from "@/config/routes";
+import { routes } from "@/constants/routes/RouteConstants";
 
 const config = JSON.parse(
   readFileSync(join(process.cwd(), "vercel.json"), "utf8"),

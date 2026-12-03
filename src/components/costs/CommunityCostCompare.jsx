@@ -1,17 +1,20 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { duesRange, price } from "@/lib/format";
+import { duesRange, price } from "@/utils/formatting/FormatUtility";
 import {
   compareCommunities,
   costSpread,
   costViews,
   viewByKey,
-} from "@/lib/carryingCost";
-import { insuranceBenchmark, prevalenceLabel } from "@/data/carryingCosts";
+} from "@/utils/costs/CarryingCostUtility";
+import {
+  insuranceBenchmark,
+  prevalenceLabel,
+} from "@/constants/costs/CarryingCostConstants";
 import CostInputs from "@/components/costs/CostInputs";
 import { useCostInputs } from "@/hooks/useCostInputs";
 import CostBar, { CostLegend } from "@/components/costs/CostBar";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 /**
  * Every town costed at one price, so the towns can be compared rather than the

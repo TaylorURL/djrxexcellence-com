@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useFavorites } from "@/hooks/useFavorites";
-import { fetchFavoriteListings } from "@/services/favorites";
+import { fetchFavoriteListings } from "@/services/favorites/FavoriteService";
 import ListingCard from "@/components/listing/ListingCard";
 import PageFallback from "@/components/app/PageFallback";
 import AccountShell from "@/components/account/AccountShell";

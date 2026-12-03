@@ -5,7 +5,7 @@ import RequireAuth from "@/components/app/RequireAuth";
 import ScrollToTop from "@/components/app/ScrollToTop";
 import PageFallback from "@/components/app/PageFallback";
 import PageError from "@/components/app/PageError";
-import { routes } from "@/config/routes";
+import { routes } from "@/constants/routes/RouteConstants";
 import Home from "@/pages/Home";
 
 // A chunk's name carries the hash of what is in it, so it belongs to the deploy

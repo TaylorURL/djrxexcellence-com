@@ -1,6 +1,6 @@
 import { Moon, Sun, SunMedium } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 const faces = {
   light: { Icon: Sun, next: "Gray" },

@@ -6,9 +6,9 @@ import { FavoritesProvider } from "@/context/FavoritesProvider";
 import { CompareProvider } from "@/context/CompareProvider";
 import { ThemeProvider } from "@/context/ThemeProvider";
 import App from "@/App";
-import { areaMetaFor, metaFor } from "@/config/routeMeta";
-import { areas } from "@/data/areas";
-import { isConfigured } from "@/lib/supabase";
+import { areaMetaFor, metaFor } from "@/constants/routes/RouteMetaConstants";
+import { areas } from "@/constants/areas/AreaConstants";
+import { isConfigured } from "@/services/supabase/SupabaseService";
 
 function mount(path) {
   return render(

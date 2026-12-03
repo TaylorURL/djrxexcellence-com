@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render } from "@testing-library/react";
 import Art from "@/components/Art";
-import AgentPortrait from "@/components/AgentPortrait";
-import { agent } from "@/config/site";
+import AgentPortrait from "@/components/agents/AgentPortrait";
+import { agent } from "@/constants/site/SiteConfig";
 
 // A connection that drops mid-load fails every request in flight on it at the
 // same moment, so a page loses its whole set of illustrations over one bad

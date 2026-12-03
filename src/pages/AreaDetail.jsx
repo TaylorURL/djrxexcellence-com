@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { CheckCircle2, GraduationCap, MapPin } from "lucide-react";
-import { areaBySlug } from "@/data/areas";
-import { areaMetaFor } from "@/config/routeMeta";
-import { isConfigured } from "@/lib/supabase";
-import { fetchListings } from "@/services/listings";
-import { breadcrumbSchema } from "@/lib/schema";
+import { areaBySlug } from "@/constants/areas/AreaConstants";
+import { areaMetaFor } from "@/constants/routes/RouteMetaConstants";
+import { isConfigured } from "@/services/supabase/SupabaseService";
+import { fetchListings } from "@/services/listings/ListingService";
+import { breadcrumbSchema } from "@/utils/seo/SchemaUtility";
 import Seo from "@/components/app/Seo";
 import ListingCard from "@/components/listing/ListingCard";
 import CommunityCostPanel from "@/components/costs/CommunityCostPanel";

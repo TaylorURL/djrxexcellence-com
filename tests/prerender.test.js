@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 
-import { routeMeta } from "../src/config/routeMeta.js";
-import { sitemapRoutes } from "../src/config/routes.js";
-import { areas } from "../src/data/areas.js";
+import { routeMeta } from "../src/constants/routes/RouteMetaConstants.js";
+import { sitemapRoutes } from "../src/constants/routes/RouteConstants.js";
+import { areas } from "../src/constants/areas/AreaConstants.js";
 
 const dist = path.join(process.cwd(), "dist");
 const built = fs.existsSync(path.join(dist, "index.html"));

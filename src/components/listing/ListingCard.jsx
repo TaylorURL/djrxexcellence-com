@@ -1,9 +1,13 @@
 import { Link } from "react-router-dom";
 import { Bath, BedDouble, Ruler } from "lucide-react";
-import { price, number, pricePerSquareFoot } from "@/lib/format";
-import { statusLabel, statusTone } from "@/lib/listingStatus";
-import { coverImage } from "@/services/listings";
-import { cn } from "@/lib/cn";
+import {
+  price,
+  number,
+  pricePerSquareFoot,
+} from "@/utils/formatting/FormatUtility";
+import { statusLabel, statusTone } from "@/utils/listings/ListingStatusUtility";
+import { coverImage } from "@/services/listings/ListingService";
+import { cn } from "@/utils/styles/ClassNameUtility";
 import FavoriteButton from "@/components/listing/FavoriteButton";
 import CompareButton from "@/components/listing/CompareButton";
 

@@ -5,12 +5,12 @@ import {
   fetchAllTestimonials,
   saveTestimonial,
   setTestimonialPublished,
-} from "@/services/testimonials";
+} from "@/services/testimonials/TestimonialService";
 import PageFallback from "@/components/app/PageFallback";
 import AdminShell from "@/components/admin/AdminShell";
 import Button from "@/components/ui/Button";
 import Field, { inputClasses, textareaClasses } from "@/components/ui/Field";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 const BLANK = {
   author_name: "",

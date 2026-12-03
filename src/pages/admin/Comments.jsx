@@ -5,11 +5,11 @@ import {
   deleteComment,
   fetchAllComments,
   setCommentHidden,
-} from "@/services/comments";
-import { relativeDate } from "@/lib/format";
+} from "@/services/comments/CommentService";
+import { relativeDate } from "@/utils/formatting/FormatUtility";
 import PageFallback from "@/components/app/PageFallback";
 import AdminShell from "@/components/admin/AdminShell";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 const scopes = [
   { value: "visible", label: "Visible" },

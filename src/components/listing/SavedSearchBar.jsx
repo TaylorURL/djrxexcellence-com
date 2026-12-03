@@ -2,17 +2,17 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { BellRing, Trash2 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
-import { isConfigured } from "@/lib/supabase";
+import { isConfigured } from "@/services/supabase/SupabaseService";
 import {
   createSavedSearch,
   deleteSavedSearch,
   fetchSavedSearches,
-} from "@/services/savedSearches";
+} from "@/services/searches/SavedSearchService";
 import {
   describeFilters,
   paramsToRecord,
   recordToParams,
-} from "@/lib/listingFilters";
+} from "@/utils/listings/ListingFilterUtility";
 import { inputClasses } from "@/components/ui/Field";
 import Button from "@/components/ui/Button";
 

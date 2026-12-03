@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { brokerage, market } from "@/config/site";
+import { brokerage, market } from "@/constants/site/SiteConfig";
 import LegalPage from "@/components/legal/LegalPage";
 
 export default function Terms() {

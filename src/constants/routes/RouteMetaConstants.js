@@ -1,4 +1,4 @@
-import { agent, brokerage, market } from "@/config/site";
+import { agent, brokerage, market } from "@/constants/site/SiteConfig";
 
 /**
  * The title, description and opening line for every route that can be written

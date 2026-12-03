@@ -1,5 +1,5 @@
-import { price } from "@/lib/format";
-import { costSegments, costViews } from "@/lib/carryingCost";
+import { price } from "@/utils/formatting/FormatUtility";
+import { costSegments, costViews } from "@/utils/costs/CarryingCostUtility";
 
 /** Written out rather than interpolated, so Tailwind's scanner sees them. */
 const fills = {

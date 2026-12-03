@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { siteName, siteUrl } from "@/config/site";
+import { siteName, siteUrl } from "@/constants/site/SiteConfig";
 
 function upsertMeta(selector, attributes) {
   let node = document.head.querySelector(selector);

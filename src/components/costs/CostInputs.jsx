@@ -1,5 +1,5 @@
-import { price } from "@/lib/format";
-import { rateSurvey } from "@/data/carryingCosts";
+import { price } from "@/utils/formatting/FormatUtility";
+import { rateSurvey } from "@/constants/costs/CarryingCostConstants";
 import { inputClasses } from "@/components/ui/Field";
 
 const districtLevels = [

@@ -3,7 +3,7 @@ import { LayoutDashboard } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import Seo from "@/components/app/Seo";
 import Button from "@/components/ui/Button";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 const tabs = [
   { to: "/saved", label: "Saved Homes" },

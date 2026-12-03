@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Search } from "lucide-react";
-import { areas } from "@/data/areas";
-import { SEARCH_HINT } from "@/lib/listingFilters";
-import { price } from "@/lib/format";
+import { areas } from "@/constants/areas/AreaConstants";
+import { SEARCH_HINT } from "@/utils/listings/ListingFilterUtility";
+import { price } from "@/utils/formatting/FormatUtility";
 import Button from "@/components/ui/Button";
 import { inputClassesDark } from "@/components/ui/Field";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 const priceCaps = [200000, 300000, 400000, 500000, 750000, 1000000];
 

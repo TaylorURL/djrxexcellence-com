@@ -1,22 +1,27 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Bath, BedDouble, CalendarDays, Car, Ruler, Trees } from "lucide-react";
-import { agent, brokerage, contactPhone, siteUrl } from "@/config/site";
-import { isConfigured } from "@/lib/supabase";
+import {
+  agent,
+  brokerage,
+  contactPhone,
+  siteUrl,
+} from "@/constants/site/SiteConfig";
+import { isConfigured } from "@/services/supabase/SupabaseService";
 import {
   fetchListingBySlug,
   fetchNearbyListings,
   publicImageUrl,
   sortedImages,
-} from "@/services/listings";
-import { price, number, address } from "@/lib/format";
+} from "@/services/listings/ListingService";
+import { price, number, address } from "@/utils/formatting/FormatUtility";
 import {
   propertyTypeLabel,
   statusLabel,
   statusTone,
-} from "@/lib/listingStatus";
-import { breadcrumbSchema, listingSchema } from "@/lib/schema";
-import { cn } from "@/lib/cn";
+} from "@/utils/listings/ListingStatusUtility";
+import { breadcrumbSchema, listingSchema } from "@/utils/seo/SchemaUtility";
+import { cn } from "@/utils/styles/ClassNameUtility";
 import Seo from "@/components/app/Seo";
 import PageFallback from "@/components/app/PageFallback";
 import ListingUnavailable from "@/pages/ListingUnavailable";

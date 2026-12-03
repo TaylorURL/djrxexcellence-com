@@ -1,5 +1,5 @@
-import { metaFor } from "@/config/routeMeta";
-import { breadcrumbSchema } from "@/lib/schema";
+import { metaFor } from "@/constants/routes/RouteMetaConstants";
+import { breadcrumbSchema } from "@/utils/seo/SchemaUtility";
 import Seo from "@/components/app/Seo";
 import AreaGrid from "@/components/home/AreaGrid";
 import CommunityCostCompare from "@/components/costs/CommunityCostCompare";

@@ -1,6 +1,6 @@
 import { MessageSquare, Phone } from "lucide-react";
 import Button from "@/components/ui/Button";
-import { contactPhone } from "@/config/site";
+import { contactPhone } from "@/constants/site/SiteConfig";
 
 /**
  * The two actions a phone keeps under the thumb.

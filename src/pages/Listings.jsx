@@ -1,11 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { LayoutGrid, Map as MapIcon } from "lucide-react";
-import { isConfigured } from "@/lib/supabase";
-import { fetchListingsPage, PAGE_SIZE } from "@/services/listings";
-import { activeFilterCount, paramsToFilters } from "@/lib/listingFilters";
-import { breadcrumbSchema } from "@/lib/schema";
-import { agent, contactPhone, market } from "@/config/site";
+import { isConfigured } from "@/services/supabase/SupabaseService";
+import {
+  fetchListingsPage,
+  PAGE_SIZE,
+} from "@/services/listings/ListingService";
+import {
+  activeFilterCount,
+  paramsToFilters,
+} from "@/utils/listings/ListingFilterUtility";
+import { breadcrumbSchema } from "@/utils/seo/SchemaUtility";
+import { agent, contactPhone, market } from "@/constants/site/SiteConfig";
 import Seo from "@/components/app/Seo";
 import ListingCard from "@/components/listing/ListingCard";
 import LazyMap from "@/components/listing/LazyMap";
@@ -13,7 +19,7 @@ import FilterBar from "@/components/listing/FilterBar";
 import SavedSearchBar from "@/components/listing/SavedSearchBar";
 import CompareTray from "@/components/listing/CompareTray";
 import Button from "@/components/ui/Button";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 const views = [
   { value: "grid", label: "Grid", Icon: LayoutGrid },

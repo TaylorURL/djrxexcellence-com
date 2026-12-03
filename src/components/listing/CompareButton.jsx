@@ -1,6 +1,6 @@
 import { Scale } from "lucide-react";
 import { useCompare } from "@/hooks/useCompare";
-import { cn } from "@/lib/cn";
+import { cn } from "@/utils/styles/ClassNameUtility";
 
 export default function CompareButton({ listingId, className }) {
   const { has, isFull, toggle } = useCompare();
