@@ -12,7 +12,8 @@ import {
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useFavorites } from "@/hooks/favorites/useFavorites";
 import { areas } from "@/constants/areas/AreaConstants";
-import { NavPanel, NavTriggers } from "@/components/layout/NavMenu";
+import { NavPanel } from "@/components/layout/NavPanel";
+import { NavTriggers } from "@/components/layout/NavTriggers";
 import { agent, brokerage, contactPhone } from "@/constants/site/SiteConfig";
 import BrandLockup from "@/components/ui/BrandLockup";
 import Button from "@/components/ui/Button";

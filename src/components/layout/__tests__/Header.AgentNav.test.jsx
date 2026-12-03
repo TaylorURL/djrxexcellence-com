@@ -13,7 +13,7 @@ vi.mock("@/hooks/favorites/useFavorites", () => ({
 
 const { default: Header } = await import("@/components/layout/Header");
 const { default: AccountShell } =
-  await import("@/components/account/AccountShell");
+  await import("@/components/accounts/AccountShell");
 
 function signedOut() {
   Object.assign(auth, { user: null, isAgent: false });

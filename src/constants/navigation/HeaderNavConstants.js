@@ -1,8 +1,6 @@
-import {
-  AreasPanel,
-  BuyPanel,
-  SellPanel,
-} from "@/components/layout/HeaderMenus";
+import { AreasPanel } from "@/components/layout/AreasPanel";
+import { BuyPanel } from "@/components/layout/BuyPanel";
+import { SellPanel } from "@/components/layout/SellPanel";
 
 /** The one panel every menu fills, named so a trigger can point at it. */
 export const PANEL_ID = "header-menu-panel";

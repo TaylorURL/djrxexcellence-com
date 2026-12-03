@@ -4,8 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@/utils/styles/ClassNameUtility";
 import { PANEL_ID, menus } from "@/constants/navigation/HeaderNavConstants";
 
-// One panel spans the whole page width so it never runs off screen. Open state
-// lives in the header, whose hover area covers both the bar and the panel.
+// Open state lives in the header, whose hover area covers both the bar and the panel.
 export function NavTriggers({ open, onOpen }) {
   const { pathname } = useLocation();
   const triggerRefs = useRef({});
@@ -54,26 +53,4 @@ export function NavTriggers({ open, onOpen }) {
       </button>
     );
   });
-}
-
-export function NavPanel({ open }) {
-  const entry = menus.find((menu) => menu.key === open);
-
-  return (
-    <div
-      id={PANEL_ID}
-      // Classes, not the hidden attribute: a display utility would override
-      // `hidden` and keep a closed panel open.
-      className={cn(
-        "absolute inset-x-0 top-full z-panel",
-        entry ? "hidden lg:block" : "hidden",
-      )}
-    >
-      <div className="page-shell pt-2">
-        <div className="overflow-hidden rounded-2xl border border-surface-line bg-surface shadow-lift">
-          {entry ? <entry.Panel /> : null}
-        </div>
-      </div>
-    </div>
-  );
 }

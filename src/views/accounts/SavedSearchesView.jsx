@@ -12,7 +12,7 @@ import {
 } from "@/utils/listings/ListingFilterUtility";
 import { relativeDate } from "@/utils/formatting/FormatUtility";
 import PageFallback from "@/components/app/PageFallback";
-import AccountShell from "@/components/account/AccountShell";
+import AccountShell from "@/components/accounts/AccountShell";
 import Button from "@/components/ui/Button";
 
 export default function SavedSearchesView() {
