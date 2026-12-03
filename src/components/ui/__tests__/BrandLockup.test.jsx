@@ -13,7 +13,7 @@ import { brokerage } from "@/constants/site/SiteConfig";
 import { areas } from "@/constants/areas/AreaConstants";
 import { SEARCH_HINT } from "@/utils/listings/ListingFilterUtility";
 
-const root = path.resolve(import.meta.dirname, "..");
+const root = path.resolve(import.meta.dirname, "../../../..");
 const read = (file) => readFileSync(path.join(root, file), "utf8");
 
 function viewBox(svg) {

@@ -34,7 +34,11 @@ export default [
     },
   },
   {
-    files: ["tests/**/*.{js,jsx}", "vitest.config.js"],
+    files: [
+      "**/__tests__/**/*.{js,jsx}",
+      "vitest.setup.js",
+      "vitest.config.js",
+    ],
     languageOptions: {
       globals: { ...globals.browser, ...globals.node },
     },
