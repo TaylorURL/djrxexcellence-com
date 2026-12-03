@@ -78,11 +78,8 @@ export function breadcrumbSchema(trail) {
   };
 }
 
-/* A listing is marked up as what it is. property_type carries seven values and
-   only one of them is a house, so a single @type would tell a search engine
-   that a tract of land and a storefront are both single family homes. Each maps
-   to the narrowest schema.org type that is still true; anything unrecognised
-   falls back to Residence rather than guessing at a dwelling. */
+/* Each property_type maps to the narrowest true schema.org type, so land is
+   not marked up as a house. Unknown types fall back to Residence. */
 const LISTING_TYPES = {
   single_family: "SingleFamilyResidence",
   townhouse: "House",

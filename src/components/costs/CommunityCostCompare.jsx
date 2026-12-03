@@ -16,22 +16,13 @@ import { useCostInputs } from "@/hooks/costs/useCostInputs";
 import CostBar, { CostLegend } from "@/components/costs/CostBar";
 import { cn } from "@/utils/styles/ClassNameUtility";
 
-/**
- * Every town costed at one price, so the towns can be compared rather than the
- * houses.
- *
- * The chart is a table with a bar drawn in each row. A table is what the data
- * is and it survives being read aloud, neither of which is true of a canvas.
- * The bars are drawn from the same figures the cells print, so a reader who
- * cannot see them loses nothing but the comparison at a glance.
- */
-/* A header row that scrolls away leaves every column unlabelled by the second
-   screen, so both heads stick to the top of their own scroll container on their
-   own opaque ground. */
+// Header cells stick to the top of their scroll box so columns stay labeled.
 const headCell = "sticky top-0 z-10 bg-surface pb-3 pr-4 font-semibold";
 const gridHeadCell =
   "sticky top-0 z-10 bg-surface-sunken px-4 py-3 font-semibold";
 
+// Every town priced the same. A real table, not a canvas, so screen readers
+// can read it.
 export default function CommunityCostCompare() {
   const inputs = useCostInputs();
   const [viewKey, setViewKey] = useState(costViews[0].key);

@@ -26,14 +26,8 @@
     U+2215, U+FEFF, U+FFFD;
 }
 
-/* Each fallback is measured against the face it stands in for, so the swap does
-   not move the line. Work Sans is 1000 units per em with a 930 ascender and a
-   243 descender, and its lowercase runs 11.89% wider than Helvetica's, which is
-   where size-adjust comes from; the two overrides are those metrics divided by
-   that adjustment. National Park is read the same way against Georgia: 1030 and
-   300 over the same 1000 units, at every weight it carries. The display face
-   earns a fallback because the hero column is centred on its own height, so a
-   heading that rewraps on the swap moves everything beside it. */
+/* Fallback metrics match each web font so text doesn't shift when it loads.
+   Overrides = the font's ascender and descender (per 1000) / size-adjust. */
 @font-face {
   font-family: "Work Sans Fallback";
   font-display: swap;
@@ -44,13 +38,8 @@
   size-adjust: 111.89%;
 }
 
-/* Georgia is the only local these name. The overrides are cut for its widths,
-   and a serif wearing numbers taken off another moves the line they exist to
-   hold; where Georgia is absent the stack falls through to the plain serif
-   behind it. The bold is its own face because Georgia's is a separate drawing
-   running 17% wider than its regular, and every heading here is semibold, so a
-   family carrying only the regular would set the whole display face on the
-   wrong width. */
+/* Georgia only, since the numbers are tuned to it. Bold gets its own face
+   because Georgia Bold is 17% wider than regular. */
 @font-face {
   font-family: "National Park Fallback";
   font-style: normal;
@@ -83,11 +72,8 @@
   :root {
     color-scheme: light;
 
-    /* Channel triples, so Tailwind's opacity modifiers resolve against them.
-       The hues come from the RE/MAX mark in public/brand/remax-2025.svg. Its
-       red is #ff1200, which carries a white label at 3.9:1 and so falls short
-       of the 4.5:1 a control needs; --brand-red is that hue darkened until it
-       clears, and the mark keeps the original. */
+    /* "R G B" so Tailwind opacity works. --brand-red is the logo's #ff1200
+       darkened until white text on it passes 4.5:1 contrast. */
     --brand-red: 224 16 0;
     --brand-red-deep: 176 12 0;
     --on-accent: 255 255 255;
@@ -103,11 +89,8 @@
     --surface-raised: 247 249 252;
     --surface-sunken: 238 242 248;
 
-    /* The hero, the header strip, the footer, the lightbox and the compare
-       tray all sit on a dark ground, where --ink-muted and --hairline are
-       invisible. Each of those had been reaching for a white alpha of its own,
-       which is how one muted text colour became eleven. These are the same
-       three ranks as the ink and hairline tokens above, read the other way up. */
+    /* Text and line colors for dark areas (hero, header strip, footer,
+       lightbox, compare tray). Use these, not one-off white alphas. */
     --ink-inverse: 255 255 255;
     --ink-inverse-muted: rgb(255 255 255 / 0.7);
     --ink-inverse-faint: rgb(255 255 255 / 0.55);
@@ -120,18 +103,14 @@
     --z-panel: 50;
     --z-effect: 60;
 
-    /* The body column, measured in characters rather than in container steps,
-       because a line of prose is read at 45 to 75 of them and a rem width
-       lands somewhere different at every type size. */
+    /* Text column width in characters: lines read best at 45 to 75. */
     --measure: 68ch;
 
     --header-height: 4.5rem;
     --banner-height: 2.75rem;
 
-    /* The four parts of a monthly payment, drawn from the two brand inks so a
-       stacked bar reads as one object rather than as a borrowed chart palette.
-       Principal takes the deepest ink because it is the part a community does
-       not change; taxes take the red because they are the part it does. */
+    /* Payment chart colors, from the brand colors. The loan gets the darkest
+       because towns don't change it; taxes get red because they do. */
     --cost-loan: 0 14 53;
     --cost-taxes: 224 16 0;
     --cost-insurance: 0 67 255;
@@ -155,17 +134,8 @@
     --hairline-strong: color-mix(in oklab, rgb(var(--ink)) 20%, transparent);
   }
 
-  /* The two other grounds the same tokens have to read on.
-
-     Every surface, ink and hairline on this site is mixed from the block
-     above, so a theme is a second set of channel triples rather than a second
-     stylesheet. Gray is the one that catches what dark does not: a page whose
-     ink and paper are both mid-tone loses any pairing that was only ever
-     checked at full contrast.
-
-     The brand inks move too. RE/MAX red at #E01000 carries white at 4.5:1 on
-     paper and drops under it on a dark ground, so each theme keeps its own
-     step off the same hue rather than one value serving all three. */
+  /* Dark and gray themes override the same color values. Each theme has its
+     own brand red, since one red can't pass contrast on every background. */
   [data-theme="dark"] {
     color-scheme: dark;
 
@@ -251,14 +221,8 @@
     color: rgb(var(--surface));
   }
 
-  /* A field carries its own ground, one step off the page.
-
-     Held at zero specificity by :where(). Tailwind 3 hoists this block into the
-     base output rather than emitting a native cascade layer, so specificity is
-     all that separates it from a utility: the previous selector scored higher
-     than any bg- or text- class and repainted every field styled for a dark
-     ground back to page ink on near-white, which is how the hero search field
-     came to sit on the navy as a white box nobody could read. */
+  /* Keep :where() so this has zero specificity. Tailwind 3 has no real
+     cascade layer here, so a stronger selector would beat bg- and text- classes. */
   :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"])),
   :where(select),
   :where(textarea) {
@@ -297,19 +261,14 @@
     @apply outline-none ring-2 ring-brand-blue ring-offset-2 ring-offset-surface;
   }
 
-  /* The ring above is a blue rule inside a white gap, which reads on a page and
-     disappears on the dark ground the hero, the header strip, the footer, the
-     lightbox and the compare tray are painted on -- the gap matches the page
-     rather than the panel, and the blue sits on near-black. Marking the panel
-     inverts both halves for everything inside it, so a keyboard stays visible
-     across the whole site rather than the light two thirds of it. */
+  /* The blue focus ring can't be seen on dark areas, so inside `.on-dark` it
+     turns white. */
   .on-dark :focus-visible {
     @apply ring-white ring-offset-brand-blue-deep;
   }
 
-  /* Anything a pointer can act on gets the cursor, the tap behaviour and the
-     press feedback from one place, so a new control is correct on the day it is
-     written rather than the day someone notices. */
+  /* Every clickable control gets its cursor and tap behavior here, so new
+     controls get them for free. */
   button,
   summary,
   [role="button"],
@@ -324,11 +283,8 @@
     touch-action: manipulation;
   }
 
-  /* Fifty-odd controls declared a hover colour and no transition, so they
-     snapped while the handful that remembered one eased. Colour is the property
-     every one of them changes, so it moves from here and a class that wants a
-     different duration still overrides it. Transform is left out: the press
-     feedback below is meant to be immediate. */
+  /* One color transition for every control; a class can still override it.
+     Transform is left out so the press below stays instant. */
   button,
   summary,
   [role="button"],
@@ -347,9 +303,8 @@
     cursor: not-allowed;
   }
 
-  /* The press. A control takes a small scale so the finger is answered by the
-     thing under it; a link in a sentence takes a nudge instead, because scaling
-     a run of text mid-paragraph reads as a rendering fault. */
+  /* Pressed controls shrink a little. Links nudge down instead, because
+     shrinking text inside a sentence looks like a glitch. */
   button,
   summary,
   [role="button"],
@@ -450,14 +405,8 @@
     scroll-margin-top: calc(var(--header-height) + 1.5rem);
   }
 
-  /* The open mobile nav, bounded by what the phone is actually showing.
-
-     vh is the large viewport: it measures the window with the browser's bars
-     retracted, which is not the height on screen while they are out. A panel
-     sized in vh therefore runs its last rows underneath the bottom toolbar,
-     and no amount of scrolling brings them up because the overflow ends where
-     the panel does. dvh follows the visible area as the bars come and go. The
-     vh line stays underneath it as the fallback for a browser without dvh. */
+  /* dvh, not vh: vh ignores the phone's browser bars, so the menu's last rows
+     would sit under the toolbar where they can't be reached. */
   .mobile-nav-panel {
     max-height: calc(100dvh - var(--banner-height) - var(--header-height));
     overflow-y: auto;
@@ -484,8 +433,7 @@
 }
 
 @layer components {
-  /* The wash behind the hero, built from the two brand inks rather than two
-     literals repeated at the call site. */
+  /* The soft color glow behind the hero, from the brand colors. */
   .hero-wash {
     pointer-events: none;
     opacity: 0.2;
@@ -502,14 +450,8 @@
       );
   }
 
-  /* Contour lines behind the hero, drawn by scripts/hero-terrain.js.
-
-     Land is what is being bought out here, and elevation is a question buyers
-     actually ask, so the ground reads as terrain. A square grid says dashboard.
-
-     The mask gathers the lines around the portrait and thins them out under the
-     headline, so the type sits on flat colour and the texture is densest where
-     there is nothing to read. */
+  /* Contour lines from scripts/hero-terrain.js. The mask fades them under the
+     headline so the text sits on plain color. */
   .hero-terrain {
     pointer-events: none;
     background-image: url("/art/terrain.svg");
@@ -532,9 +474,8 @@
     animation: enter var(--dur-base) var(--ease-out) both;
   }
 
-  /* A section below the first screen costs style and layout at load whether or
-     not anybody reaches it. The intrinsic size keeps the scrollbar honest while
-     the section is skipped. */
+  /* Skips rendering sections below the first screen until they're near. The
+     size estimate keeps the scrollbar steady. */
   .section-defer {
     content-visibility: auto;
     contain-intrinsic-size: auto 640px;
@@ -559,13 +500,8 @@
 }
 
 @layer components {
-  /* The banner-over-bar chrome, and the scroll that docks it.
-
-     The whole header travels rather than the banner's height, because animating
-     a height reflows the page under it on every frame while a transform does
-     not. The timeline is the document's own scroll, so the retract costs no
-     listener and no main-thread work; a browser without scroll timelines never
-     starts the animation and keeps the banner where it is. */
+  /* The header slides up with a transform, not a height change, so the page
+     doesn't reflow. Browsers without scroll timelines keep the banner. */
   .site-header {
     animation: dock-bar linear both;
     animation-timeline: scroll(root block);
@@ -577,9 +513,6 @@
     transform: none;
   }
 
-  /* The strip's ground is a layer under its own text rather than a background
-     on the strip, so the chrome reads as one object with two tiers instead of
-     two surfaces stacked edge to edge. */
   .announcement-bar {
     position: relative;
     isolation: isolate;
@@ -595,16 +528,14 @@
     background: rgb(var(--brand-blue-deep));
   }
 
-  /* The height the chrome takes out of the viewport, given back to the page so
-     nothing starts underneath it. Dismissing the banner zeroes --banner-height, and
-     this collapses with it. */
+  /* Pushes the page below the fixed header. Shrinks to the bar's height when
+     the banner is closed. */
   .chrome-spacer {
     height: calc(var(--banner-height) + var(--header-height));
   }
 
-  /* The actions a phone should never have to scroll back up for. It reserves
-     its own height through .thumb-rail-clearance below, so it cannot cover the
-     last thing on the page. */
+  /* .thumb-rail-clearance below leaves room for the rail, so it never covers
+     the end of the page. */
   .thumb-rail {
     position: fixed;
     inset: auto 0 0;
@@ -634,8 +565,8 @@
 }
 
 @layer components {
-  /* The layer the click ring is drawn on. Fixed so nothing clips it, inert so
-     nothing under it stops being clickable. */
+  /* Fixed so nothing clips the click ring; ignores clicks so everything under
+     it still works. */
   .click-layer {
     position: fixed;
     inset: 0;
@@ -668,10 +599,8 @@
 }
 
 @layer components {
-  /* The ink the lockup's wordmark draws itself in. Navy reads on paper and on
-     the gray theme's slate; nothing but white reads on the dark theme's
-     surface. Both are the brand's own values rather than a theme token, so the
-     wordmark is the same colour on every ground the brand allows. */
+  /* The logo uses the brand's exact navy and white, not theme colors, so it
+     looks the same in every theme. */
   .brand-lockup {
     color: #000e35;
   }

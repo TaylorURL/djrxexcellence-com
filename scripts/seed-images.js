@@ -1,11 +1,5 @@
-/**
- * Draws the sample listing artwork the seed uploads.
- *
- * These are flat illustrations rather than photographs, on purpose: a
- * photograph on a sample listing would read as a picture of a house that
- * exists. Output is deterministic from the seed number, so re-running the
- * seed reproduces the same set.
- */
+// Draws sample listing art. Flat drawings, not photos, so no sample claims to
+// show a real house; the same seed number always gives the same images.
 import sharp from "sharp";
 
 const W = 1600;
@@ -91,9 +85,8 @@ function sceneHouse(seed, variant) {
   const wingH = bodyH * (0.7 + r() * 0.16);
   const wingRight = r() > 0.5;
 
-  // The wing sits against one end of the house, so the pair is placed as a
-  // single block and then nudged, which keeps both inside the frame at every
-  // width the generator picks.
+  // House and wing are placed as one block so both stay inside the frame at
+  // every width.
   const span = bodyW + wingW;
   const blockX = Math.min(
     Math.max(W / 2 - span / 2 + (r() - 0.5) * W * 0.06, MARGIN),
@@ -265,11 +258,7 @@ async function render(svg) {
     .toBuffer();
 }
 
-/**
- * Returns `count` JPEG buffers for one listing. `kind` picks the subject:
- * a tract of land gets an open field and a treeline, everything else gets a
- * house.
- */
+/** Returns `count` JPEG buffers for one listing; `kind: "land"` draws a field. */
 export async function listingPhotos({ seed, count = 5, kind = "house" }) {
   const draw = kind === "land" ? sceneLand : sceneHouse;
   return Promise.all(

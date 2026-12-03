@@ -47,13 +47,8 @@ export const siteName = `${agent.name}, ${brokerage.name}`;
 
 const PLACEHOLDER = /^[A-Z][A-Z0-9_]*$/;
 
-/**
- * Reads a `site.js` field, treating an unfilled `SCREAMING_CASE` token as absent.
- *
- * The config ships with tokens standing in for values that are not yet known.
- * Callers get `null` for those so a screen can fall back to the office contact
- * details rather than printing the token.
- */
+// Returns a field's value, or `null` for an unfilled `SCREAMING_CASE` token, so
+// screens fall back to the office details instead of printing the token.
 export function resolved(value) {
   if (typeof value !== "string") return value ?? null;
   const trimmed = value.trim();
@@ -69,14 +64,8 @@ export const officePhone = brokerage.phone;
 
 export const contactPhone = agentPhone ?? officePhone;
 
-/**
- * The numbers to call, in the order a caller should try them.
- *
- * Dylan's own line comes first and the front desk second, so a buyer reaches
- * the person holding the file rather than whoever answers the office. Until
- * `agent.phone` is filled the list is the office line alone, which is why
- * every caller renders the array rather than assuming two entries.
- */
+// Numbers to call, in order: the agent's line first, then the office. Until
+// `agent.phone` is filled it holds only the office, so never assume two.
 export const phoneLines = [
   ...(agentPhone
     ? [{ key: "direct", label: "Direct", number: agentPhone }]

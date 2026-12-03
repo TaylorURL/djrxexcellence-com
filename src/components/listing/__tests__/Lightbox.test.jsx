@@ -63,9 +63,8 @@ describe("Lightbox", () => {
     expect(document.body.style.overflow).not.toBe("hidden");
   });
 
-  // A flex item defaults to min-height:auto, so without min-h-0 this row grows
-  // to the photo rather than to its share of the column, and max-h-full then
-  // measures against a box taller than the screen.
+  // Without min-h-0 the flex row grows to the photo's height and the photo
+  // overflows the screen.
   it("bounds the photo row to its share of the screen", () => {
     setup();
     const photo = screen.getByAltText("Front");

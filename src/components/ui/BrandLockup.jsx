@@ -1,17 +1,8 @@
 import { cn } from "@/utils/styles/ClassNameUtility";
 import { brokerage } from "@/constants/site/SiteConfig";
 
-/**
- * The RE/MAX lockup, on whichever ground the theme is currently painting.
- *
- * The wordmark is navy on paper and reversed to white on the dark theme's
- * surface, so it is drawn in `currentColor` and the ground decides. That is
- * what keeps it inline: a file behind an `<img>` is its own document and
- * inherits no colour from the page holding it, so the ink can only be chosen by
- * shipping the artwork once per ground and hiding the copy that does not
- * belong. Nothing is swapped mid-render either way. The pin keeps the brand's
- * own colours on both grounds.
- */
+// Inline SVG so the wordmark can use `currentColor` and follow the theme; an
+// `<img>` can't inherit color. The pin keeps the brand colors.
 export default function BrandLockup({ className, width, height, ...props }) {
   return (
     <svg

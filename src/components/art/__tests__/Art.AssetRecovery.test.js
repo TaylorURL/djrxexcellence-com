@@ -5,20 +5,8 @@ import { createElement } from "react";
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import Art from "@/components/art/Art";
 
-/**
- * The reporter in the document head decides what a failed `<link>` means, and
- * that decision is the whole of this fault: a dropped connection loses the
- * stylesheet and both module hints inside the same second, and the page used
- * to answer a build asset's `error` event by reloading itself and filing a
- * report, without ever asking whether the file was there. It is there - the
- * hashed names the reports carry are the ones the current document links. So
- * the reload throws away a page the reader was looking at and the report
- * describes a site that is correct.
- *
- * The script is inline, so the test runs the real one out of index.html rather
- * than a copy of it. `location` and `sessionStorage` are passed in as
- * parameters, which shadows the globals jsdom will not let a test replace.
- */
+// Runs the real error reporter from index.html. `location` and `sessionStorage`
+// are passed in as parameters because jsdom won't let a test replace them.
 const html = readFileSync(join(process.cwd(), "index.html"), "utf8");
 const source = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .map((match) => match[1])
@@ -185,16 +173,8 @@ describe("the one reload a visitor gets", () => {
   });
 });
 
-/**
- * The connection itself dropping is the case these reports have always been,
- * and it is the one case the eight tests above never put the reporter in: all
- * of them answer the asking, with a 200 or with a 404. A dropped connection
- * answers neither. It fails the asking for the very reason it failed the
- * element's own load, so a reporter that reads a silence as a 404 falls
- * straight back onto the behaviour the asking was added to replace - reload
- * the page the reader is looking at, then file a report naming a file that is
- * present and answering.
- */
+// A dropped connection is neither a 200 nor a 404. It must not be read as a
+// missing file, which would reload the page and report a file that exists.
 describe("a lost second rather than a lost file", () => {
   it("does not call a file gone because the asking went unanswered", async () => {
     session = start({ drops: 99 });
@@ -258,19 +238,8 @@ describe("a lost second rather than a lost file", () => {
   });
 });
 
-/**
- * The same recovery, on the elements the app rendered rather than on the
- * document's own links - which is where putting a fresh node in the failed
- * one's place stopped being a recovery at all. React keeps its own record of
- * every element it made, a clone standing in the document's place does not
- * update it, and the next render that drops that element asks its parent to
- * remove a child the parent no longer has: `NotFoundError` thrown out of the
- * commit phase, which the page boundary can only answer by taking the view
- * away. An illustration asking again is exactly that render, so the two
- * recoveries were racing over one node on every dropped image and the reader
- * lost a page that had already loaded. The element the app rendered therefore
- * stays the element the document holds, and only its request is made over.
- */
+// An image React rendered must be retried in place, never swapped for a clone:
+// React's next render would throw `NotFoundError` and take down the page.
 describe("an illustration the app rendered, dropped and then answered", () => {
   it("keeps the node the app made, rather than standing a clone in for it", async () => {
     session = start({ answers: true });

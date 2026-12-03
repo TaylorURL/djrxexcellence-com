@@ -4,11 +4,8 @@ import Art from "@/components/art/Art";
 import AgentPortrait from "@/components/agents/AgentPortrait";
 import { agent } from "@/constants/site/SiteConfig";
 
-// A connection that drops mid-load fails every request in flight on it at the
-// same moment, so a page loses its whole set of illustrations over one bad
-// second. The browser's `error` event is the same event a missing file raises
-// and the page cannot tell them apart, so it asks once more before it accepts
-// the loss.
+// A dropped connection and a missing file raise the same `error` event, so
+// images retry once before giving up.
 beforeEach(() => vi.useFakeTimers({ shouldAdvanceTime: true }));
 afterEach(() => vi.useRealTimers());
 

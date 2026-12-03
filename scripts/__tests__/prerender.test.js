@@ -14,12 +14,8 @@ const documentFor = (route) =>
     ? path.join(dist, "index.html")
     : path.join(dist, route.slice(1), "index.html");
 
-/**
- * Read back from the sitemap the build wrote rather than derived from the route
- * config, because the listing routes are only knowable from the database and a
- * check that cannot see them cannot guard them. This is the set a crawler is
- * actually told to fetch.
- */
+// Read from the built sitemap, because listing routes come only from the
+// database and the route config can't list them.
 const sitemapFile = path.join(process.cwd(), "public", "sitemap.xml");
 const published = fs.existsSync(sitemapFile)
   ? [...fs.readFileSync(sitemapFile, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)]
@@ -31,11 +27,8 @@ const published = fs.existsSync(sitemapFile)
         : [route.path],
     );
 
-/**
- * A crawler reads what the build wrote and never runs the bundle, so these
- * assertions are the only thing standing between a change to the prerender and
- * ten routes quietly sharing the home page's card again.
- */
+// Crawlers read the built HTML without running the bundle, so each route
+// needs its own head tags in the file itself.
 describe.skipIf(!built)("prerendered routes", () => {
   for (const [route, meta] of Object.entries(routeMeta)) {
     const file =
@@ -68,14 +61,8 @@ describe.skipIf(!built)("prerendered routes", () => {
   });
 });
 
-/**
- * Compare, the sign-in pages, every member and agent page and every URL with no
- * page at all reach the browser through the rewrite, which named `index.html`
- * until this shell existed. That handed all of them the home document: the home
- * page's canonical, and the hero's portrait and contour texture as preloads at
- * high priority on pages that draw neither. A preload nothing consumes is one
- * the browser drops, and it announces the drop as a failed load on the link.
- */
+// Every route without its own file is served this shell. It must not carry the
+// home page's canonical or hero preloads, which other pages never use.
 describe.skipIf(!built)("the fallback shell", () => {
   const shell = built
     ? fs.readFileSync(path.join(dist, "app.html"), "utf8")
@@ -98,11 +85,8 @@ describe.skipIf(!built)("the fallback shell", () => {
   });
 });
 
-/**
- * A published URL with no document of its own falls through the rewrite to the
- * shell, which claims no canonical at all, leaving it a page a crawler cannot
- * place rather than a page in its own right.
- */
+// A sitemap URL without its own file would get the shell, which has no
+// canonical, so crawlers couldn't place it.
 describe.skipIf(!built)("every sitemap URL is a document of its own", () => {
   for (const route of published) {
     it(`${route} canonicalises to itself`, () => {

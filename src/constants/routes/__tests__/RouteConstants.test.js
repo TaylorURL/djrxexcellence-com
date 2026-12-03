@@ -17,9 +17,8 @@ describe("routes", () => {
   });
 
   it("gives every dynamic route in the sitemap something to expand from", () => {
-    // A `:param` path is only publishable because the sitemap script knows
-    // where its values come from. One without an expansion would be written
-    // into sitemap.xml with the placeholder still in it.
+    // Without `expand`, the sitemap would list the path with `:param` still
+    // in it.
     sitemapRoutes
       .filter((route) => route.path.includes(":"))
       .forEach((route) => {

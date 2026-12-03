@@ -9,27 +9,15 @@ const initials = agent.name
 
 const stem = agent.headshot.replace(/\.[a-z]+$/i, "");
 
-/**
- * The box the hero gives the portrait: 22rem, and 24rem from the large
- * breakpoint up. Described as a share of the viewport instead, a phone took
- * the full 1000w file for a 352px slot, which put 30 KB at high priority in
- * front of the contour texture the hero paints from. A caller that lays the
- * portrait out differently passes its own string; this one is repeated
- * verbatim, with the srcset below, on the head preload in index.html, which
- * has to resolve the same candidate or the portrait is fetched twice.
- */
+// The hero's box for the portrait. Keep this and the srcset identical to the
+// preload in index.html, or the portrait downloads twice.
 const heroSizes = "(min-width: 1024px) 24rem, 22rem";
 
 /** How long to wait before asking for the portrait again. */
 const RETRY_MS = 800;
 
-/**
- * The portrait falls back to the monogram the header uses when the headshot
- * file is absent, so a missing image is never a broken one. It asks a second
- * time first: a connection that drops mid-load fails the file exactly the way
- * a missing one does, and swapping a photograph the site has for a monogram
- * over one lost second is the wrong read of the two.
- */
+// Shows the monogram if the headshot can't load. It retries once first, since
+// a dropped connection looks the same as a missing file.
 export default function AgentPortrait({
   className,
   priority = false,

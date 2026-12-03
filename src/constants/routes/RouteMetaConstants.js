@@ -1,18 +1,7 @@
 import { agent, brokerage, market } from "@/constants/site/SiteConfig";
 
-/**
- * The title, description and opening line for every route that can be written
- * ahead of a request.
- *
- * `scripts/prerender.js` writes every entry into that route's HTML at build
- * time, which is what a social scraper and most AI readers get: they take the
- * bytes the server sent and never run the bundle.
- *
- * The area routes read the same entries back through `metaFor` and
- * `areaMetaFor` and hand them to `SEO`, so those pages set one set of strings
- * from one place. The rest pass their own literals to `SEO`, and a route whose
- * title depends on data it has to fetch first is absent here entirely.
- */
+// Head text per route, written into each built page by scripts/prerender.js.
+// A page listed here must pass the same text to `SEO`.
 export const routeMeta = {
   "/": {
     title: "Homes for Sale in Dayton, TX",
@@ -77,16 +66,8 @@ export function metaFor(path) {
   return routeMeta[path] ?? null;
 }
 
-/**
- * The head for one area page.
- *
- * The eight area pages are not listed in `routeMeta` because their text is
- * derived from `areas.js` rather than written out. `AreaDetail` and
- * `scripts/prerender.js` both call this rather than each composing the
- * sentence: when those two copies drifted, the build wrote one description
- * into the HTML and the bundle replaced it with another, so a crawler and a
- * visitor read different pages.
- */
+// Head text for one area page. `AreaDetailView` and scripts/prerender.js both
+// call this so the built page and the live page say the same thing.
 export function areaMetaFor(area) {
   return {
     title: `${area.name}, TX Real Estate`,

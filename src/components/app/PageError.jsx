@@ -1,19 +1,8 @@
 import { Component } from "react";
 import Button from "@/components/ui/Button";
 
-/**
- * Holds the page up when the view under it cannot render.
- *
- * A route is a chunk of its own, fetched when the visitor asks for it, and its
- * name carries a content hash that only the deploy which wrote it ever served.
- * A tab open across a release therefore asks for a file that has gone, and a
- * request lost on a weak connection ends the same way. Without a boundary that
- * rejection escapes Suspense and React unmounts the whole tree, which takes the
- * header and the footer with it and leaves the reader a white screen.
- *
- * The recovery is a fresh document: it arrives with the names the current
- * deploy is serving, so the page the visitor asked for loads on the way back.
- */
+// Keeps the header and footer up when a page fails to load, often a chunk gone
+// after a deploy. Reloading fetches the current files.
 export default class PageError extends Component {
   state = { failed: false };
 

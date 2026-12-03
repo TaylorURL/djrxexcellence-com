@@ -47,10 +47,7 @@ function MenuLink({ to, label }) {
   );
 }
 
-/**
- * The illustrated end of a panel. The art is imagery for the panel rather than
- * a symbol standing for any one entry, so it carries no label of its own.
- */
+// The picture at the end of a menu panel. It is decoration, so it has no label.
 function MenuFeature({ art, title, body, to, action }) {
   return (
     <div className="flex items-center gap-6 bg-surface-raised p-6">

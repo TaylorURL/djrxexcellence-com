@@ -2,17 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, fireEvent, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
-/**
- * The dashboard is the whole of the agent's side of the site, and the only way
- * into it was a link in the utility strip, which the phone layout hides. So an
- * agent on a phone had no route to their own listings that did not involve
- * typing the URL.
- *
- * jsdom applies no stylesheet, and the panel stays in the document whether or
- * not it is open, so its trigger can name it through aria-controls. Both
- * layouts are therefore in the tree at once and every assertion names which one
- * it means.
- */
+// jsdom applies no CSS, so the desktop and phone layouts are both rendered;
+// every check says which layout it means.
 const auth = { user: null, isAgent: false, signOut: vi.fn(), loading: false };
 
 vi.mock("@/hooks/auth/useAuth", () => ({ useAuth: () => auth }));
@@ -90,9 +81,8 @@ describe("the way an agent reaches the dashboard", () => {
     agentUser();
     mountHeader();
     expect(screen.queryByRole("link", { name: "Get in Touch" })).toBeNull();
-    // Both layouts carry that button and only the desktop one was checked to
-    // begin with, which is how the panel kept offering the agent a form that
-    // writes to him.
+    // Both layouts carry the button; the mobile panel must not offer the agent
+    // a form that writes to the agent.
     const panel = openMobilePanel();
     expect(
       within(panel).queryByRole("link", { name: "Get in Touch" }),

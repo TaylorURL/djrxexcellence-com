@@ -77,10 +77,8 @@ export default function CompareView() {
         setListings(
           ids.map((id) => rows_.find((row) => row.id === id)).filter(Boolean),
         );
-        // The comparison set is held in localStorage, so it outlives the rows
-        // it names. Without this the tray goes on counting listings that were
-        // taken down, and it sends the visitor to a page that tells them
-        // nothing is selected.
+        // The saved set can name listings that were taken down; drop them so
+        // the tray's count stays right.
         for (const id of ids) {
           if (!rows_.some((row) => row.id === id)) remove(id);
         }

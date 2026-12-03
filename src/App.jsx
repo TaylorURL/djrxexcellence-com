@@ -8,11 +8,8 @@ import PageError from "@/components/app/PageError";
 import { routes } from "@/constants/routes/RouteConstants";
 import HomeView from "@/views/home/HomeView";
 
-// A chunk's name carries the hash of what is in it, so it belongs to the deploy
-// that wrote it and to no other. A tab left open across a release asks the next
-// deploy for a file it has never heard of, and a request the connection dropped
-// looks the same from here. One retry clears the second; the first needs the
-// current document, which is what the boundary offers.
+// Retries a failed chunk once, for a dropped connection. A chunk gone after a
+// deploy needs a reload, which PageError offers.
 function page(load) {
   return lazy(() =>
     load().catch(() =>
@@ -23,10 +20,8 @@ function page(load) {
   );
 }
 
-// Every other page is split, because a visitor reaches it from a screen that is
-// already painted and pays the chunk's round trip while reading. The home page
-// is the one nobody navigates to: it is the landing, so a split there costs the
-// first visitor a second round trip before anything but the skeleton exists.
+// Home is bundled in, not split: it is the landing page, and a split would
+// cost first visitors an extra round trip.
 const pages = {
   home: HomeView,
   listings: page(() => import("@/views/listings/ListingsView")),

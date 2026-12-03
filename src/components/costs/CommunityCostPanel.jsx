@@ -12,13 +12,7 @@ import CostInputs from "@/components/costs/CostInputs";
 import { useCostInputs } from "@/hooks/costs/useCostInputs";
 import { CostLines } from "@/components/costs/CostBar";
 
-/**
- * Where this town lands among the eight at the same price.
- *
- * A monthly figure on its own says nothing, so the rank is computed against
- * the whole set rather than reported as a number the reader has to weigh
- * alone.
- */
+/** Where this town ranks among all the towns at the same price. */
 function useRank(values, slug) {
   return useMemo(() => {
     const rows = compareCommunities(values);

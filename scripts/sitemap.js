@@ -12,18 +12,8 @@ const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 const SITE = "https://djrxexcellence.com";
 const today = new Date().toISOString().slice(0, 10);
 
-/**
- * Reads the slug of every published listing, newest first.
- *
- * A listing page exists because a row was published, so the set cannot be known
- * from the file tree the way the area pages can. Only published rows are
- * readable with the publishable key, which is the same fence the site itself
- * sits behind, so the query cannot leak a draft into the sitemap.
- *
- * A build without credentials is the local case, and it writes the static
- * routes rather than failing: the deploy that matters runs on Vercel, where
- * both values are set.
- */
+// Slugs of published listings, newest first. The publishable key reads only
+// published rows, so no draft leaks. Without credentials, returns none.
 async function publishedListings() {
   const url = process.env.VITE_SUPABASE_URL;
   const key = process.env.VITE_SUPABASE_ANON_KEY;

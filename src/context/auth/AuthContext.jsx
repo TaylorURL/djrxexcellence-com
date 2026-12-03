@@ -26,11 +26,8 @@ export function AuthProvider({ children }) {
     let cancelled = false;
     let subscription = null;
 
-    // getUser puts the stored token to the auth server, so the identity every
-    // screen below trusts is one the server has verified rather than what the
-    // browser happens to be holding. The listener is attached first and the
-    // verification made against the same instance, leaving no window where a
-    // state change goes unheard.
+    // getUser checks the stored token with the server, so screens trust a
+    // verified user. The listener goes on first so no change is missed.
     async function bootstrap(client) {
       const { data: listener } = client.auth.onAuthStateChange(
         (_event, next) => {
@@ -49,10 +46,8 @@ export function AuthProvider({ children }) {
       setLoading(false);
     }
 
-    // Fetching the SDK is what asking it about the session costs, and a visitor
-    // holding no session has nothing to ask about. So the question is only put
-    // when there is something to restore; the rest of the time this waits, and
-    // takes up the session the moment signing in brings a client into being.
+    // Loads the SDK only when a session may exist; otherwise it waits until
+    // signing in creates a client.
     const stopWaiting = onClientReady(bootstrap);
     if (mayHaveSession()) getClient();
 

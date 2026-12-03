@@ -8,14 +8,8 @@ const faces = {
   dark: { Icon: Moon, next: "Light" },
 };
 
-/**
- * The one control that moves the page between its three grounds.
- *
- * It is a cycle rather than a group of three, because the choice is worth one
- * hit target in a footer and never worth three. The label names where the next
- * press lands, so a screen reader is told the outcome instead of the state it
- * can already read off the page.
- */
+// One button cycles the three themes. Its label names the next theme, so a
+// screen reader hears what a press will do.
 export default function ThemeControl({ className }) {
   const { theme, cycle } = useTheme();
   const { Icon, next } = faces[theme] ?? faces.light;

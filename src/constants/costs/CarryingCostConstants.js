@@ -1,17 +1,5 @@
-/**
- * What it costs to carry a house in each town, beyond the price.
- *
- * Two houses listed at the same number do not cost the same to own here. The
- * tax rate is set by whichever units happen to tax the address, a municipal
- * utility district adds its own rate on top of those, windstorm and flood are
- * separate policies near the bay, and an HOA bills on its own schedule. This
- * file holds the figures that drive the comparison chart.
- *
- * Every rate is an estimate for a homesteaded primary residence and is stated
- * as a percentage of the purchase price, which is the form a monthly payment
- * needs. The appraisal district sets the real number for a real address, and
- * `verify` on each entry names the district that publishes it.
- */
+// Estimated yearly costs per town, as a percent of price, for a homesteaded
+// home. Each entry's `verify` names the district that sets the real rate.
 
 /** The rate the chart opens on, and where it came from. */
 export const rateSurvey = {
@@ -21,12 +9,8 @@ export const rateSurvey = {
   sourceUrl: "https://www.freddiemac.com/pmms",
 };
 
-/**
- * The statewide premium the per-town insurance rates are scaled from.
- *
- * A rate rather than a flat figure, because the premium tracks what it would
- * cost to rebuild rather than what the house sold for.
- */
+// The statewide premium the town insurance rates scale from. Premiums follow
+// rebuild cost, so they are stored per dollar of coverage.
 export const insuranceBenchmark = {
   annualPremium: 4085,
   dwellingCoverage: 300000,
@@ -35,23 +19,12 @@ export const insuranceBenchmark = {
   sourceUrl: "https://insurify.com/homeowners-insurance/texas/",
 };
 
-/**
- * What a municipal utility district costs on top of the ordinary rate.
- *
- * A MUD borrows to put in the water, sewer and drainage a new subdivision
- * needs, then levies its own rate until that debt is repaid. The rate falls as
- * the district builds out and the debt is paid down, so the same subdivision
- * is dearer to buy into early than late. Chambers County MUD #1 adopted
- * 0.56 per $100 for 2024, which is the top of this band.
- */
+// Extra tax rate for a utility district (MUD), percent of value. It drops as
+// the district's debt is paid; Chambers County MUD #1 set 0.56 for 2024.
 export const mudAddOn = { low: 0.25, high: 0.6 };
 
-/**
- * A public improvement district, the other line a new subdivision carries.
- *
- * It assesses against the lot rather than taxing the value, so it is billed as
- * a fixed amount per year and does not fall as the market moves.
- */
+// A public improvement district (PID) bills a fixed dollar amount per lot
+// each year, not a rate on value.
 export const pidAddOn = { annualLow: 400, annualHigh: 1400 };
 
 const LIBERTY_CAD = {
@@ -69,12 +42,8 @@ const CHAMBERS_CAD = {
   url: "https://www.chamberscad.org/",
 };
 
-/**
- * How common a district or association is in a town.
- *
- * `common` means most of what is being built there now carries one, `some`
- * means it depends which subdivision, and `rare` means it is the exception.
- */
+// How common a district or HOA is in a town: `common` means most new homes
+// have one, `some` depends on the subdivision, `rare` means few do.
 export const prevalenceLabel = {
   common: "Common",
   some: "Some subdivisions",

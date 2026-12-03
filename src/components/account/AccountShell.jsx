@@ -18,9 +18,8 @@ export default function AccountShell({ title, children }) {
   return (
     <div className="page-shell py-14">
       <SEO title={title} noindex />
-      {/* The agent has an account here like anyone else, and these four tabs
-          are the whole of it -- none of them leads to the side of the site he
-          actually works in. */}
+      {/* The account tabs don't reach the dashboard, so the agent gets a
+          separate link to it here. */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="font-display text-4xl font-semibold">{title}</h1>
         {isAgent ? (

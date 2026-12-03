@@ -101,15 +101,12 @@ describe.skipIf(isConfigured)("with no database configured", () => {
 });
 
 describe.skipIf(!isConfigured)("with a database configured", () => {
-  // Inventory comes and goes, so these assert that the page resolves against
-  // the project rather than that the project is holding rows. A listings page
-  // with nothing on it is a correct page, and a test that fails on it is
-  // testing the database.
+  // Checks the page loads against the project, not that it has rows: an empty
+  // listings page is still correct.
   it("resolves the listings page against the project", async () => {
     mount("/listings");
-    // The count line settles whichever way the query goes, so waiting on it
-    // costs one round trip rather than the full timeout of a query for cards
-    // that an empty project is never going to render.
+    // Waits on the count line, which shows either way, not on cards an empty
+    // project never renders.
     await screen.findByText(
       /matching your search|No homes are listed/,
       {},
@@ -135,12 +132,8 @@ describe.skipIf(!isConfigured)("with a database configured", () => {
   });
 });
 
-/**
- * A crawler reads the description the build wrote and never runs the bundle,
- * so a page whose `SEO` call composes its own sentence can disagree with the
- * table `scripts/prerender.js` writes from, and nothing in the built HTML
- * shows it. These mount each route and read the head the bundle actually set.
- */
+// A page's own `SEO` text can drift from the table scripts/prerender.js writes
+// from, so each route is mounted and its live head read back.
 describe("the description a visitor's head ends up with", () => {
   const headDescription = () =>
     document.head.querySelector('meta[name="description"]')?.content;

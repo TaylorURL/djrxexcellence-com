@@ -7,14 +7,8 @@ import { costsBySlug } from "@/utils/costs/CarryingCostUtility";
 import { areaByCity } from "@/constants/areas/AreaConstants";
 import { inputClasses } from "@/components/ui/Field";
 
-/**
- * A starting figure for a field the listing does not carry.
- *
- * Left empty, taxes and insurance count as zero and the payment comes out
- * hundreds of dollars under what the house actually costs to hold. The town's
- * own rate is a closer opening figure than nothing, and the caller is told
- * which figures were filled in this way.
- */
+// Fills a missing tax or insurance figure from the town's rate; zero would
+// understate the payment by hundreds. The reader is told which are estimates.
 function estimateFromArea(entry, listingPrice, rateKey) {
   if (!entry || !(listingPrice > 0)) return "";
   return Math.round(listingPrice * (entry[rateKey] / 100));

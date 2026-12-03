@@ -14,22 +14,16 @@ export function number(value) {
   return typeof value === "number" ? grouped.format(value) : "—";
 }
 
-/**
- * A monthly dues band, with a zero floor read as an absence rather than a
- * figure. "$0 to $30" reads as a real charge that happens to start at nothing.
- */
+// A monthly dues range. A zero low end prints "Up to $30", since "$0 to $30"
+// reads like a real charge.
 export function duesRange({ monthlyLow, monthlyHigh }) {
   if (!(monthlyHigh > 0)) return "None";
   if (!(monthlyLow > 0)) return `Up to ${price(monthlyHigh)}`;
   return `${price(monthlyLow)} to ${price(monthlyHigh)}`;
 }
 
-/**
- * What a listing costs per square foot, or null where either figure is missing.
- *
- * The card and the comparison table print it differently, so the rounding lives
- * here and the wording stays with each of them.
- */
+// Price per square foot as a whole number, or null if either number is
+// missing. Each caller adds its own wording.
 export function pricePerSquareFoot(listing) {
   if (!listing?.price || !listing?.square_feet) return null;
   return Math.round(listing.price / listing.square_feet);
@@ -43,9 +37,8 @@ export function address(listing) {
     .join(" ");
 }
 
-// The office is in Dayton, so today is the day it is there. A calendar day
-// rather than a count of elapsed hours: a comment left at eleven last night is
-// "Yesterday" at nine this morning, which counting hours calls "Today".
+// Days are counted on the office's calendar (Dayton, TX), not in elapsed hours:
+// 11 PM last night is "Yesterday" at 9 AM, not "Today".
 const ZONE = "America/Chicago";
 
 const dayHere = (value = new Date()) =>

@@ -1,9 +1,5 @@
-/**
- * Amortized payment for a fixed-rate loan.
- *
- * A zero rate divides the principal across the term rather than dividing by a
- * zero denominator.
- */
+// Monthly payment on a fixed-rate loan. At a zero rate it splits the principal
+// evenly instead of dividing by zero.
 export function monthlyPrincipalAndInterest(principal, annualRate, years) {
   if (!(principal > 0) || !(years > 0)) return 0;
   const monthlyRate = annualRate / 100 / 12;

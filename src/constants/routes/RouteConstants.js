@@ -1,10 +1,5 @@
-/**
- * Every route the router mounts, as data.
- *
- * `scripts/sitemap.js` reads this file to build the sitemap, so a view that is
- * not mounted here is never published, and a route added here without a
- * component in `App.jsx` fails the build rather than shipping a dead link.
- */
+// Every route the app mounts. scripts/sitemap.js builds the sitemap from it,
+// and each `key` needs a page in App.jsx or the app throws.
 export const routes = [
   { key: "home", path: "/", priority: 1, changefreq: "daily" },
   { key: "listings", path: "/listings", priority: 0.9, changefreq: "daily" },

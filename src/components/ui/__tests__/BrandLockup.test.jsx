@@ -24,8 +24,7 @@ function viewBox(svg) {
 }
 
 describe("the icon a tab shows", () => {
-  // The favicon was the full lockup squeezed into a square, which is legible at
-  // the size it was drawn and a smear at the size it is served.
+  // The full logo squeezed into a square is a smear at 16px.
   it("is close enough to square to fill a 16px tile", () => {
     const { width, height } = viewBox(read("public/favicon.svg"));
     expect(width / height).toBeLessThan(1.4);
@@ -50,9 +49,8 @@ describe("the icon a tab shows", () => {
   });
 });
 
-// A wordmark behind an <img> is its own document and takes no colour from the
-// page, so an inked file per ground is the only way to reverse one. Drawn in
-// the page, it takes the ink the ground sets and the artwork travels once.
+// An <img> can't take its color from the page, so the logo is inline SVG and
+// follows the theme's text color.
 describe("the lockup on the page", () => {
   const lockup = read("src/components/ui/BrandLockup.jsx");
   const css = read("src/styles/index.css");
@@ -204,9 +202,8 @@ describe("the hero", () => {
   });
 });
 
-// Tailwind 3 hoists the base block into its base output without emitting a
-// native cascade layer, so a selector there that outscores a utility silently
-// repaints every field a dark ground styles. :where() holds it at zero.
+// Tailwind 3's base styles are not in a real cascade layer, so a strong
+// selector there beats utilities. :where() keeps it at zero specificity.
 describe("field styling does not outrank the utilities that override it", () => {
   const css = read("src/styles/index.css");
 
@@ -226,11 +223,8 @@ describe("field styling does not outrank the utilities that override it", () => 
   });
 });
 
-// vh measures the window with the phone's browser bars retracted, so a panel
-// bounded by it runs its last rows under the bottom toolbar with no scroll left
-// to reach them. dvh follows what is actually on screen, and every browser this
-// site is built for has had it since 2022, so it is the only bound the panel
-// carries.
+// vh ignores the phone's browser bars, so the panel's last rows would hide
+// under the toolbar. dvh measures what is actually on screen.
 describe("the open mobile nav fits the visible screen", () => {
   const css = read("src/styles/index.css");
 

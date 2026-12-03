@@ -1,7 +1,4 @@
-/**
- * Names the columns `q` is matched against in `fetchListings`, so a search
- * field says what it searches rather than leaving a visitor to guess.
- */
+// The columns `fetchListings` matches `q` against. Keep in step with it.
 export const SEARCH_HINT = "Address, city, ZIP, or MLS number";
 
 const FILTER_KEYS = [

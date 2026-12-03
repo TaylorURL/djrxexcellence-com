@@ -37,15 +37,8 @@ export async function saveTestimonial(testimonial) {
   return data;
 }
 
-/**
- * Publishes or hides one testimonial without touching the rest of the row.
- *
- * `saveTestimonial` upserts, which PostgREST issues as an insert carrying an
- * `on conflict` clause, so the row sent has to satisfy every constraint on the
- * table before the conflict is ever reached. A payload of an id and a flag has
- * neither `author_name` nor `quote`, both of them not null, so the statement
- * fails on the row it was meant to update. An update names the row instead.
- */
+// An update, not `saveTestimonial`'s upsert: an upsert of only id and flag
+// fails the not-null `author_name` and `quote` columns.
 export async function setTestimonialPublished(id, published) {
   const supabase = await requireClient();
   const { data, error } = await supabase

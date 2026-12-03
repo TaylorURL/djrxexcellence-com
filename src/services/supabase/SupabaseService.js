@@ -3,21 +3,13 @@ const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 export const isConfigured = Boolean(url && anonKey);
 
-// The client is the largest single module the site ships and nothing above the
-// fold reads it: every call it serves is made from an effect, after the first
-// frame is already on screen. Imported at the top of a module the entry chunk
-// reaches, it became a modulepreload on the critical path, so the browser
-// fetched, parsed and evaluated the whole SDK before React could mount. It is
-// imported on first use instead, which leaves the entry graph with this file's
-// two environment reads and nothing else.
+// The SDK is loaded on first use, not imported at the top: it is the largest
+// module, and a static import would delay the first render.
 let client = null;
 let pending = null;
 
-// A screen that brings the client into existence is not always the screen that
-// needs to hear about the session it restores: signing in happens on one route
-// and the header that has to notice mounted long before it. Whoever needs the
-// instance the moment it exists waits here rather than fetching the SDK to be
-// sure of getting one.
+// Callbacks waiting for the client to be created somewhere else (for example
+// the header waiting on sign-in), without loading the SDK themselves.
 const waiting = new Set();
 
 export function onClientReady(callback) {
@@ -61,11 +53,8 @@ export async function requireClient() {
   return instance;
 }
 
-// The client persists a session under this key, and a sign-in that is still
-// mid-callback leaves its verifier beside it. A visitor holding neither, which
-// is nearly everyone arriving on the landing page, has no session for the
-// client to restore -- and the SDK was being downloaded, parsed and evaluated
-// on the main thread to establish exactly that.
+// Where the SDK stores a session (and a sign-in's verifier). With neither,
+// there is nothing to restore, so the SDK need not load.
 const sessionKey = `sb-${String(url).split("//")[1]?.split(".")[0]}-auth-token`;
 
 export function mayHaveSession() {
@@ -81,11 +70,8 @@ export function mayHaveSession() {
   return window.location.hash.includes("access_token=");
 }
 
-// A read of a published row is a GET, and PostgREST is what answers it. The
-// query builder that phrases it is one part of a client that also carries auth,
-// realtime and storage, so loading the SDK to ask for six listings charged the
-// landing page for all four. The two anonymous reads it makes are issued
-// directly instead, and the SDK is left to the session and to every write.
+// Public reads go straight to PostgREST as plain GETs so visitors never load
+// the SDK. Sessions and writes still use the SDK.
 export async function selectFrom(table, params, { count = false } = {}) {
   if (!isConfigured) {
     throw new Error(
@@ -111,10 +97,8 @@ export async function selectFrom(table, params, { count = false } = {}) {
   return { rows, total: Number.isFinite(total) ? total : rows.length };
 }
 
-// The storage URL of a public object is a path, not a lookup, so it is written
-// out rather than asked for. It used to come from whichever client happened to
-// have loaded, which meant a cover photo resolved to nothing on any render that
-// beat the SDK.
+// A public object's URL is a fixed path, so it is built here and works before
+// the SDK has loaded.
 export function publicStorageUrl(bucket, path) {
   if (!isConfigured || !path) return null;
   return encodeURI(`${url}/storage/v1/object/public/${bucket}/${path}`);

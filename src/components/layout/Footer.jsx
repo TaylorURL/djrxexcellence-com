@@ -50,19 +50,8 @@ const icons = {
 const footLink =
   "inline-flex min-h-11 min-w-11 items-center justify-center text-ink-muted transition-colors duration-fast ease-out hover:text-ink";
 
-/**
- * The site footer.
- *
- * It closes on a sentence rather than a directory, because the four things a
- * link index would list are already reachable from the bar and the panel above
- * it. What is only here is the small print a licensed brokerage owes
- * every visitor, and that reads better under one line than beside three columns
- * competing with it.
- *
- * It carries no top margin. Every page ends on a section with its own padding,
- * so a margin here rendered as a band of page ground between that section and
- * the footer, which reads as a stray gap wherever the section above is dark.
- */
+// No top margin: every page ends on a padded section, and a margin shows as a
+// stray gap under dark sections.
 export default function Footer() {
   return (
     <footer className="border-t border-surface-line bg-surface-raised text-ink">

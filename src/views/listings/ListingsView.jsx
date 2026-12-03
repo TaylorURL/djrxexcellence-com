@@ -26,11 +26,8 @@ const views = [
   { value: "map", label: "Map", Icon: MapIcon },
 ];
 
-/* The first request does not know how many homes match, so its placeholder is
-   the shape of the region rather than a count of cards: three card outlines are
-   a claim about the result set made before the result set exists, and whatever
-   arrives is measured against them. Once a page is on screen the next one's
-   size is known, and the button that asked for it carries the wait. */
+/* One plain block, not card outlines: before the first answer, the number of
+   results is unknown. */
 function RegionSkeleton() {
   return (
     <div role="status" aria-busy="true">
@@ -135,9 +132,8 @@ export default function ListingsView() {
     ? `Homes for sale in ${filters.city}, ${market.primary.split(", ")[1] ?? "Texas"}`
     : "Homes for sale in Dayton and Liberty County";
 
-  // A search that returned nothing and a site with nothing on it read the same
-  // to the code and completely differently to a visitor, so the count, the
-  // empty state and the filter rig all branch on whether anything was asked.
+  // "No matches for your filters" and "no listings at all" need different
+  // messages, so the page checks whether any filter is set.
   const narrowed = activeFilterCount(params) > 0;
   const hasResults = listings.length > 0;
 
@@ -183,9 +179,8 @@ export default function ListingsView() {
             aria-label="Listing View"
             className={cn(
               "flex rounded-xl border border-surface-line bg-surface p-1",
-              // The map branch only renders with rows to plot, so offering the
-              // switch over an empty result is a button that visibly does
-              // nothing.
+              // Hidden with no results: the map needs rows, so the switch would
+              // do nothing.
               loading || hasResults ? null : "hidden",
             )}
           >
@@ -210,12 +205,8 @@ export default function ListingsView() {
         </div>
       </div>
 
-      {/* The results region keeps one row's height whatever is in it, so the
-          placeholder, the empty state, the failure and the first row of cards
-          all occupy the same box and nothing below them moves as the request
-          lands. The placeholder is one row rather than a full page of cards:
-          six card-shaped boxes are a claim about how many results there are,
-          made before the count is known. */}
+      {/* A fixed minimum height, so loading, empty, error and results all take
+          the same space and nothing below jumps. */}
       <div className="mt-10 min-h-[26rem]">
         {loading ? <RegionSkeleton /> : null}
 

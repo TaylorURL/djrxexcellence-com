@@ -4,18 +4,8 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@/utils/styles/ClassNameUtility";
 import { PANEL_ID, menus } from "@/constants/navigation/HeaderNavConstants";
 
-/**
- * The nav row, and the panel the open menu fills.
- *
- * One panel spans the page shell rather than hanging off whichever trigger
- * opened it. A panel anchored to its trigger has to be narrow enough that the
- * rightmost one still fits the window, which is a width no mega menu can live
- * inside; spanning the shell cannot overflow at any width.
- *
- * `open` and `onOpen` live in the header because the bar and the panel are
- * siblings: the header wraps both in the hover region, so travelling from a
- * trigger down into the panel never leaves it.
- */
+// One panel spans the whole page width so it never runs off screen. Open state
+// lives in the header, whose hover area covers both the bar and the panel.
 export function NavTriggers({ open, onOpen }) {
   const { pathname } = useLocation();
   const triggerRefs = useRef({});
@@ -72,9 +62,8 @@ export function NavPanel({ open }) {
   return (
     <div
       id={PANEL_ID}
-      // The hidden attribute and a responsive display utility have the same
-      // specificity, so the utility would win and hold a closed panel open.
-      // Both states are classes instead.
+      // Classes, not the hidden attribute: a display utility would override
+      // `hidden` and keep a closed panel open.
       className={cn(
         "absolute inset-x-0 top-full z-panel",
         entry ? "hidden lg:block" : "hidden",

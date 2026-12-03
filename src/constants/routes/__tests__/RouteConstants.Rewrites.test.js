@@ -7,21 +7,16 @@ const config = JSON.parse(
   readFileSync(join(process.cwd(), "vercel.json"), "utf8"),
 );
 
-// `app.html` rather than `index.html`. index.html is the home page, so naming
-// it here served the home document - its canonical, its card, and its hero's
-// two high-priority image preloads - to Compare, to the sign-in pages, to every
-// member and agent page, and to every URL with no page at all. app.html is the
-// same shell with the hero's hints and the home page's claims taken out.
+// Pages without their own file get `app.html`, not `index.html`: index.html is
+// the home page, with its canonical link and hero image preloads.
 const spaRewrite = config.rewrites.find(
   (rewrite) => rewrite.destination === "/app.html",
 );
 
 const matches = new RegExp(`^${spaRewrite.source}$`);
 
-// A path the rewrite swallows is answered with the shell and a 200, whatever
-// the file was. For a build asset that means an HTML body under a JavaScript
-// MIME type, which is an uncaught TypeError rather than a load failure the
-// browser can recover from on the next reload.
+// These files must skip the rewrite. A JS file answered with the HTML shell
+// throws an error the page can't recover from.
 const servedFromDisk = [
   "/assets/index-DkQ1x2.js",
   "/assets/index-DkQ1x2.css",

@@ -142,9 +142,8 @@ export default function FilterBar({
         </div>
       ) : null}
 
-      {/* Both controls in this row are conditional, and the divider above them
-          is not, so with neither showing the card ended in an empty ruled
-          band. */}
+      {/* Only rendered when one of its controls shows, so the card never ends
+          in an empty band under the divider. */}
       <div
         className={cn(
           "mt-3 flex flex-wrap items-center gap-3 border-t border-surface-line pt-3",

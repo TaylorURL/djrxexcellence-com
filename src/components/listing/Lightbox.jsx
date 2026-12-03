@@ -51,11 +51,8 @@ export default function Lightbox({ images, index, onClose, onIndexChange }) {
         </button>
       </div>
 
-      {/* min-h-0 is what makes the photo fit. A flex item defaults to
-          min-height:auto, so this row grows to its content rather than to its
-          share of the column, and max-h-full on the photo then measures against
-          a box already taller than the screen. The counter and the thumbnails
-          get pushed off the ends and the photo runs past both. */}
+      {/* min-h-0 keeps this row from growing to the photo's height, so the
+          photo fits the screen and the counter and thumbnails stay visible. */}
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-4 sm:px-20">
         {total > 1 ? (
           <button
@@ -73,10 +70,8 @@ export default function Lightbox({ images, index, onClose, onIndexChange }) {
           alt={current.alt}
           width={1600}
           height={1200}
-          /* No corner rounding here. object-contain letterboxes the photo
-             inside an element the flex row has already sized, so the box is
-             wider than the photo and a radius would round transparent space
-             while the photo itself kept square corners. */
+          /* No corner radius: with object-contain the box is wider than the
+             photo, so a radius would curve empty space, not the photo. */
           className="max-h-full max-w-full object-contain"
         />
 
