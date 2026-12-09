@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render } from "@testing-library/react";
 import Art from "@/components/art/Art";
-import AgentPortrait from "@/components/agents/AgentPortrait";
+import AgentPortrait from "@/components/realtors/AgentPortrait";
 import { agent } from "@/constants/site/SiteConfig";
 
 // A dropped connection and a missing file raise the same `error` event, so

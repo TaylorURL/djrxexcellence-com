@@ -9,7 +9,7 @@ import {
 } from "@/constants/site/SiteConfig";
 import { agentSchema } from "@/utils/seo/SchemaUtility";
 import SEO from "@/components/app/SEO";
-import AgentPortrait from "@/components/agents/AgentPortrait";
+import AgentPortrait from "@/components/realtors/AgentPortrait";
 import Button from "@/components/ui/Button";
 import AreaGrid from "@/components/home/AreaGrid";
 
