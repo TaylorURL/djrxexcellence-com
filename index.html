@@ -289,6 +289,11 @@
         // Fetches the file before calling it missing. Only an HTTP answer
         // decides; a dropped connection is retried up to `asks` times.
         var asks = 3;
+        // When the file never gets an answer, the site's own server is asked
+        // once on a path with no file extension. If that answers, this browser
+        // is refusing the file itself (a blocker or an automated client that
+        // drops fonts, styles and scripts by type), so the file is not missing.
+        var probe = "/api/version";
         function ifGone(url, gone, kept) {
           if (!rawFetch) return gone();
           var tries = 0;
@@ -298,8 +303,25 @@
             if (act) act();
             giveBack();
           }
+          function refused() {
+            hold("refused", "Refused by this browser: " + url);
+          }
+          function unanswered() {
+            try {
+              rawFetch(probe, { cache: "no-store" }).then(
+                function () {
+                  done(refused);
+                },
+                function () {
+                  done(gone);
+                },
+              );
+            } catch (ignored) {
+              done(gone);
+            }
+          }
           function again() {
-            if (tries >= asks) return done(gone);
+            if (tries >= asks) return unanswered();
             setTimeout(ask, 300 * tries);
           }
           function ask() {
