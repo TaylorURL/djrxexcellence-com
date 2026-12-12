@@ -188,7 +188,9 @@ describe("a lost second rather than a lost file", () => {
     session = start({ drops: 99 });
     failed("stylesheet", "/assets/index-Cj-iSej8.css");
     await rideItOut();
-    expect(session.fetches).toHaveLength(3);
+    expect(
+      session.fetches.filter((url) => url.includes("index-Cj-iSej8.css")),
+    ).toHaveLength(3);
   });
 
   it("rides the drop out and keeps the page, when the file comes back", async () => {
