@@ -1,3 +1,5 @@
+import { loadFile } from "@/services/files/PageFileService";
+
 const url = import.meta.env.VITE_SUPABASE_URL;
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
@@ -25,20 +27,22 @@ export async function getClient() {
   if (client) return client;
   if (!isConfigured) return null;
   if (!pending) {
-    pending = import("@supabase/supabase-js").then(({ createClient }) => {
-      client = createClient(url, anonKey, {
-        auth: {
-          persistSession: true,
-          autoRefreshToken: true,
-          detectSessionInUrl: true,
-        },
-      });
-      for (const callback of [...waiting]) {
-        waiting.delete(callback);
-        callback(client);
-      }
-      return client;
-    });
+    pending = loadFile(() => import("@supabase/supabase-js")).then(
+      ({ createClient }) => {
+        client = createClient(url, anonKey, {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true,
+          },
+        });
+        for (const callback of [...waiting]) {
+          waiting.delete(callback);
+          callback(client);
+        }
+        return client;
+      },
+    );
   }
   return pending;
 }

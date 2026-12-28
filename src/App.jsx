@@ -6,18 +6,11 @@ import ScrollToTop from "@/components/app/ScrollToTop";
 import PageFallback from "@/components/app/PageFallback";
 import PageError from "@/components/app/PageError";
 import { routes } from "@/constants/routes/RouteConstants";
+import { loadFile } from "@/services/files/PageFileService";
 import HomeView from "@/views/home/HomeView";
 
-// Retries a failed chunk once, for a dropped connection. A chunk gone after a
-// deploy needs a reload, which PageError offers.
 function page(load) {
-  return lazy(() =>
-    load().catch(() =>
-      new Promise((resolve) => {
-        setTimeout(resolve, 300);
-      }).then(load),
-    ),
-  );
+  return lazy(() => loadFile(load));
 }
 
 // Home is bundled in, not split: it is the landing page, and a split would
