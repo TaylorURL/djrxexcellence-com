@@ -426,11 +426,6 @@
           },
           true,
         );
-        // Failed dynamic imports never reach the error handler above; Vite
-        // raises this event for them instead.
-        window.addEventListener("vite:preloadError", function (event) {
-          if (staleReload()) event.preventDefault();
-        });
         window.addEventListener("unhandledrejection", function (event) {
           try {
             var reason = event.reason;
