@@ -175,7 +175,7 @@ export async function updateListing(id, listing, seenAt) {
         .update(listing)
         .eq("id", id)
         .eq("updated_at", version)
-        .select()
+        .select(AGENT_SELECT)
         .maybeSingle();
       if (error) throw error;
       return data;
@@ -183,7 +183,7 @@ export async function updateListing(id, listing, seenAt) {
     read: async () => {
       const { data, error } = await supabase
         .from("listings")
-        .select()
+        .select(AGENT_SELECT)
         .eq("id", id)
         .maybeSingle();
       if (error) throw error;
