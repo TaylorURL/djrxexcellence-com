@@ -15,15 +15,15 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "seed": "node --env-file-if-exists=.env.local scripts/seed.js",
-    "verify:policies": "node --env-file-if-exists=.env.local scripts/verify-policies.js",
-    "sitemap": "node scripts/sitemap.js",
-    "brand": "node scripts/brand-assets.js",
-    "terrain": "node scripts/hero-terrain.js",
-    "social-card": "node scripts/social-card.js",
-    "prebuild": "node scripts/sitemap.js",
-    "prerender": "node scripts/prerender.js",
-    "postbuild": "node scripts/prerender.js"
+    "seed": "node --env-file-if-exists=.env.local scripts/SeedService.js",
+    "verify:policies": "node --env-file-if-exists=.env.local scripts/PolicyCheckService.js",
+    "sitemap": "node scripts/SitemapService.js",
+    "brand": "node scripts/BrandAssetService.js",
+    "terrain": "node scripts/HeroTerrainService.js",
+    "social-card": "node scripts/SocialCardService.js",
+    "prebuild": "node scripts/SitemapService.js",
+    "prerender": "node scripts/PrerenderService.js",
+    "postbuild": "node scripts/PrerenderService.js"
   },
   "engines": {
     "node": "22.x"

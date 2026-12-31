@@ -1,5 +1,7 @@
 import { requireClient } from "@/services/supabase/SupabaseService";
 
+const DUPLICATE_KEY = "23505";
+
 export async function fetchFavoriteIds(userId) {
   const supabase = await requireClient();
   const { data, error } = await supabase
@@ -26,7 +28,8 @@ export async function addFavorite(userId, listingId) {
   const { error } = await supabase
     .from("favorites")
     .insert({ user_id: userId, listing_id: listingId });
-  if (error) throw error;
+  // A duplicate key means another tab saved the home first, so it is saved.
+  if (error && error.code !== DUPLICATE_KEY) throw error;
 }
 
 export async function removeFavorite(userId, listingId) {

@@ -1,8 +1,8 @@
-import { metaFor } from "@/constants/routes/RouteMetaConstants";
+import { metaFor } from "@/utils/routes/RouteMetaUtility";
 import { breadcrumbSchema } from "@/utils/seo/SchemaUtility";
 import SEO from "@/components/app/SEO";
-import AreaGrid from "@/components/home/AreaGrid";
-import CommunityCostCompare from "@/components/costs/CommunityCostCompare";
+import AreaGrid from "@/components/areas/AreaGrid";
+import CommunityCostCompare from "@/views/areas/parts/CommunityCostCompare";
 import LeadForm from "@/components/leads/LeadForm";
 
 export default function AreasView() {

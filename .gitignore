@@ -30,6 +30,6 @@ id_ed25519
 .claude
 .intelligence/
 
-# Generated at build time by scripts/sitemap.js
+# Generated at build time by scripts/SitemapService.js
 public/sitemap.xml
 public/llms.txt

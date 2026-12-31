@@ -1,4 +1,4 @@
-// Every route the app mounts. scripts/sitemap.js builds the sitemap from it,
+// Every route the app mounts. scripts/SitemapService.js builds the sitemap from it,
 // and each `key` needs a page in App.jsx or the app throws.
 export const routes = [
   { key: "home", path: "/", priority: 1, changefreq: "daily" },

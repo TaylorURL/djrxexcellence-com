@@ -1,7 +1,7 @@
 // Seeds sample listings through the browser client, not the service role, so
 // the writes go through the same policies. `--teardown` removes them.
 import { createClient } from "@supabase/supabase-js";
-import { listingPhotos } from "./seed-images.js";
+import { listingPhotos } from "./SeedImageUtility.js";
 
 const url = process.env.VITE_SUPABASE_URL;
 const key = process.env.VITE_SUPABASE_ANON_KEY;

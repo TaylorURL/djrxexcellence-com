@@ -3,8 +3,10 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
+import { withLock } from "@/services/locks/LockService";
 
 export const CompareContext = createContext(null);
 
@@ -23,28 +25,49 @@ function read() {
 
 export function CompareProvider({ children }) {
   const [ids, setIds] = useState(read);
+  // The list to build on once a write is refused, as in a private window.
+  const unsaved = useRef(null);
+
+  // Starts from the stored list, not this tab's copy, and holds one lock across
+  // tabs from the read to the write, so two tabs can't drop each other's homes.
+  const change = useCallback((update) => {
+    const apply = () => {
+      const next = update(unsaved.current ?? read());
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        unsaved.current = null;
+      } catch {
+        unsaved.current = next;
+      }
+      setIds(next);
+    };
+    withLock(STORAGE_KEY, apply);
+  }, []);
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
-    } catch {
-      /* storage is unavailable in private windows; comparison stays in memory */
+    function onStorage(event) {
+      if (event.key === STORAGE_KEY || event.key === null) setIds(read());
     }
-  }, [ids]);
-
-  const toggle = useCallback((id) => {
-    setIds((current) => {
-      if (current.includes(id)) return current.filter((item) => item !== id);
-      if (current.length >= COMPARE_LIMIT) return current;
-      return [...current, id];
-    });
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
-  const remove = useCallback((id) => {
-    setIds((current) => current.filter((item) => item !== id));
-  }, []);
+  const toggle = useCallback(
+    (id) =>
+      change((current) => {
+        if (current.includes(id)) return current.filter((item) => item !== id);
+        if (current.length >= COMPARE_LIMIT) return current;
+        return [...current, id];
+      }),
+    [change],
+  );
 
-  const clear = useCallback(() => setIds([]), []);
+  const remove = useCallback(
+    (id) => change((current) => current.filter((item) => item !== id)),
+    [change],
+  );
+
+  const clear = useCallback(() => change(() => []), [change]);
 
   const value = useMemo(
     () => ({

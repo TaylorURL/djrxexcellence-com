@@ -25,14 +25,18 @@ async function loadConfig() {
     path.join(root, "src/constants/routes/RouteMetaConstants.js"),
     "utf8",
   );
+  const helpers = await fs.readFile(
+    path.join(root, "src/utils/routes/RouteMetaUtility.js"),
+    "utf8",
+  );
   const site = await fs.readFile(
     path.join(root, "src/constants/site/SiteConfig.js"),
     "utf8",
   );
-  const stripped = source.replace(
-    /^import[^;]+;/m,
-    site.replace(/export /g, ""),
-  );
+  const importLine = /^import[^;]+;/m;
+  const stripped =
+    source.replace(importLine, site.replace(/export /g, "")) +
+    helpers.replace(importLine, "");
   const module = await import(
     `data:text/javascript;base64,${Buffer.from(stripped).toString("base64")}`
   );
@@ -138,25 +142,49 @@ function bootScript(src) {
       var src = ${JSON.stringify(src)};
       var marker = "dj-boot-recovery";
       var recovering = false;
+      var typed = [];
+
+      addEventListener(
+        "input",
+        function (event) {
+          if (typed.indexOf(event.target) < 0) typed.push(event.target);
+        },
+        true,
+      );
+
+      // A reload would lose what is in these fields.
+      function typing() {
+        return typed.some(function (field) {
+          return field.isConnected && field.value;
+        });
+      }
 
       function held(value) {
         try {
           if (value === null) return sessionStorage.removeItem(marker);
-          if (value !== undefined) sessionStorage.setItem(marker, value);
           return sessionStorage.getItem(marker);
         } catch (ignored) {
           return "1";
         }
       }
 
+      // Without a stored mark every load would reload again, so it is read back.
+      function marked() {
+        try {
+          sessionStorage.setItem(marker, "1");
+          return sessionStorage.getItem(marker) === "1";
+        } catch (ignored) {
+          return false;
+        }
+      }
+
       function recover() {
         recovering = true;
-        if (held()) {
+        if (held() || typing() || !marked()) {
           var shell = document.getElementById("prerender");
           if (shell) shell.removeAttribute("id");
           return;
         }
-        held("1");
         location.reload();
       }
 

@@ -14,9 +14,9 @@ import { breadcrumbSchema } from "@/utils/seo/SchemaUtility";
 import { agent, contactPhone, market } from "@/constants/site/SiteConfig";
 import SEO from "@/components/app/SEO";
 import ListingCard from "@/components/listings/ListingCard";
-import LazyMap from "@/components/listings/LazyMap";
-import FilterBar from "@/components/listings/FilterBar";
-import SavedSearchBar from "@/components/listings/SavedSearchBar";
+import ListingMapLoader from "@/components/listings/ListingMapLoader";
+import FilterBar from "@/views/listings/parts/FilterBar";
+import SavedSearchBar from "@/views/listings/parts/SavedSearchBar";
 import CompareTray from "@/components/listings/CompareTray";
 import Button from "@/components/ui/Button";
 import { cn } from "@/utils/styles/ClassNameUtility";
@@ -52,6 +52,8 @@ export default function ListingsView() {
   const [expanded, setExpanded] = useState(false);
   const [activeId, setActiveId] = useState(null);
   const sentinelRef = useRef(null);
+  // The search on screen, so a page fetched for an earlier one is dropped.
+  const search = useRef(null);
 
   const filters = useMemo(() => paramsToFilters(params), [params]);
   const sort = params.get("sort") ?? "newest";
@@ -63,7 +65,9 @@ export default function ListingsView() {
       setError("Listings load once the database connection is configured.");
       return undefined;
     }
+    search.current = filters;
     setLoading(true);
+    setLoadingMore(false);
     setPage(0);
     fetchListingsPage(filters, { page: 0, sort })
       .then(({ rows, total: count }) => {
@@ -91,14 +95,19 @@ export default function ListingsView() {
     const next = page + 1;
     fetchListingsPage(filters, { page: next, sort })
       .then(({ rows }) => {
+        if (search.current !== filters) return;
         setListings((current) => {
           const seen = new Set(current.map((row) => row.id));
           return [...current, ...rows.filter((row) => !seen.has(row.id))];
         });
         setPage(next);
       })
-      .catch((caught) => setError(caught.message))
-      .finally(() => setLoadingMore(false));
+      .catch((caught) => {
+        if (search.current === filters) setError(caught.message);
+      })
+      .finally(() => {
+        if (search.current === filters) setLoadingMore(false);
+      });
   }, [filters, sort, page, hasMore, loading, loadingMore]);
 
   useEffect(() => {
@@ -250,7 +259,7 @@ export default function ListingsView() {
         {!loading && hasResults ? (
           view === "map" ? (
             <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
-              <LazyMap
+              <ListingMapLoader
                 listings={listings}
                 activeId={activeId}
                 onSelect={(listing) => setActiveId(listing.id)}

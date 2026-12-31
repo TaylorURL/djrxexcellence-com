@@ -5,7 +5,8 @@ import {
   useMemo,
   useState,
 } from "react";
-import { THEMES, barTint } from "@/constants/themes/ThemeConstants";
+import { THEMES } from "@/constants/themes/ThemeConstants";
+import { barTint } from "@/utils/themes/ThemeUtility";
 
 export const ThemeContext = createContext(null);
 

@@ -446,7 +446,7 @@
       );
   }
 
-  /* Contour lines from scripts/hero-terrain.js. The mask fades them under the
+  /* Contour lines from scripts/HeroTerrainService.js. The mask fades them under the
      headline so the text sits on plain color. */
   .hero-terrain {
     pointer-events: none;

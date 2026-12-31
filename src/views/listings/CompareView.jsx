@@ -69,11 +69,13 @@ export default function CompareView() {
     if (!isConfigured || ids.length === 0) {
       setListings([]);
       setLoading(false);
-      return;
+      return undefined;
     }
+    let cancelled = false;
     setLoading(true);
     fetchListingsByIds(ids)
       .then((rows_) => {
+        if (cancelled) return;
         setListings(
           ids.map((id) => rows_.find((row) => row.id === id)).filter(Boolean),
         );
@@ -83,8 +85,15 @@ export default function CompareView() {
           if (!rows_.some((row) => row.id === id)) remove(id);
         }
       })
-      .catch(() => setListings([]))
-      .finally(() => setLoading(false));
+      .catch(() => {
+        if (!cancelled) setListings([]);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [ids, remove]);
 
   return (

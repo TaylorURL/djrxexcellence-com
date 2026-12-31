@@ -20,6 +20,26 @@ function markerIcon(label, active) {
   });
 }
 
+function popupFor(listing) {
+  const name = document.createElement("strong");
+  name.textContent = price(listing.price);
+  const link = document.createElement("a");
+  link.href = `/listings/${encodeURIComponent(listing.slug)}`;
+  link.textContent = "View Listing";
+  const lines = [
+    name,
+    listing.street_address,
+    `${listing.city}, ${listing.state} ${listing.zip}`,
+    link,
+  ];
+  const box = document.createElement("div");
+  lines.forEach((line, index) => {
+    if (index > 0) box.append(document.createElement("br"));
+    box.append(line ?? "");
+  });
+  return box;
+}
+
 export default function ListingMap({
   listings,
   activeId,
@@ -71,9 +91,7 @@ export default function ListingMap({
         riseOnHover: true,
       })
         .on("click", () => onSelect?.(listing))
-        .bindPopup(
-          `<strong>${price(listing.price)}</strong><br/>${listing.street_address}<br/>${listing.city}, ${listing.state} ${listing.zip}<br/><a href="/listings/${listing.slug}">View Listing</a>`,
-        )
+        .bindPopup(popupFor(listing))
         .addTo(layer);
     });
 

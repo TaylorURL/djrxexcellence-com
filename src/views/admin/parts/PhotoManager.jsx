@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { GripVertical, Star, Trash2, Upload } from "lucide-react";
 import {
   deleteListingImage,
@@ -8,6 +8,8 @@ import {
   uploadListingImage,
 } from "@/services/images/ImageService";
 import { publicImageUrl } from "@/services/listings/ListingService";
+import TextRefusal from "@/components/admin/TextRefusal";
+import { useRowTexts } from "@/hooks/records/useRowTexts";
 import { inputClasses } from "@/components/ui/Field";
 import Button from "@/components/ui/Button";
 import { cn } from "@/utils/styles/ClassNameUtility";
@@ -23,13 +25,22 @@ export default function PhotoManager({ listingId }) {
   const [dragIndex, setDragIndex] = useState(null);
   const [overIndex, setOverIndex] = useState(null);
   const inputRef = useRef(null);
+  // The list as of the last change, for code that resumes after a wait.
+  const latest = useRef([]);
+  const changes = useRef(0);
+
+  const show = useCallback((next) => {
+    latest.current = next;
+    changes.current += 1;
+    setImages(next);
+  }, []);
 
   useEffect(() => {
     fetchListingImages(listingId)
-      .then(setImages)
+      .then(show)
       .catch((caught) => setError(caught.message))
       .finally(() => setLoading(false));
-  }, [listingId]);
+  }, [listingId, show]);
 
   async function addFiles(fileList) {
     const files = Array.from(fileList ?? []);
@@ -43,16 +54,13 @@ export default function PhotoManager({ listingId }) {
     }
 
     setUploading(files.length);
-    let position = images.length;
     for (const file of files) {
       try {
         const created = await uploadListingImage({
           listingId,
           file,
-          position,
         });
-        setImages((rows) => [...rows, created]);
-        position += 1;
+        show([...latest.current, created]);
       } catch (caught) {
         setError(`${file.name} did not upload. ${caught.message}`);
         break;
@@ -63,10 +71,14 @@ export default function PhotoManager({ listingId }) {
     if (inputRef.current) inputRef.current.value = "";
   }
 
+  // The stored order can hold another window's photos or a later order, so it is
+  // shown unless something changed here meanwhile.
   async function commitOrder(next) {
-    setImages(next);
+    show(next);
+    const change = changes.current;
     try {
-      await saveImageOrder(next);
+      const rows = await saveImageOrder(listingId, next);
+      if (change === changes.current) show(rows);
     } catch (caught) {
       setError(caught.message);
     }
@@ -93,26 +105,24 @@ export default function PhotoManager({ listingId }) {
   async function onDelete(image) {
     try {
       await deleteListingImage(image);
-      const next = images.filter((row) => row.id !== image.id);
-      commitOrder(next);
+      commitOrder(latest.current.filter((row) => row.id !== image.id));
     } catch (caught) {
       setError(caught.message);
     }
   }
 
-  async function onAltBlur(image, value) {
-    if (value === (image.alt_text ?? "")) return;
-    try {
-      await saveImageAltText(image.id, value || null);
-      setImages((rows) =>
-        rows.map((row) =>
-          row.id === image.id ? { ...row, alt_text: value || null } : row,
+  const saveAlt = useCallback(
+    async (id, text, seen) => {
+      await saveImageAltText(id, text || null, seen || null);
+      show(
+        latest.current.map((row) =>
+          row.id === id ? { ...row, alt_text: text || null } : row,
         ),
       );
-    } catch (caught) {
-      setError(caught.message);
-    }
-  }
+    },
+    [show],
+  );
+  const { fields: alts, submit: submitAlt } = useRowTexts(saveAlt);
 
   return (
     <section aria-labelledby="photos-heading" className="space-y-4">
@@ -217,13 +227,18 @@ export default function PhotoManager({ listingId }) {
                 <label>
                   <span className="sr-only">Photo Description</span>
                   <input
-                    defaultValue={image.alt_text ?? ""}
+                    defaultValue={alts[image.id]?.text ?? image.alt_text ?? ""}
                     onBlur={(event) =>
-                      onAltBlur(image, event.target.value.trim())
+                      submitAlt(
+                        image.id,
+                        event.target.value.trim(),
+                        image.alt_text ?? "",
+                      )
                     }
                     placeholder="Describe this photo"
                     className={cn(inputClasses, "h-9 text-xs")}
                   />
+                  <TextRefusal field={alts[image.id]} />
                 </label>
 
                 <div className="flex items-center justify-between">

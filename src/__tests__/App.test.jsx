@@ -6,7 +6,7 @@ import { FavoritesProvider } from "@/context/favorites/FavoritesContext";
 import { CompareProvider } from "@/context/compare/CompareContext";
 import { ThemeProvider } from "@/context/themes/ThemeContext";
 import App from "@/App";
-import { areaMetaFor, metaFor } from "@/constants/routes/RouteMetaConstants";
+import { areaMetaFor, metaFor } from "@/utils/routes/RouteMetaUtility";
 import { areas } from "@/constants/areas/AreaConstants";
 import { isConfigured } from "@/services/supabase/SupabaseService";
 
@@ -132,7 +132,7 @@ describe.skipIf(!isConfigured)("with a database configured", () => {
   });
 });
 
-// A page's own `SEO` text can drift from the table scripts/prerender.js writes
+// A page's own `SEO` text can drift from the table scripts/PrerenderService.js writes
 // from, so each route is mounted and its live head read back.
 describe("the description a visitor's head ends up with", () => {
   const headDescription = () =>

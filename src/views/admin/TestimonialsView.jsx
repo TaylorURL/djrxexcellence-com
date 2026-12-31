@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import {
+  createTestimonial,
   deleteTestimonial,
   fetchAllTestimonials,
-  saveTestimonial,
-  setTestimonialPublished,
+  updateTestimonial,
 } from "@/services/testimonials/TestimonialService";
 import PageFallback from "@/components/app/PageFallback";
 import AdminShell from "@/components/admin/AdminShell";
@@ -27,6 +27,7 @@ export default function TestimonialsView() {
   const [loading, setLoading] = useState(true);
   const [draft, setDraft] = useState(null);
   const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     fetchAllTestimonials()
@@ -38,8 +39,8 @@ export default function TestimonialsView() {
   async function onSubmit(event) {
     event.preventDefault();
     setError("");
+    setSaving(true);
     const record = {
-      ...(draft.id ? { id: draft.id } : {}),
       author_name: draft.author_name.trim(),
       author_location: draft.author_location.trim() || null,
       transaction_kind: draft.transaction_kind.trim() || null,
@@ -49,7 +50,9 @@ export default function TestimonialsView() {
       position: Number(draft.position) || 0,
     };
     try {
-      const saved = await saveTestimonial(record);
+      const saved = draft.id
+        ? await updateTestimonial(draft.id, record, draft.updated_at)
+        : await createTestimonial(record);
       setEntries((rows) => {
         const without = rows.filter((row) => row.id !== saved.id);
         return [...without, saved].sort((a, b) => a.position - b.position);
@@ -57,6 +60,8 @@ export default function TestimonialsView() {
       setDraft(null);
     } catch (caught) {
       setError(caught.message);
+    } finally {
+      setSaving(false);
     }
   }
 
@@ -74,20 +79,32 @@ export default function TestimonialsView() {
   }
 
   async function togglePublished(entry) {
+    setError("");
+    setSaving(true);
     try {
-      const saved = await setTestimonialPublished(
+      const saved = await updateTestimonial(
         entry.id,
-        !entry.is_published,
+        { is_published: !entry.is_published },
+        entry.updated_at,
       );
       setEntries((rows) =>
-        rows.map((row) =>
-          row.id === entry.id
-            ? { ...row, is_published: saved.is_published }
-            : row,
-        ),
+        rows.map((row) => (row.id === entry.id ? saved : row)),
+      );
+      // An open form for this row takes the new flag and time, or saving it
+      // would be refused as a change made elsewhere.
+      setDraft((current) =>
+        current?.id === entry.id && current.updated_at === entry.updated_at
+          ? {
+              ...current,
+              is_published: saved.is_published,
+              updated_at: saved.updated_at,
+            }
+          : current,
       );
     } catch (caught) {
       setError(caught.message);
+    } finally {
+      setSaving(false);
     }
   }
 
@@ -197,7 +214,9 @@ export default function TestimonialsView() {
             Show on the Home Page
           </label>
           <div className="flex gap-3 sm:col-span-2">
-            <Button type="submit">Save Testimonial</Button>
+            <Button type="submit" disabled={saving}>
+              {saving ? "Saving" : "Save Testimonial"}
+            </Button>
             <Button
               type="button"
               variant="ghost"
@@ -234,6 +253,7 @@ export default function TestimonialsView() {
                   <button
                     type="button"
                     onClick={() => togglePublished(entry)}
+                    disabled={saving}
                     className={cn(
                       "inline-flex h-9 items-center rounded-lg px-3 text-sm font-semibold",
                       entry.is_published

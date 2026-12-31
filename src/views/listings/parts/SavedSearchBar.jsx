@@ -22,6 +22,7 @@ export default function SavedSearchBar({ params, onApply }) {
   const [open, setOpen] = useState(false);
   const [label, setLabel] = useState("");
   const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
   const record = paramsToRecord(params);
 
   useEffect(() => {
@@ -37,17 +38,23 @@ export default function SavedSearchBar({ params, onApply }) {
   async function onSave(event) {
     event.preventDefault();
     setError("");
+    setSaving(true);
     try {
       const created = await createSavedSearch({
         userId: user.id,
         label: label.trim() || describeFilters(record),
         filters: record,
       });
-      setSearches((rows) => [created, ...rows]);
+      setSearches((rows) => [
+        created,
+        ...rows.filter((row) => row.id !== created.id),
+      ]);
       setLabel("");
       setOpen(false);
     } catch (caught) {
       setError(caught.message);
+    } finally {
+      setSaving(false);
     }
   }
 
@@ -96,7 +103,9 @@ export default function SavedSearchBar({ params, onApply }) {
               className={inputClasses}
             />
           </label>
-          <Button type="submit">Save Search</Button>
+          <Button type="submit" disabled={saving}>
+            {saving ? "Saving" : "Save Search"}
+          </Button>
         </form>
       ) : null}
 

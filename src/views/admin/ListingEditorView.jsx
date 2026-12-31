@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import {
+  createListing,
   fetchListingForAgent,
-  saveListing,
   slugExists,
+  updateListing,
 } from "@/services/listings/ListingService";
 import {
   PROPERTY_TYPE_LABELS,
@@ -13,7 +14,7 @@ import {
 import { areas } from "@/constants/areas/AreaConstants";
 import SEO from "@/components/app/SEO";
 import PageFallback from "@/components/app/PageFallback";
-import PhotoManager from "@/components/admin/PhotoManager";
+import PhotoManager from "@/views/admin/parts/PhotoManager";
 import Button from "@/components/ui/Button";
 import Field, { inputClasses, textareaClasses } from "@/components/ui/Field";
 import { cn } from "@/utils/styles/ClassNameUtility";
@@ -68,7 +69,6 @@ export default function ListingEditorView() {
       }
 
       const record = {
-        ...(isNew ? {} : { id }),
         slug,
         title: form.get("title").trim() || `${streetAddress}, ${city}`,
         status: form.get("status"),
@@ -105,7 +105,9 @@ export default function ListingEditorView() {
             : null,
       };
 
-      const saved = await saveListing(record);
+      const saved = isNew
+        ? await createListing(record)
+        : await updateListing(id, record, listing.updated_at);
       if (isNew) {
         navigate(`/admin/listings/${saved.id}`, { replace: true });
         return;

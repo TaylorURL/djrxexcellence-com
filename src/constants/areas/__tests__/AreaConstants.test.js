@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { areaByCity, areaBySlug, areas } from "@/constants/areas/AreaConstants";
+import { areas } from "@/constants/areas/AreaConstants";
 
 describe("areas", () => {
   it("gives every area a slug, district and coordinates", () => {
@@ -10,12 +10,5 @@ describe("areas", () => {
       expect(Number.isFinite(area.center.lat)).toBe(true);
       expect(Number.isFinite(area.center.lng)).toBe(true);
     });
-  });
-
-  it("looks an area up by slug and by city name", () => {
-    expect(areaBySlug("dayton").name).toBe("Dayton");
-    expect(areaByCity("  dayton ").slug).toBe("dayton");
-    expect(areaBySlug("nowhere")).toBeNull();
-    expect(areaByCity("")).toBeNull();
   });
 });

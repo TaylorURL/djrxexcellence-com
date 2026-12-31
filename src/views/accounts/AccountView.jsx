@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { requireClient } from "@/services/supabase/SupabaseService";
@@ -6,6 +6,11 @@ import { updateProfile } from "@/services/profiles/ProfileService";
 import AccountShell from "@/components/accounts/AccountShell";
 import Button from "@/components/ui/Button";
 import Field, { inputClasses } from "@/components/ui/Field";
+
+const detailsOf = (profile) => ({
+  full_name: profile?.full_name ?? "",
+  phone: profile?.phone ?? "",
+});
 
 export default function AccountView() {
   const { user, profile, refreshProfile, signOut } = useAuth();
@@ -15,18 +20,53 @@ export default function AccountView() {
   const [busy, setBusy] = useState(false);
   const [passwordStatus, setPasswordStatus] = useState("");
 
+  const [fields, setFields] = useState(() => detailsOf(profile));
+  // What the form last loaded or saved, to tell an edited field by.
+  const loaded = useRef(fields);
+
+  // A newer profile fills the fields nobody has edited here.
+  useEffect(() => {
+    if (!profile) return;
+    const before = loaded.current;
+    const next = detailsOf(profile);
+    loaded.current = next;
+    setFields((current) => ({
+      full_name:
+        current.full_name === before.full_name
+          ? next.full_name
+          : current.full_name,
+      phone: current.phone === before.phone ? next.phone : current.phone,
+    }));
+  }, [profile]);
+
+  function edit(event) {
+    const { name, value } = event.target;
+    setFields((current) => ({ ...current, [name]: value }));
+  }
+
   async function onSubmit(event) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
     setBusy(true);
     setStatus("");
     setError("");
     try {
-      await updateProfile(user.id, {
-        full_name: form.get("full_name").trim(),
-        phone: form.get("phone").trim() || null,
-      });
-      await refreshProfile();
+      // Only edited fields are sent, so this window can't put back an old phone
+      // number while saving a name.
+      const changes = {};
+      const name = fields.full_name.trim();
+      const phone = fields.phone.trim();
+      if (name !== loaded.current.full_name) changes.full_name = name;
+      if (phone !== loaded.current.phone) changes.phone = phone || null;
+      if (Object.keys(changes).length > 0) {
+        await updateProfile(user.id, changes);
+        loaded.current = { full_name: name, phone };
+        setFields((current) => ({
+          full_name:
+            current.full_name === fields.full_name ? name : current.full_name,
+          phone: current.phone === fields.phone ? phone : current.phone,
+        }));
+        await refreshProfile();
+      }
       setStatus("Saved");
     } catch (caught) {
       setError(caught.message);
@@ -37,13 +77,18 @@ export default function AccountView() {
 
   async function onPasswordSubmit(event) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const password = form.get("password");
+    const form = event.currentTarget;
+    const password = new FormData(form).get("password");
     setPasswordStatus("");
-    const supabase = await requireClient();
-    const { error: caught } = await supabase.auth.updateUser({ password });
-    setPasswordStatus(caught ? caught.message : "Password updated");
-    if (!caught) event.currentTarget.reset();
+    try {
+      const supabase = await requireClient();
+      const { error: caught } = await supabase.auth.updateUser({ password });
+      if (caught) throw caught;
+      form.reset();
+      setPasswordStatus("Password updated");
+    } catch (caught) {
+      setPasswordStatus(caught.message);
+    }
   }
 
   async function onSignOut() {
@@ -62,7 +107,8 @@ export default function AccountView() {
           >
             <input
               name="full_name"
-              defaultValue={profile?.full_name ?? ""}
+              value={fields.full_name}
+              onChange={edit}
               autoComplete="name"
               className={inputClasses}
             />
@@ -72,7 +118,8 @@ export default function AccountView() {
               name="phone"
               type="tel"
               autoComplete="tel"
-              defaultValue={profile?.phone ?? ""}
+              value={fields.phone}
+              onChange={edit}
               className={inputClasses}
             />
           </Field>
