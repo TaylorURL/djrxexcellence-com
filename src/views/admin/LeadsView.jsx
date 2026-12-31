@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, Mail, Phone, Undo2 } from "lucide-react";
 import {
@@ -8,6 +8,8 @@ import {
 } from "@/services/leads/LeadService";
 import { relativeDate } from "@/utils/formatting/FormatUtility";
 import PageFallback from "@/components/app/PageFallback";
+import TextRefusal from "@/components/admin/TextRefusal";
+import { useRowTexts } from "@/hooks/records/useRowTexts";
 import AdminShell from "@/components/admin/AdminShell";
 import { inputClasses } from "@/components/ui/Field";
 import { cn } from "@/utils/styles/ClassNameUtility";
@@ -39,33 +41,44 @@ export default function LeadsView() {
       .finally(() => setLoading(false));
   }, []);
 
+  const saveNotes = useCallback(async (id, text, seen) => {
+    await saveLeadNotes(id, text || null, seen || null);
+    setLeads((rows) =>
+      rows.map((row) =>
+        row.id === id ? { ...row, agent_notes: text || null } : row,
+      ),
+    );
+  }, []);
+  const { fields: notes, submit: submitNotes } = useRowTexts(saveNotes);
+
+  // A lead whose notes were refused stays in sight until they are saved.
   const shown = useMemo(() => {
-    if (scope === "open") return leads.filter((lead) => !lead.is_handled);
+    if (scope === "open") {
+      return leads.filter(
+        (lead) => !lead.is_handled || notes[lead.id]?.message,
+      );
+    }
     if (scope === "handled") return leads.filter((lead) => lead.is_handled);
     return leads;
-  }, [leads, scope]);
+  }, [leads, notes, scope]);
 
   const openCount = leads.filter((lead) => !lead.is_handled).length;
 
+  // Takes only the handled fields: newer notes in the answer would not reach the
+  // open notes field, and leaving that field would then overwrite them.
   async function toggleHandled(lead) {
     setError("");
     try {
       const updated = await setLeadHandled(lead.id, !lead.is_handled);
       setLeads((rows) =>
-        rows.map((row) => (row.id === lead.id ? { ...row, ...updated } : row)),
-      );
-    } catch (caught) {
-      setError(caught.message);
-    }
-  }
-
-  async function onNotesBlur(lead, value) {
-    if (value === (lead.agent_notes ?? "")) return;
-    try {
-      await saveLeadNotes(lead.id, value || null);
-      setLeads((rows) =>
         rows.map((row) =>
-          row.id === lead.id ? { ...row, agent_notes: value || null } : row,
+          row.id === lead.id
+            ? {
+                ...row,
+                is_handled: updated.is_handled,
+                handled_at: updated.handled_at,
+              }
+            : row,
         ),
       );
     } catch (caught) {
@@ -195,13 +208,18 @@ export default function LeadsView() {
               <label className="mt-3 block">
                 <span className="sr-only">Notes</span>
                 <input
-                  defaultValue={lead.agent_notes ?? ""}
+                  defaultValue={notes[lead.id]?.text ?? lead.agent_notes ?? ""}
                   onBlur={(event) =>
-                    onNotesBlur(lead, event.target.value.trim())
+                    submitNotes(
+                      lead.id,
+                      event.target.value.trim(),
+                      lead.agent_notes ?? "",
+                    )
                   }
                   placeholder="Notes for yourself"
                   className={cn(inputClasses, "h-9 text-sm")}
                 />
+                <TextRefusal field={notes[lead.id]} />
               </label>
 
               {lead.handled_at ? (

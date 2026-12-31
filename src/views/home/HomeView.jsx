@@ -9,9 +9,9 @@ import { agentSchema, publisherSchema } from "@/utils/seo/SchemaUtility";
 import Art from "@/components/art/Art";
 import SEO from "@/components/app/SEO";
 import ListingCard from "@/components/listings/ListingCard";
-import Hero from "@/components/home/Hero";
-import AreaGrid from "@/components/home/AreaGrid";
-import Testimonials from "@/components/home/Testimonials";
+import Hero from "@/views/home/parts/Hero";
+import AreaGrid from "@/components/areas/AreaGrid";
+import Testimonials from "@/views/home/parts/Testimonials";
 import Button from "@/components/ui/Button";
 import LeadForm from "@/components/leads/LeadForm";
 

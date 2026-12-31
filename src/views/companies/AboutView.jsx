@@ -11,7 +11,7 @@ import { agentSchema } from "@/utils/seo/SchemaUtility";
 import SEO from "@/components/app/SEO";
 import AgentPortrait from "@/components/realtors/AgentPortrait";
 import Button from "@/components/ui/Button";
-import AreaGrid from "@/components/home/AreaGrid";
+import AreaGrid from "@/components/areas/AreaGrid";
 
 export default function AboutView() {
   return (

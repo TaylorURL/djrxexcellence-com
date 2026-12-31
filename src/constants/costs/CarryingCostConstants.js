@@ -203,7 +203,3 @@ export const communityCosts = [
     verify: LIBERTY_CAD,
   },
 ];
-
-export function costsBySlug(slug) {
-  return communityCosts.find((entry) => entry.slug === slug) ?? null;
-}

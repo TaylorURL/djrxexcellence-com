@@ -1,0 +1,35 @@
+{
+  "runs": [
+    {
+      "ran": "2026-12-31",
+      "read": 162,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    },
+    {
+      "ran": "2026-12-31",
+      "read": 162,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    }
+  ],
+  "decisions": {
+    "review findings 1 to 12": "accepted and fixed",
+    "src/constants/site/SiteConfig.js": "resolved stays, as the file is a Config with its own reader and not a Constants file",
+    "src/services/records/GuardedSaveService.js": "one guard for the four saves, so a repeated save counts as saved the same way everywhere",
+    "src/services/supabase/SupabaseService.js": "retries and then throws without a reload, since forms wait on it",
+    "src/services/files/PageFileService.js": "never reloads over typed text or without a mark that stuck, so a missing file shows its error instead",
+    "src/services/leads/LeadService.js": "notes are compared by a read just before the write, since a filter would put them in the request address; a save by another window in that moment is overwritten",
+    "src/services/images/ImageService.js": "two computers can still blend their photo orders, since no column can stop it and no table may change; the order is read back and rewritten until each number is used once",
+    "scripts/PolicyCheckService.js": "kept though CI never runs it: npm run verify:policies is the only check of the live access rules and Database.md tells when to run it",
+    "src/components/ui/__tests__/BrandLockup.test.jsx": "held tests of four subjects; split by subject with no test changed",
+    "src/components/listings/ListingMapLoader.jsx": "loads ListingMap on demand, so it starts with the same words",
+    "src/components/areas/AreaGrid.jsx": "three views use it and it shows areas, so its domain is areas, not home",
+    "views parts": "a piece only one view uses moved to that view's parts folder, as the Folders rule says; pieces App or Layout use stay in components",
+    "seed scripts": "SeedImageUtility only computes, so Utility; the rest run a job, so Service",
+    "vitest.setup.js": "keeps its name, the test tool convention beside vitest.config.js, and the counter accepts it"
+  },
+  "misses": []
+}

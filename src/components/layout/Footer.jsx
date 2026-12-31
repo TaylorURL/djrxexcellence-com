@@ -11,7 +11,7 @@ import {
 import SplitRail from "@taylorurl/split-rail";
 import BrandLockup from "@/components/ui/BrandLockup";
 import ThemeControl from "@/components/ui/ThemeControl";
-import { currentYear } from "../../utils/formatting/FormatUtility";
+import { currentYear } from "@/utils/formatting/FormatUtility";
 
 const explore = [
   { to: "/listings", label: "Listings" },

@@ -7,12 +7,10 @@ import {
   costViews,
   districtMonthly,
   viewByKey,
+  costsBySlug,
 } from "@/utils/costs/CarryingCostUtility";
 import { duesRange } from "@/utils/formatting/FormatUtility";
-import {
-  communityCosts,
-  costsBySlug,
-} from "@/constants/costs/CarryingCostConstants";
+import { communityCosts } from "@/constants/costs/CarryingCostConstants";
 import { areas } from "@/constants/areas/AreaConstants";
 import { monthlyPrincipalAndInterest } from "@/utils/costs/MortgageUtility";
 

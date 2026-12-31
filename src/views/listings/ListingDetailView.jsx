@@ -25,14 +25,14 @@ import { cn } from "@/utils/styles/ClassNameUtility";
 import SEO from "@/components/app/SEO";
 import PageFallback from "@/components/app/PageFallback";
 import ListingUnavailable from "@/views/listings/parts/ListingUnavailable";
-import Gallery from "@/components/listings/Gallery";
-import LazyMap from "@/components/listings/LazyMap";
+import Gallery from "@/views/listings/parts/Gallery";
+import ListingMapLoader from "@/components/listings/ListingMapLoader";
 import ListingCard from "@/components/listings/ListingCard";
 import FavoriteButton from "@/components/listings/FavoriteButton";
-import ShareBar from "@/components/listings/ShareBar";
-import CommentThread from "@/components/listings/CommentThread";
-import MortgageCalculator from "@/components/listings/MortgageCalculator";
-import NeighborhoodPanel from "@/components/listings/NeighborhoodPanel";
+import ShareBar from "@/views/listings/parts/ShareBar";
+import CommentThread from "@/views/listings/parts/CommentThread";
+import MortgageCalculator from "@/views/listings/parts/MortgageCalculator";
+import NeighborhoodPanel from "@/views/listings/parts/NeighborhoodPanel";
 import Button from "@/components/ui/Button";
 import LeadForm from "@/components/leads/LeadForm";
 
@@ -45,21 +45,27 @@ export default function ListingDetailView() {
   useEffect(() => {
     if (!isConfigured) {
       setLoading(false);
-      return;
+      return undefined;
     }
+    let cancelled = false;
     setLoading(true);
     setNearby([]);
     fetchListingBySlug(slug)
+      .catch(() => null)
       .then((found) => {
+        if (cancelled) return;
         setListing(found);
-        if (found) {
-          fetchNearbyListings(found)
-            .then(setNearby)
-            .catch(() => setNearby([]));
-        }
-      })
-      .catch(() => setListing(null))
-      .finally(() => setLoading(false));
+        setLoading(false);
+        if (!found) return;
+        fetchNearbyListings(found)
+          .catch(() => [])
+          .then((rows) => {
+            if (!cancelled) setNearby(rows);
+          });
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [slug]);
 
   if (loading) return <PageFallback />;
@@ -283,7 +289,7 @@ export default function ListingDetailView() {
               >
                 Location
               </h2>
-              <LazyMap listings={[listing]} className="mt-4 h-96" />
+              <ListingMapLoader listings={[listing]} className="mt-4 h-96" />
             </section>
           ) : null}
 

@@ -1,4 +1,5 @@
 import { requireClient } from "@/services/supabase/SupabaseService";
+import { sameValue } from "@/utils/records/RecordUtility";
 
 export async function fetchSavedSearches(userId) {
   const supabase = await requireClient();
@@ -11,7 +12,13 @@ export async function fetchSavedSearches(userId) {
   return data ?? [];
 }
 
+// Returns the stored search when the same one is there already, as after a save
+// whose reply was lost.
 export async function createSavedSearch({ userId, label, filters }) {
+  const existing = (await fetchSavedSearches(userId)).find(
+    (search) => search.label === label && sameValue(search.filters, filters),
+  );
+  if (existing) return existing;
   const supabase = await requireClient();
   const { data, error } = await supabase
     .from("saved_searches")

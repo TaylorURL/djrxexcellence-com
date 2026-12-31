@@ -13,7 +13,7 @@ A real estate agent's site: listings, buyer accounts and an agent dashboard. Rea
 ## Cold visits
 
 - Most visitors never sign in, so the Supabase SDK stays unloaded for them. `mayHaveSession()` looks for a stored session, a pending sign-in or an auth link in the URL. With none, the public reads go straight to PostgREST as plain `GET`s.
-- `scripts/prerender.js` reads listings at build time, the same set the sitemap publishes, so every sitemap URL has a real document.
+- `scripts/PrerenderService.js` reads listings at build time, the same set the sitemap publishes, so every sitemap URL has a real document.
 
 ## Local commands
 

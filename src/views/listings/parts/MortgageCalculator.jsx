@@ -4,7 +4,7 @@ import { price } from "@/utils/formatting/FormatUtility";
 import { estimateMonthlyCost } from "@/utils/costs/MortgageUtility";
 import { rateSurvey } from "@/constants/costs/CarryingCostConstants";
 import { costsBySlug } from "@/utils/costs/CarryingCostUtility";
-import { areaByCity } from "@/constants/areas/AreaConstants";
+import { areaByCity } from "@/utils/areas/AreaUtility";
 import { inputClasses } from "@/components/ui/Field";
 
 // Fills a missing tax or insurance figure from the town's rate; zero would

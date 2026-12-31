@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { CheckCircle2, GraduationCap, MapPin } from "lucide-react";
-import { areaBySlug } from "@/constants/areas/AreaConstants";
-import { areaMetaFor } from "@/constants/routes/RouteMetaConstants";
+import { areaBySlug } from "@/utils/areas/AreaUtility";
+import { areaMetaFor } from "@/utils/routes/RouteMetaUtility";
 import { isConfigured } from "@/services/supabase/SupabaseService";
 import { fetchListings } from "@/services/listings/ListingService";
 import { breadcrumbSchema } from "@/utils/seo/SchemaUtility";
 import SEO from "@/components/app/SEO";
 import ListingCard from "@/components/listings/ListingCard";
-import CommunityCostPanel from "@/components/costs/CommunityCostPanel";
-import LazyMap from "@/components/listings/LazyMap";
+import CommunityCostPanel from "@/views/areas/parts/CommunityCostPanel";
+import ListingMapLoader from "@/components/listings/ListingMapLoader";
 import Button from "@/components/ui/Button";
 import LeadForm from "@/components/leads/LeadForm";
 import NotFoundView from "@/views/errors/NotFoundView";
@@ -20,10 +20,16 @@ export default function AreaDetailView() {
   const [listings, setListings] = useState([]);
 
   useEffect(() => {
-    if (!isConfigured || !area) return;
+    if (!isConfigured || !area) return undefined;
+    let cancelled = false;
     fetchListings({ city: area.name, limit: 6 })
-      .then(setListings)
-      .catch(() => setListings([]));
+      .catch(() => [])
+      .then((rows) => {
+        if (!cancelled) setListings(rows);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [area]);
 
   if (!area) return <NotFoundView />;
@@ -143,7 +149,7 @@ export default function AreaDetailView() {
                 <ListingCard key={listing.id} listing={listing} />
               ))}
             </div>
-            <LazyMap listings={listings} className="mt-8 h-[26rem]" />
+            <ListingMapLoader listings={listings} className="mt-8 h-[26rem]" />
           </>
         ) : (
           <p className="mt-6 max-w-measure rounded-2xl border border-surface-line bg-surface-raised p-6 text-ink-muted">

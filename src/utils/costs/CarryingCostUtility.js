@@ -4,11 +4,10 @@ import {
 } from "@/utils/costs/MortgageUtility";
 import {
   communityCosts,
-  costsBySlug,
   mudAddOn,
   pidAddOn,
 } from "@/constants/costs/CarryingCostConstants";
-import { areaBySlug } from "@/constants/areas/AreaConstants";
+import { areaBySlug } from "@/utils/areas/AreaUtility";
 
 // Parts of a monthly payment in chart order. The loan comes first, so the
 // parts that differ by town sit together at one end of the bar.
@@ -137,4 +136,6 @@ export function costSpread(rows, field = "total") {
   return { cheapest, dearest, monthly, annual: monthly * 12 };
 }
 
-export { costsBySlug };
+export function costsBySlug(slug) {
+  return communityCosts.find((entry) => entry.slug === slug) ?? null;
+}

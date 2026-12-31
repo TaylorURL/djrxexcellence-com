@@ -1,3 +1,4 @@
+import { saveGuarded } from "@/services/records/GuardedSaveService";
 import {
   publicStorageUrl,
   requireClient,
@@ -12,6 +13,8 @@ const SELECT = `
   video_url, is_featured, published_at, created_at,
   listing_images ( id, storage_path, alt_text, position )
 `.replace(/\s+/g, "");
+
+const AGENT_SELECT = `${SELECT},updated_at`;
 
 const PHOTO_BUCKET = "listing-photos";
 
@@ -139,22 +142,56 @@ export async function fetchListingForAgent(id) {
   const supabase = await requireClient();
   const { data, error } = await supabase
     .from("listings")
-    .select(SELECT)
+    .select(AGENT_SELECT)
     .eq("id", id)
     .maybeSingle();
   if (error) throw error;
   return data;
 }
 
-export async function saveListing(listing) {
+export async function createListing(listing) {
   const supabase = await requireClient();
   const { data, error } = await supabase
     .from("listings")
-    .upsert(listing)
+    .insert(listing)
     .select()
     .single();
   if (error) throw error;
   return data;
+}
+
+// Saves only while the row still carries `seenAt`, the `updated_at` this window
+// last read; otherwise it throws and the other window's save stands.
+export async function updateListing(id, listing, seenAt) {
+  const supabase = await requireClient();
+  return saveGuarded({
+    key: `listing-${id}`,
+    changes: listing,
+    seen: seenAt,
+    versionOf: (stored) => stored.updated_at,
+    write: async (version) => {
+      const { data, error } = await supabase
+        .from("listings")
+        .update(listing)
+        .eq("id", id)
+        .eq("updated_at", version)
+        .select()
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+    read: async () => {
+      const { data, error } = await supabase
+        .from("listings")
+        .select()
+        .eq("id", id)
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+    message:
+      "This listing changed in another window, so this save stopped. What you typed is still here. Copy it before you reload the page to see the stored version.",
+  });
 }
 
 export async function setListingPublished(id, published) {

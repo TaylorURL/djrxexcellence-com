@@ -6,7 +6,7 @@ const MapCanvas = lazy(() =>
   loadFile(() => import("@/components/listings/ListingMap")),
 );
 
-export default function LazyMap({ className, ...props }) {
+export default function ListingMapLoader({ className, ...props }) {
   return (
     <Suspense
       fallback={

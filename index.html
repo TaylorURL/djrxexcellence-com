@@ -245,10 +245,25 @@
         var lost = false;
         var asking = 0;
         var ended = false;
+        var typed = [];
+        addEventListener(
+          "input",
+          function (event) {
+            if (typed.indexOf(event.target) < 0) typed.push(event.target);
+          },
+          true,
+        );
+        // Never over typed text, and never without a mark that stuck: that
+        // would reload on every load.
         function staleReload() {
+          var typing = typed.some(function (field) {
+            return field.isConnected && field.value;
+          });
+          if (typing) return false;
           try {
             if (sessionStorage.getItem(reloadKey)) return false;
             sessionStorage.setItem(reloadKey, "1");
+            if (sessionStorage.getItem(reloadKey) !== "1") return false;
           } catch (ignored) {
             return false;
           }
@@ -289,10 +304,8 @@
         // Fetches the file before calling it missing. Only an HTTP answer
         // decides; a dropped connection is retried up to `asks` times.
         var asks = 3;
-        // When the file never gets an answer, the site's own server is asked
-        // once on a path with no file extension. If that answers, this browser
-        // is refusing the file itself (a blocker or an automated client that
-        // drops fonts, styles and scripts by type), so the file is not missing.
+        // Asked once when a file never gets an answer. If this path answers, a
+        // blocker is refusing the file by its type and the file is not missing.
         var probe = "/api/version";
         function ifGone(url, gone, kept) {
           if (!rawFetch) return gone();

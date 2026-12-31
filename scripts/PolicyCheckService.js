@@ -274,7 +274,7 @@ async function main() {
     kind: "contact",
     full_name: "Policy Check",
     email: "policy-check@example.com",
-    message: "Submitted by scripts/verify-policies.js",
+    message: "Submitted by scripts/PolicyCheckService.js",
     source_path: "/contact",
   });
   record("anyone can submit a lead", !lead.error, lead.error?.message);

@@ -1,4 +1,4 @@
-import { loadFile } from "@/services/files/PageFileService";
+import { loadAgain } from "@/services/files/PageFileService";
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -27,8 +27,8 @@ export async function getClient() {
   if (client) return client;
   if (!isConfigured) return null;
   if (!pending) {
-    pending = loadFile(() => import("@supabase/supabase-js")).then(
-      ({ createClient }) => {
+    pending = loadAgain(() => import("@supabase/supabase-js"))
+      .then(({ createClient }) => {
         client = createClient(url, anonKey, {
           auth: {
             persistSession: true,
@@ -41,8 +41,12 @@ export async function getClient() {
           callback(client);
         }
         return client;
-      },
-    );
+      })
+      .catch((error) => {
+        // The next call asks for the file again.
+        pending = null;
+        throw error;
+      });
   }
   return pending;
 }

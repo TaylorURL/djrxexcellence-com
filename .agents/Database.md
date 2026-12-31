@@ -25,7 +25,7 @@ Keep `public.is_agent()` and `public.profile_role()` executable by `anon` and `a
 
 ## Auth settings
 
-Email confirmation is off, so a sign-up session is live at once. Set the site URL to the deployed origin and add `http://localhost:5173` as an extra redirect URL.
+Set the site URL to the deployed origin and add `http://localhost:5173` as an extra redirect URL.
 
 ## Promote the agent account
 
@@ -68,7 +68,7 @@ npm run seed -- --teardown  # removes them and their photos
 
 Seeded listings carry a `SAMPLE-` MLS number. Teardown matches on it. Remove them before the site goes public, or publish real inventory over them.
 
-`scripts/seed-images.js` draws the photos instead of downloading any, so no sample photo claims to show a real house. The output depends only on the listing index, so a rerun gives the same set. It renders through `sharp`, which is why that is a dev dependency.
+`scripts/SeedImageUtility.js` draws the photos instead of downloading any, so no sample photo claims to show a real house. The output depends only on the listing index, so a rerun gives the same set. It renders through `sharp`, which is why that is a dev dependency.
 
 ## Photos
 
@@ -89,4 +89,4 @@ The headshot lives in `public/agent/`, as a JPEG with WebP siblings that `AgentP
 
 ## Seed accounts
 
-`seed-agent@djrxexcellence.com` (holds the `agent` role and owns the sample photos) and `seed-member@djrxexcellence.com` are throwaways. Once the real agent account is promoted, delete both in the Supabase auth dashboard. Delete the agent first: that sets `created_by` to null on the sample listings instead of removing them.
+The seed agent (holds the `agent` role and owns the sample photos) and the seed member are throwaways. Once the real agent account is promoted, delete both in the Supabase auth dashboard. Delete the agent first: that sets `created_by` to null on the sample listings instead of removing them.

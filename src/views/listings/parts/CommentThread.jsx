@@ -33,6 +33,8 @@ function CommentForm({
     try {
       await onSubmit(body.trim());
       setBody("");
+    } catch {
+      // The thread shows why it failed; the text stays for another try.
     } finally {
       setBusy(false);
     }
@@ -203,6 +205,7 @@ export default function CommentThread({ listingId }) {
       load();
     } catch (caught) {
       setError(caught.message);
+      throw caught;
     }
   }
 
