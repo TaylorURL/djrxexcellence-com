@@ -111,5 +111,18 @@ export default function SEO({
     return () => nodes.forEach((node) => node.remove());
   }, [schema]);
 
+  // The built page carries its own copy, which React clears when it mounts.
+  if (import.meta.env.SSR && schema) {
+    return [schema].flat().map((block, index) => (
+      <script
+        key={index}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(block).replace(/</g, "\\u003c"),
+        }}
+      />
+    ));
+  }
+
   return null;
 }

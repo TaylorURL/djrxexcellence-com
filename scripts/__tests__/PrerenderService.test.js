@@ -45,7 +45,7 @@ describe.skipIf(!built)("prerendered routes", () => {
       expect(html).toContain(meta.description);
       expect(html).toMatch(/<title>[^<]+<\/title>/);
       expect(html).toContain('id="prerender"');
-      expect(html).toContain(`<h1>`);
+      expect(html.match(/<h1[ >]/g)).toHaveLength(1);
     });
   }
 

@@ -1,5 +1,7 @@
-// Shows a holding page while TaylorURL has the site paused. Anything but a
-// clear "paused" answer (error, slow reply, no reply) keeps the site up.
+/* global process -- runs on the server; the linter assumes a browser */
+// Shows a holding page while TaylorURL has the site paused, and answers 404 for
+// a listing that is not published. Anything but a clear answer (error, slow
+// reply, no reply) keeps the page up.
 
 const SITE = "djrxexcellence.com";
 const STATUS_URL = `https://www.taylorurl.com/api/site-status?site=${SITE}`;
@@ -31,6 +33,27 @@ async function isPaused() {
   }
   answer = { paused, until: now + REMEMBER_MS };
   return paused;
+}
+
+// Asked each time rather than remembered, so a listing shows as soon as it is
+// published and stops as soon as it is taken down.
+async function isMissingListing(pathname) {
+  const slug = pathname.match(/^\/listings\/([^/]+)$/)?.[1];
+  const url = process.env.VITE_SUPABASE_URL;
+  const key = process.env.VITE_SUPABASE_ANON_KEY;
+  if (!slug || !url || !key) return false;
+  try {
+    const response = await fetch(
+      `${url}/rest/v1/listings?select=slug&published_at=not.is.null&limit=1&slug=eq.${slug}`,
+      {
+        headers: { apikey: key, Authorization: `Bearer ${key}` },
+        signal: AbortSignal.timeout(WAIT_MS),
+      },
+    );
+    return response.ok && (await response.json()).length === 0;
+  } catch {
+    return false;
+  }
 }
 
 const PAGE = `<!doctype html>
@@ -65,8 +88,21 @@ const PAGE = `<!doctype html>
 </html>
 `;
 
-export default async function middleware() {
-  if (!(await isPaused())) return;
+export default async function middleware(request) {
+  const [paused, missing] = await Promise.all([
+    isPaused(),
+    isMissingListing(new URL(request.url).pathname),
+  ]);
+  if (!paused && !missing) return;
+  if (!paused) {
+    // No file has this name, so the host sends 404.html with its status. The
+    // visitor keeps the address they asked for.
+    return new Response(null, {
+      headers: {
+        "x-middleware-rewrite": new URL("/not-found", request.url).href,
+      },
+    });
+  }
   return new Response(PAGE, {
     status: 503,
     headers: {
