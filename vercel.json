@@ -1,9 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
+  "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|fonts/|agent/|art/|brand/)[^.]*)",
+      "source": "/listings/([^/.]+)",
+      "destination": "/listing.html"
+    },
+    {
+      "source": "/(compare|sign-in|sign-up|saved|account(?:/(?:searches|questions))?|admin(?:/(?:leads|comments|testimonials|listings/[^/.]+))?)",
       "destination": "/app.html"
     }
   ],

@@ -10,7 +10,6 @@ const PUBLIC = join(ROOT, "public");
 
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 const SITE = "https://djrxexcellence.com";
-const today = new Date().toISOString().slice(0, 10);
 
 // Slugs of published listings, newest first. The publishable key reads only
 // published rows, so no draft leaks. Without credentials, returns none.
@@ -35,7 +34,7 @@ async function publishedListings() {
 
 const listings = await publishedListings();
 const lastmodBySlug = new Map(
-  listings.map((row) => [row.slug, (row.updated_at ?? today).slice(0, 10)]),
+  listings.map((row) => [row.slug, row.updated_at?.slice(0, 10)]),
 );
 
 const expansions = {
@@ -54,9 +53,12 @@ const entries = sitemapRoutes.flatMap((route) =>
     loc: `${SITE}${path === "/" ? "/" : path}`,
     priority: route.priority ?? 0.5,
     changefreq: route.changefreq ?? "monthly",
-    // A listing carries the date its row last moved. Everything else is a
-    // static document, so it is as fresh as the build that wrote it.
-    lastmod: lastmodBySlug.get(path.split("/").pop()) ?? today,
+    // Only a listing records when it last changed. A build date on the other
+    // pages would say they changed when they had not.
+    lastmod:
+      route.expand === "listings"
+        ? lastmodBySlug.get(path.split("/").pop())
+        : null,
   })),
 );
 
@@ -65,8 +67,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${entries
   .map(
     (entry) => `  <url>
-    <loc>${entry.loc}</loc>
-    <lastmod>${entry.lastmod}</lastmod>
+    <loc>${entry.loc}</loc>${entry.lastmod ? `\n    <lastmod>${entry.lastmod}</lastmod>` : ""}
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority.toFixed(1)}</priority>
   </url>`,

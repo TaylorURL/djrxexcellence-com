@@ -13,7 +13,8 @@ A real estate agent's site: listings, buyer accounts and an agent dashboard. Rea
 ## Cold visits
 
 - Most visitors never sign in, so the Supabase SDK stays unloaded for them. `mayHaveSession()` looks for a stored session, a pending sign-in or an auth link in the URL. With none, the public reads go straight to PostgREST as plain `GET`s.
-- `scripts/PrerenderService.js` reads listings at build time, the same set the sitemap publishes, so every sitemap URL has a real document.
+- `scripts/PrerenderService.js` renders each public page to HTML after the build, through `src/services/pages/PageRenderService.jsx`. It reads listings at build time, the same set the sitemap publishes, so every sitemap URL has a real document.
+- An address the app does not know answers 404 from `404.html`. A new private route needs its path in the `vercel.json` rewrites. `middleware.js` answers 404 for a listing that is not published.
 
 ## Local commands
 

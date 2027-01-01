@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Phone } from "lucide-react";
-import { agent, brokerage, contactPhone } from "@/constants/site/SiteConfig";
+import { contactPhone } from "@/constants/site/SiteConfig";
 import { isConfigured } from "@/services/supabase/SupabaseService";
 import { fetchListings } from "@/services/listings/ListingService";
 import { fetchPublishedTestimonials } from "@/services/testimonials/TestimonialService";
+import { metaFor } from "@/utils/routes/RouteMetaUtility";
 import { agentSchema, publisherSchema } from "@/utils/seo/SchemaUtility";
 import Art from "@/components/art/Art";
 import SEO from "@/components/app/SEO";
@@ -39,6 +40,7 @@ const steps = [
 ];
 
 export default function HomeView() {
+  const meta = metaFor("/");
   const [featured, setFeatured] = useState([]);
   const [testimonials, setTestimonials] = useState([]);
 
@@ -55,8 +57,8 @@ export default function HomeView() {
   return (
     <>
       <SEO
-        title="Homes for Sale in Dayton, TX"
-        description={`Buy and sell in Dayton, Texas and Liberty County with ${agent.name} of ${brokerage.name}. Search current listings, save your favorites, and find out what your home is worth.`}
+        title={meta.title}
+        description={meta.description}
         schema={[publisherSchema(), agentSchema()]}
       />
 

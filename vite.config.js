@@ -15,6 +15,8 @@ export default defineConfig({
     },
   },
   build: {
+    // Read, then deleted, by scripts/PrerenderService.js.
+    manifest: true,
     target: "es2019",
     cssTarget: ["chrome111", "edge111", "firefox113", "safari16.4"],
     rollupOptions: {

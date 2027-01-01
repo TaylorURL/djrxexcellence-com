@@ -31,6 +31,10 @@ export function publisherSchema() {
     telephone: officePhone,
     ...(agentEmail ? { email: agentEmail } : {}),
     address: postalAddress,
+    areaServed: market.areas.map((area) => ({
+      "@type": "City",
+      name: `${area}, ${brokerage.state}`,
+    })),
     parentOrganization: {
       "@type": "Organization",
       name: brokerage.name,
@@ -44,7 +48,7 @@ export function publisherSchema() {
 export function agentSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
+    "@type": "Person",
     "@id": `${siteUrl}/#agent`,
     name: agent.name,
     jobTitle: agent.title,
@@ -53,12 +57,7 @@ export function agentSchema() {
     telephone: contactPhone,
     ...(agentEmail ? { email: agentEmail } : {}),
     address: postalAddress,
-    areaServed: market.areas.map((area) => ({
-      "@type": "City",
-      name: `${area}, ${brokerage.state}`,
-    })),
     worksFor: { "@id": `${siteUrl}/#organization` },
-    publisher: { "@id": `${siteUrl}/#organization` },
     ...(socialLinks.length
       ? { sameAs: socialLinks.map((entry) => entry.url) }
       : {}),
@@ -90,14 +89,39 @@ const LISTING_TYPES = {
   commercial: "Place",
 };
 
+// A page that lists one property: the price belongs to the listing, and the
+// address and rooms to the property it is about.
 export function listingSchema(listing, imageUrls = []) {
   return {
     "@context": "https://schema.org",
-    "@type": LISTING_TYPES[listing.property_type] ?? "Residence",
+    "@type": "RealEstateListing",
     name: listing.title,
     url: `${siteUrl}/listings/${listing.slug}`,
     ...(imageUrls.length ? { image: imageUrls } : {}),
     ...(listing.description ? { description: listing.description } : {}),
+    ...(listing.published_at ? { datePosted: listing.published_at } : {}),
+    about: propertySchema(listing),
+    ...(listing.price
+      ? {
+          offers: {
+            "@type": "Offer",
+            price: listing.price,
+            priceCurrency: "USD",
+            availability:
+              listing.status === "active"
+                ? "https://schema.org/InStock"
+                : "https://schema.org/SoldOut",
+            seller: { "@id": `${siteUrl}/#agent` },
+          },
+        }
+      : {}),
+  };
+}
+
+function propertySchema(listing) {
+  return {
+    "@type": LISTING_TYPES[listing.property_type] ?? "Residence",
+    name: listing.street_address,
     address: {
       "@type": "PostalAddress",
       streetAddress: listing.street_address,
@@ -127,20 +151,6 @@ export function listingSchema(listing, imageUrls = []) {
         }
       : {}),
     ...(listing.year_built ? { yearBuilt: listing.year_built } : {}),
-    ...(listing.price
-      ? {
-          offers: {
-            "@type": "Offer",
-            price: listing.price,
-            priceCurrency: "USD",
-            availability:
-              listing.status === "active"
-                ? "https://schema.org/InStock"
-                : "https://schema.org/SoldOut",
-            seller: { "@id": `${siteUrl}/#agent` },
-          },
-        }
-      : {}),
   };
 }
 

@@ -10,6 +10,7 @@ import {
   activeFilterCount,
   paramsToFilters,
 } from "@/utils/listings/ListingFilterUtility";
+import { metaFor } from "@/utils/routes/RouteMetaUtility";
 import { breadcrumbSchema } from "@/utils/seo/SchemaUtility";
 import { agent, contactPhone, market } from "@/constants/site/SiteConfig";
 import SEO from "@/components/app/SEO";
@@ -41,6 +42,7 @@ function RegionSkeleton() {
 }
 
 export default function ListingsView() {
+  const meta = metaFor("/listings");
   const [params, setParams] = useSearchParams();
   const [listings, setListings] = useState([]);
   const [total, setTotal] = useState(0);
@@ -150,9 +152,9 @@ export default function ListingsView() {
     <div className="page-shell py-14">
       <SEO
         title={
-          filters.city ? `Homes for Sale in ${filters.city}, TX` : "Listings"
+          filters.city ? `Homes for Sale in ${filters.city}, TX` : meta.title
         }
-        description="Search every active listing across Dayton, Liberty, Cleveland, Hardin, Crosby, Huffman, Mont Belvieu and Baytown, with map view, saved searches and side by side comparison."
+        description={meta.description}
         schema={breadcrumbSchema([
           { name: "Home", path: "/" },
           { name: "Listings", path: "/listings" },

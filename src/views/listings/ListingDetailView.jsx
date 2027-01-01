@@ -20,6 +20,7 @@ import {
   statusLabel,
   statusTone,
 } from "@/utils/listings/ListingStatusUtility";
+import { listingMetaFor } from "@/utils/routes/RouteMetaUtility";
 import { breadcrumbSchema, listingSchema } from "@/utils/seo/SchemaUtility";
 import { cn } from "@/utils/styles/ClassNameUtility";
 import SEO from "@/components/app/SEO";
@@ -71,6 +72,8 @@ export default function ListingDetailView() {
   if (loading) return <PageFallback />;
 
   if (!listing) return <ListingUnavailable />;
+
+  const meta = listingMetaFor(listing);
 
   const images = sortedImages(listing).map((image) => ({
     id: image.id,
@@ -130,11 +133,8 @@ export default function ListingDetailView() {
   return (
     <article className="page-shell py-12">
       <SEO
-        title={`${listing.street_address}, ${listing.city} TX`}
-        description={
-          listing.description?.slice(0, 180) ??
-          `${price(listing.price)} in ${listing.city}, Texas. ${number(listing.beds)} bed, ${number(listing.baths)} bath, ${number(listing.square_feet)} square feet.`
-        }
+        title={meta.title}
+        description={meta.description}
         image={images[0]?.url}
         type="article"
         schema={[
@@ -176,10 +176,10 @@ export default function ListingDetailView() {
                 >
                   {statusLabel(listing.status)}
                 </span>
-                <h1 className="mt-3 font-display text-4xl font-semibold">
+                <p className="mt-3 font-display text-4xl font-semibold">
                   {price(listing.price)}
-                </h1>
-                <p className="mt-1 text-lg text-ink-muted">{fullAddress}</p>
+                </p>
+                <h1 className="mt-1 text-lg text-ink-muted">{fullAddress}</h1>
               </div>
               <FavoriteButton listingId={listing.id} showLabel />
             </div>

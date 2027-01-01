@@ -7,7 +7,7 @@ import {
   market,
   phoneLines,
 } from "@/constants/site/SiteConfig";
-import { agentSchema } from "@/utils/seo/SchemaUtility";
+import { agentSchema, publisherSchema } from "@/utils/seo/SchemaUtility";
 import SEO from "@/components/app/SEO";
 import AgentPortrait from "@/components/realtors/AgentPortrait";
 import Button from "@/components/ui/Button";
@@ -19,7 +19,7 @@ export default function AboutView() {
       <SEO
         title={`About ${agent.name}`}
         description={`${agent.name} represents buyers and sellers across ${market.county} and the towns around it, out of ${brokerage.name} in ${market.primary}.`}
-        schema={agentSchema()}
+        schema={[publisherSchema(), agentSchema()]}
       />
 
       <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">

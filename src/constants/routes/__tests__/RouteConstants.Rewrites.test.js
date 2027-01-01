@@ -7,13 +7,10 @@ const config = JSON.parse(
   readFileSync(join(process.cwd(), "vercel.json"), "utf8"),
 );
 
-// Pages without their own file get `app.html`, not `index.html`: index.html is
-// the home page, with its canonical link and hero image preloads.
-const spaRewrite = config.rewrites.find(
-  (rewrite) => rewrite.destination === "/app.html",
-);
-
-const matches = new RegExp(`^${spaRewrite.source}$`);
+const matches = (path) =>
+  config.rewrites.some((rewrite) =>
+    new RegExp(`^${rewrite.source}$`).test(path),
+  );
 
 // These files must skip the rewrite. A JS file answered with the HTML shell
 // throws an error the page can't recover from.
@@ -33,23 +30,33 @@ const servedFromDisk = [
 ];
 
 describe("the single-page rewrite", () => {
-  it("routes every path the router serves to the shell", () => {
+  it("routes every path without a built file to a shell", () => {
     const paths = routes
+      .filter(
+        (route) => route.sitemap === false || route.key === "listingDetail",
+      )
       .filter((route) => route.path !== "*")
       .map((route) => route.path.replace(/:[a-zA-Z]+/g, "sample-value"));
 
     for (const path of paths) {
-      expect(matches.test(path), path).toBe(true);
+      expect(matches(path), path).toBe(true);
     }
   });
 
-  it("routes a path the router does not know to the shell", () => {
-    expect(matches.test("/no-such-page")).toBe(true);
+  // Anything else must reach the host's 404, or search engines index it.
+  it("leaves a path the router does not know to the 404 page", () => {
+    for (const path of [
+      "/no-such-page",
+      "/areas/no-such-town",
+      "/admin/nope",
+    ]) {
+      expect(matches(path), path).toBe(false);
+    }
   });
 
   it("leaves static files to the filesystem", () => {
     for (const path of servedFromDisk) {
-      expect(matches.test(path), path).toBe(false);
+      expect(matches(path), path).toBe(false);
     }
   });
 });

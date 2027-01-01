@@ -3,9 +3,8 @@
 import { createClient } from "@supabase/supabase-js";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-
-import { areas } from "../src/constants/areas/AreaConstants.js";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { build } from "vite";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -18,47 +17,82 @@ const escape = (value) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-// Read as text and evaluated, because the config imports through the `@`
-// alias that only the bundler resolves.
-async function loadConfig() {
-  const source = await fs.readFile(
-    path.join(root, "src/constants/routes/RouteMetaConstants.js"),
-    "utf8",
-  );
-  const helpers = await fs.readFile(
-    path.join(root, "src/utils/routes/RouteMetaUtility.js"),
-    "utf8",
-  );
-  const site = await fs.readFile(
-    path.join(root, "src/constants/site/SiteConfig.js"),
-    "utf8",
-  );
-  const importLine = /^import[^;]+;/m;
-  const stripped =
-    source.replace(importLine, site.replace(/export /g, "")) +
-    helpers.replace(importLine, "");
-  const module = await import(
-    `data:text/javascript;base64,${Buffer.from(stripped).toString("base64")}`
-  );
-  return { routeMeta: module.routeMeta, areaMetaFor: module.areaMetaFor };
+const viewFor = {
+  "/listings": "src/views/listings/ListingsView.jsx",
+  "/areas": "src/views/areas/AreasView.jsx",
+  "/about": "src/views/companies/AboutView.jsx",
+  "/contact": "src/views/companies/ContactView.jsx",
+  "/faq": "src/views/companies/FAQView.jsx",
+  "/privacy": "src/views/legal/PrivacyView.jsx",
+  "/terms": "src/views/legal/TermsView.jsx",
+  "/accessibility": "src/views/legal/AccessibilityView.jsx",
+  "/fair-housing": "src/views/legal/FairHousingView.jsx",
+};
+const areaView = "src/views/areas/AreaDetailView.jsx";
+const listingView = "src/views/listings/ListingDetailView.jsx";
+
+// Builds the app for Node, so each page's HTML comes from the page itself.
+async function loadPages() {
+  const outDir = path.join(root, "node_modules/.cache/prerender");
+  await build({
+    root,
+    logLevel: "warn",
+    build: {
+      ssr: "src/services/pages/PageRenderService.jsx",
+      outDir,
+      emptyOutDir: true,
+      copyPublicDir: false,
+      rollupOptions: { output: { entryFileNames: "pages.mjs" } },
+    },
+    ssr: { noExternal: ["@taylorurl/split-rail"] },
+  });
+  // Modules of the app read these as they load or first render.
+  globalThis.window = {
+    addEventListener() {},
+    location: { hash: "" },
+  };
+  return import(pathToFileURL(path.join(outDir, "pages.mjs")).href);
 }
 
-// Head text comes from `areaMetaFor`, the same source the page uses, so the
-// built file and the live page agree.
-function areaMeta(areaMetaFor) {
-  return Object.fromEntries(
-    areas.map((area) => [`/areas/${area.slug}`, areaMetaFor(area)]),
+// Preloads for the files a page's own code needs, which the browser would
+// otherwise find only after the main bundle has run.
+async function readPreloads() {
+  const folder = path.join(dist, ".vite");
+  const manifest = JSON.parse(
+    await fs.readFile(path.join(folder, "manifest.json"), "utf8"),
   );
+  await fs.rm(folder, { recursive: true });
+  const shared = new Set();
+  collect("index.html", shared);
+
+  function collect(key, found) {
+    if (found.has(key)) return;
+    found.add(key);
+    for (const next of manifest[key].imports ?? []) collect(next, found);
+  }
+
+  return (view) => {
+    if (!manifest[view])
+      throw new Error(`prerender: no built file for ${view}`);
+    const needed = new Set();
+    collect(view, needed);
+    return [...needed]
+      .filter((key) => !shared.has(key))
+      .map(
+        (key) =>
+          `    <link rel="modulepreload" crossorigin href="/${manifest[key].file}" />\n`,
+      )
+      .join("");
+  };
 }
 
-// Title and description must match what `ListingDetailView` passes to `SEO`.
 // Without Supabase credentials no listings are written.
-async function listingMeta() {
+async function publishedListings() {
   const url = process.env.VITE_SUPABASE_URL;
   const key = process.env.VITE_SUPABASE_ANON_KEY;
   if (!url || !key) {
     console.warn("prerender: no Supabase credentials, listings omitted");
-    return {};
+    return [];
   }
   const { data, error } = await createClient(url, key)
     .from("listings")
@@ -68,24 +102,9 @@ async function listingMeta() {
     .not("published_at", "is", null);
   if (error) {
     console.warn(`prerender: listings unreadable (${error.message})`);
-    return {};
+    return [];
   }
-  const money = (value) =>
-    value == null
-      ? "Price on request"
-      : `$${Number(value).toLocaleString("en-US")}`;
-  return Object.fromEntries(
-    (data ?? []).map((row) => [
-      `/listings/${row.slug}`,
-      {
-        title: `${row.street_address}, ${row.city} TX`,
-        heading: `${row.street_address}, ${row.city}, Texas`,
-        description:
-          row.description?.slice(0, 180) ??
-          `${money(row.price)} in ${row.city}, Texas. ${row.beds ?? "—"} bed, ${row.baths ?? "—"} bath, ${row.square_feet ?? "—"} square feet.`,
-      },
-    ]),
-  );
+  return data ?? [];
 }
 
 const NAV = [
@@ -103,25 +122,25 @@ const LEGAL = [
   ["/fair-housing", "Fair Housing"],
 ];
 
-function shell(route, meta) {
+// A listing's first screen. Its page reads the database once it runs, so there
+// is nothing to render from at build time.
+function listingShell(route, meta) {
   const links = (rows) =>
     rows
       .filter(([href]) => href !== route)
       .map(([href, label]) => `<a href="${href}">${escape(label)}</a>`)
       .join("\n          ");
 
-  return `<div id="prerender">
-        <nav aria-label="Primary">
+  return `<nav aria-label="Primary">
           ${links(NAV)}
         </nav>
         <main>
-          <h1>${escape(meta.heading)}</h1>
+          <h1>${escape(meta.title)}</h1>
           <p>${escape(meta.description)}</p>
         </main>
         <footer>
           ${links(LEGAL)}
-        </footer>
-      </div>`;
+        </footer>`;
 }
 
 // Starts the bundle one frame after first paint so a slow phone shows the page
@@ -234,16 +253,26 @@ function withoutHeroPreloads(html) {
     );
 }
 
-// The shell served to every path without its own file. It has no canonical or
-// card URL, since it stands in for many addresses; the bundle sets both.
-function fallback(template) {
+// A shell that stands in for many addresses. It has no canonical or card URL;
+// the bundle sets both.
+function addressless(template) {
   return withoutHeroPreloads(template)
     .replace(/[ \t]*<link rel="canonical"[^>]*>\n/, "")
-    .replace(/[ \t]*<meta property="og:url"[^>]*>\n/, "")
-    .replace(
-      /([ \t]*)<meta name="viewport"/,
-      '$1<meta name="robots" content="noindex" />\n$1<meta name="viewport"',
-    );
+    .replace(/[ \t]*<meta property="og:url"[^>]*>\n/, "");
+}
+
+function unindexed(html) {
+  return html.replace(
+    /([ \t]*)<meta name="viewport"/,
+    '$1<meta name="robots" content="noindex" />\n$1<meta name="viewport"',
+  );
+}
+
+function withBody(html, body) {
+  return html.replace(
+    '<div id="root"></div>',
+    () => `<div id="root"><div id="prerender">${body}</div></div>`,
+  );
 }
 
 function head(route, meta) {
@@ -253,18 +282,32 @@ function head(route, meta) {
 }
 
 async function main() {
-  const { routeMeta, areaMetaFor } = await loadConfig();
-  const meta = {
-    ...routeMeta,
-    ...areaMeta(areaMetaFor),
-    ...(await listingMeta()),
-  };
+  const { renderPage, routeMeta, areas, areaMetaFor, listingMetaFor } =
+    await loadPages();
+  const preloadsFor = await readPreloads();
+  const pages = [
+    ...Object.entries(routeMeta).map(([route, meta]) => ({
+      route,
+      meta,
+      view: viewFor[route],
+    })),
+    ...areas.map((area) => ({
+      route: `/areas/${area.slug}`,
+      meta: areaMetaFor(area),
+      view: areaView,
+    })),
+    ...(await publishedListings()).map((row) => ({
+      route: `/listings/${row.slug}`,
+      meta: listingMetaFor(row),
+      view: listingView,
+    })),
+  ];
   const template = paintFirst(
     await fs.readFile(path.join(dist, "index.html"), "utf8"),
   );
   let written = 0;
 
-  for (const [route, entry] of Object.entries(meta)) {
+  for (const { route, meta: entry, view } of pages) {
     const { url, title } = head(route, entry);
     let html = template
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(title)}</title>`)
@@ -287,11 +330,13 @@ async function main() {
       .replace(
         /<meta\s+property="og:description"[\s\S]*?\/>/,
         `<meta property="og:description" content="${escape(entry.description)}" />`,
-      )
-      .replace(
-        '<div id="root"></div>',
-        `<div id="root">${shell(route, entry)}</div>`,
       );
+    html = withBody(
+      html,
+      view === listingView
+        ? listingShell(route, entry)
+        : await renderPage(route),
+    );
 
     if (!html.includes('name="twitter:title"')) {
       html = html.replace(
@@ -300,7 +345,12 @@ async function main() {
       );
     }
 
-    if (route !== "/") html = withoutHeroPreloads(html);
+    if (route !== "/") {
+      html = withoutHeroPreloads(html).replace(
+        "  </head>",
+        () => `${preloadsFor(view)}  </head>`,
+      );
+    }
 
     const target =
       route === "/"
@@ -311,9 +361,25 @@ async function main() {
     written += 1;
   }
 
-  await fs.writeFile(path.join(dist, "app.html"), fallback(template));
+  const shell = addressless(template);
+  // Account, admin and compare pages.
+  await fs.writeFile(path.join(dist, "app.html"), unindexed(shell));
+  // A listing published since this build. It may be indexed; middleware.js has
+  // already turned away addresses with no published listing behind them.
+  await fs.writeFile(path.join(dist, "listing.html"), shell);
+  // The host sends this with a 404 status for any address nothing else answers.
+  await fs.writeFile(
+    path.join(dist, "404.html"),
+    withBody(
+      unindexed(shell).replace(
+        /<title>[\s\S]*?<\/title>/,
+        "<title>Page Not Found | Dylan Jordan, RE/MAX Excellence</title>",
+      ),
+      await renderPage("/404"),
+    ),
+  );
 
-  console.log(`prerendered ${written} route(s), and the fallback shell`);
+  console.log(`prerendered ${written} route(s) and three shells`);
 }
 
 main().catch((error) => {

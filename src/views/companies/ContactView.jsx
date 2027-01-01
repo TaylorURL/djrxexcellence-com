@@ -6,7 +6,7 @@ import {
   market,
   phoneLines,
 } from "@/constants/site/SiteConfig";
-import { agentSchema } from "@/utils/seo/SchemaUtility";
+import { agentSchema, publisherSchema } from "@/utils/seo/SchemaUtility";
 import SEO from "@/components/app/SEO";
 import LeadForm from "@/components/leads/LeadForm";
 
@@ -20,7 +20,7 @@ export default function ContactView() {
       <SEO
         title="Contact"
         description={`Reach ${agent.name} at ${brokerage.name} in ${market.primary}. Buying, selling, or still deciding, send the question and get the next step back.`}
-        schema={agentSchema()}
+        schema={[publisherSchema(), agentSchema()]}
       />
 
       <div className="grid gap-12 lg:grid-cols-2">
